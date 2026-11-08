@@ -1,0 +1,1215 @@
+# Variants built by the lab (lab convert / lab quantize). Generated; edit with care.
+qwen2.5-coder-1.5b:
+  BF16:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-BF16.gguf
+    kind: source
+    from: Qwen/Qwen2.5-Coder-1.5B-Instruct@2e1fd397
+    sha256: ef63eae77c7242dfb1b22ae718dad2248ecb89f33294553dcf3849287f0ac885
+    bytes: 3093669728
+    created: '2026-11-06T10:45:21Z'
+  exp-mixed-demo:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-mixed-demo.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q4_K_M
+      groups:
+        attn_k: q8_0
+        attn_v: q8_0
+        ffn_down: q5_K
+      layers:
+      - first: 2
+        type: q6_K
+      - last: 2
+        type: q6_K
+      token_embd: q8_0
+    requantized: false
+    sha256: 82964eb8f632287a05a2b3ff9ae9f2dba1e4765e5c9fb0568b6c6bff453f4163
+    bytes: 1091217248
+    bpw: 5.62
+    created: '2026-11-06T10:46:27Z'
+  lora-invoicer-bf16-e2e:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-instruct-q8_0.gguf
+    lora: qwen2.5-coder-1.5b/lora-invoicer-bf16-e2e.gguf
+    kind: lora
+    base_variant: Q8_0
+    dataset: invoicer-api
+    run: invoicer-bf16-e2e
+    params:
+      r: 16
+      alpha: 32
+      dropout: 0.05
+      lr: 0.0002
+      epochs: 4
+      batch: 4
+      grad_accum: 3
+      max_len: 1024
+      eval_frac: 0.1
+      seed: 0
+      warmup_frac: 0.05
+      quant: none
+      targets:
+      - q_proj
+      - k_proj
+      - v_proj
+      - o_proj
+      - gate_proj
+      - up_proj
+      - down_proj
+    created: '2026-11-06T10:47:08Z'
+  lora-invoicer-qlora-e2e:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-instruct-q8_0.gguf
+    lora: qwen2.5-coder-1.5b/lora-invoicer-qlora-e2e.gguf
+    kind: lora
+    base_variant: Q8_0
+    dataset: invoicer-api
+    run: invoicer-qlora-e2e
+    params:
+      r: 16
+      alpha: 32
+      dropout: 0.05
+      lr: 0.0002
+      epochs: 1
+      batch: 4
+      grad_accum: 3
+      max_len: 1024
+      eval_frac: 0.1
+      seed: 0
+      warmup_frac: 0.05
+      quant: 4bit
+      targets:
+      - q_proj
+      - k_proj
+      - v_proj
+      - o_proj
+      - gate_proj
+      - up_proj
+      - down_proj
+    created: '2026-11-06T10:48:48Z'
+  exp-u4:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-u4.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q4_K_M
+    requantized: false
+    sha256: 3eefd0ca32a20fcafc9b6e8c2496e3c081026d965228a2486d34b9fb85153215
+    bytes: 986048864
+    bpw: 5.08
+    created: '2026-11-06T12:13:27Z'
+  exp-s4:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-s4.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: IQ4_XS
+      imatrix: imatrix-bringup.gguf
+      token_embd: q6_K
+      output: q6_K
+      groups:
+        attn_k: q8_0
+        attn_v: q8_0
+        ffn_down: q5_K
+      layers:
+      - first: 2
+        type: q6_K
+      - last: 2
+        type: q6_K
+    requantized: false
+    sha256: 79514c403c0f0f577419074e8d82be0dd8c891253d5b3cc43f6b4b81380e7a4c
+    bytes: 1010514528
+    bpw: 5.21
+    created: '2026-11-06T12:13:38Z'
+  lora-invoicer-r16:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-instruct-q8_0.gguf
+    lora: qwen2.5-coder-1.5b/lora-invoicer-r16.gguf
+    kind: lora
+    base_variant: Q8_0
+    dataset: invoicer-api
+    run: invoicer-r16
+    params:
+      r: 16
+      alpha: 32
+      dropout: 0.05
+      lr: 0.0002
+      epochs: 3
+      batch: 4
+      grad_accum: 2
+      max_len: 1024
+      eval_frac: 0.1
+      seed: 0
+      warmup_frac: 0.05
+      quant: none
+      targets:
+      - q_proj
+      - k_proj
+      - v_proj
+      - o_proj
+      - gate_proj
+      - up_proj
+      - down_proj
+    created: '2026-11-06T12:21:27Z'
+  exp-q8:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-q8.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+    requantized: false
+    sha256: 99a550319fdfdbe948dfbe6f0ec530c7616844d08eb15bd09e3a3cef7b497ef8
+    bytes: 1646573408
+    bpw: 8.5
+    created: '2026-11-06T12:22:28Z'
+  exp-u4-code:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-u4-code.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q4_K_M
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 76e93de31e9b801cfd74ed66e6b1391c6d8fe99ad81321f4e99b004e1af33547
+    bytes: 986049120
+    bpw: 5.08
+    created: '2026-11-06T12:36:25Z'
+  exp-e00-q2k:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e00-q2k.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q2_K
+    requantized: false
+    sha256: cfe3cd440d4e5addfffecd4dcccd7d1228676abcc5f575cb95d9301b227c3139
+    bytes: 676305248
+    bpw: 3.47
+    created: '2026-11-06T12:58:05Z'
+  exp-e00-q3km:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e00-q3km.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q3_K_M
+    requantized: false
+    sha256: 604fbb994ab3c65896096fe5b77c697cf3bd2a5ea5c6ab890004f20abf6f4f11
+    bytes: 824179040
+    bpw: 4.24
+    created: '2026-11-06T12:58:21Z'
+  exp-e00-q5km:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e00-q5km.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q5_K_M
+    requantized: false
+    sha256: d6b3462311f72c96e28827d708e9a5ed9fca3bfcd51811bd51f7d9eb38704f0e
+    bytes: 1125050720
+    bpw: 5.8
+    created: '2026-11-06T13:31:23Z'
+  exp-e00-q6k:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e00-q6k.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q6_K
+    requantized: false
+    sha256: 38c43079671d1ac752e6f83390169a4571d4ffaf6635317a714e21098f642900
+    bytes: 1272740192
+    bpw: 6.56
+    created: '2026-11-06T13:31:48Z'
+  exp-e01-q3km-c:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e01-q3km-c.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q3_K_M
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: be03110bbb8781c44ae425941ff8cda10039aa4c058993a9021cb8323c919ba8
+    bytes: 824179296
+    bpw: 4.24
+    created: '2026-11-06T13:32:25Z'
+  exp-e01-iq3m-c:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e01-iq3m-c.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: IQ3_M
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: d1dac33605ee9a07a5f57be10b57ed6d29e1467f4e32650a45f736a8ece5ab2a
+    bytes: 776664672
+    bpw: 3.99
+    created: '2026-11-06T13:33:18Z'
+  exp-e01-iq4xs-c:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e01-iq4xs-c.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: IQ4_XS
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 78670ce47c7fb37c52dec8d99cfc498f21ac8c28618bb2d0093e99638f1c0194
+    bytes: 895732320
+    bpw: 4.61
+    created: '2026-11-06T13:33:52Z'
+  exp-e01-q5km-c:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e01-q5km-c.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q5_K_M
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: d03c99c1920de390054b58967e176c0ac6c525efd05c226ebaf2d3391dfc0987
+    bytes: 1125050976
+    bpw: 5.8
+    created: '2026-11-06T13:34:23Z'
+  exp-e02-q4km-kv8:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e02-q4km-kv8.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q4_K_M
+      groups:
+        attn_k: q8_0
+        attn_v: q8_0
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 2e75076c7eeb0f1cd74e3e9e9cd7fd6b8348ae4b4595c6b96a0fa16daad8199d
+    bytes: 995639904
+    bpw: 5.13
+    created: '2026-11-06T13:34:56Z'
+  exp-e02-iq4xs-kv8:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e02-iq4xs-kv8.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: IQ4_XS
+      groups:
+        attn_k: q8_0
+        attn_v: q8_0
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: df2a04296d545f8cc1ae744a2a366f279a8f5cb8868726c2c28ceed00d9c4b9a
+    bytes: 905710176
+    bpw: 4.66
+    created: '2026-11-06T13:35:21Z'
+  exp-e02-q3km-kv8:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e02-q3km-kv8.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q3_K_M
+      groups:
+        attn_k: q8_0
+        attn_v: q8_0
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: a1bfeb26732ba04e91ba3b262ed56f97ce1dc7234b369f94833fc522380233f4
+    bytes: 836553312
+    bpw: 4.3
+    created: '2026-11-06T13:35:48Z'
+  exp-e03-q4km-edge2:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e03-q4km-edge2.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q4_K_M
+      imatrix: imatrix-bringup.gguf
+      layers:
+      - first: 2
+        type: q6_K
+      - last: 2
+        type: q6_K
+    requantized: false
+    sha256: 64e24e4f00295a1f8aa00e76f5e4c13ea00402ac502abed6244a897fbc8c6b93
+    bytes: 1019705952
+    bpw: 5.25
+    created: '2026-11-06T13:36:28Z'
+  exp-e03-q3km-edge2:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e03-q3km-edge2.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q3_K_M
+      imatrix: imatrix-bringup.gguf
+      layers:
+      - first: 2
+        type: q6_K
+      - last: 2
+        type: q6_K
+    requantized: false
+    sha256: fb6104955c7a700e5896a3c76936b2019d5f7170db05f97b1c1b4cf43b8ec5eb
+    bytes: 888519264
+    bpw: 4.57
+    created: '2026-11-06T13:36:55Z'
+  exp-e03-iq4xs-edge1:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e03-iq4xs-edge1.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: IQ4_XS
+      imatrix: imatrix-bringup.gguf
+      layers:
+      - first: 1
+        type: q6_K
+      - last: 1
+        type: q6_K
+    requantized: false
+    sha256: ff75518a61a0f8037fcb7949720a7d4d426676d6dede0d34f2fc4920f4b654e3
+    bytes: 922661472
+    bpw: 4.75
+    created: '2026-11-06T13:37:20Z'
+  exp-e04-s-attn_k-q3_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_k-q3_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_k: q3_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: c44b6ce5d0cc33fd989449692292d37b0a1e229304b55228be6c08a57b0f3a48
+    bytes: 1639606368
+    bpw: 8.47
+    created: '2026-11-06T13:37:41Z'
+  exp-e04-s-attn_k-q4_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_k-q4_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_k: q4_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: ba35ab210df42bf7ec40fe1b52b5de92a00f389e171163d3b4843409cc31e960
+    bytes: 1641068640
+    bpw: 8.47
+    created: '2026-11-06T13:38:03Z'
+  exp-e04-s-attn_k-q5_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_k-q5_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_k: q5_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 43a8e1cf0c1916f11ffc0a0628cb074548b2482a3b16ef389ba3f6f7cf9e5a17
+    bytes: 1642444896
+    bpw: 8.48
+    created: '2026-11-06T13:38:25Z'
+  exp-e04-s-attn_k-q6_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_k-q6_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_k: q6_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: fd08ed2a1e453205161aae51636efb1eb311764fef5901a5679a27b8e470dd5e
+    bytes: 1643907168
+    bpw: 8.49
+    created: '2026-11-06T13:38:46Z'
+  exp-e04-s-attn_output-q3_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_output-q3_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_output: q3_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: b3d4625d116847b25ee9793ed312dbfb4961f5d84b24ff14f1b29abb5f502a1b
+    bytes: 1604769888
+    bpw: 8.29
+    created: '2026-11-06T13:39:08Z'
+  exp-e04-s-attn_output-q4_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_output-q4_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_output: q4_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 10d46b188ab8e5059b9236a139804e6a7f62f37c1c8f40a017f2838becb7fefb
+    bytes: 1613543520
+    bpw: 8.33
+    created: '2026-11-06T13:39:30Z'
+  exp-e04-s-attn_output-q5_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_output-q5_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_output: q5_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 17debc7c7fd60060d2e4803ef16537b32bb699e0d706fac8e1ded926ff379a1c
+    bytes: 1621801056
+    bpw: 8.37
+    created: '2026-11-06T13:39:51Z'
+  exp-e04-s-attn_output-q6_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_output-q6_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_output: q6_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 726cf1af66b5fc75d032f9a7473e334bbe1c2958cd94e2e3e74f014868c4663e
+    bytes: 1630574688
+    bpw: 8.42
+    created: '2026-11-06T13:40:12Z'
+  exp-e04-s-attn_q-q3_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_q-q3_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_q: q3_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: fd5b2692654a15f364da3e1dc2527b222177b0046f775ab4d042eea71440b437
+    bytes: 1604769888
+    bpw: 8.29
+    created: '2026-11-06T13:40:33Z'
+  exp-e04-s-attn_q-q4_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_q-q4_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_q: q4_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: b051b93a0156fd6018edfc1e9ec5b3efee206988acbfd6ef751ef05c29c9b2e4
+    bytes: 1613543520
+    bpw: 8.33
+    created: '2026-11-06T13:40:55Z'
+  exp-e04-s-attn_q-q5_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_q-q5_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_q: q5_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 0886da4720db0bd379fdd8f4d01b98457ef9abcabfab361a4cfc8d1c443aa60f
+    bytes: 1621801056
+    bpw: 8.37
+    created: '2026-11-06T13:41:19Z'
+  exp-e04-s-attn_q-q6_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_q-q6_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_q: q6_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 9e1ec4e8844b57f4010eb73319f2aea901737cb29611aad8574e16da82e2ec44
+    bytes: 1630574688
+    bpw: 8.42
+    created: '2026-11-06T13:41:40Z'
+  exp-e04-s-attn_v-q3_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_v-q3_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_v: q3_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 1304a5a0eac3f5d9bad1b520c8040856ae2e513843de3494a8f8508521a69ba2
+    bytes: 1639606368
+    bpw: 8.47
+    created: '2026-11-06T13:42:02Z'
+  exp-e04-s-attn_v-q4_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_v-q4_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_v: q4_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 0a6f8ac89f617b85d83c4c343cd88c7273209c6db6ce9f21c172fe3059fb0eb7
+    bytes: 1641068640
+    bpw: 8.47
+    created: '2026-11-06T13:42:24Z'
+  exp-e04-s-attn_v-q5_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_v-q5_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_v: q5_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: a812b3b00fbadc73a84176e660f7f44a28db3588cc0dd96a165b4b8828bfe70e
+    bytes: 1642444896
+    bpw: 8.48
+    created: '2026-11-06T13:42:45Z'
+  exp-e04-s-attn_v-q6_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-attn_v-q6_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        attn_v: q6_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: afb0d7b63484262d36ff4a5e9b2788cbe85dd6cdb5d6d2c3a55ea75cd12e792d
+    bytes: 1643907168
+    bpw: 8.49
+    created: '2026-11-06T13:43:07Z'
+  exp-e04-s-ffn_down-q3_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_down-q3_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_down: q3_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: c5f1be232bfdfc76edf172bf9f6170d7f04ebaf1304fa9a3afa22b75025b2903
+    bytes: 1402718304
+    bpw: 7.24
+    created: '2026-11-06T13:43:30Z'
+  exp-e04-s-ffn_down-q4_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_down-q4_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_down: q4_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 04bfc15155606120e0aba3d932b1bc1c1820512695e5b1e04e331eeb7de81ca2
+    bytes: 1453897824
+    bpw: 7.5
+    created: '2026-11-06T13:43:55Z'
+  exp-e04-s-ffn_down-q5_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_down-q5_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_down: q5_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 144a56800bc2e0bccf22f1023c2b1ba1761b099eb25aa127894db67107f10970
+    bytes: 1502066784
+    bpw: 7.75
+    created: '2026-11-06T13:44:19Z'
+  exp-e04-s-ffn_down-q6_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_down-q6_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_down: q6_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 73b720c11d66502a71f0772c69cffbf1e4c2997fff666d1f4bc89d5cb3921ae7
+    bytes: 1553246304
+    bpw: 8.02
+    created: '2026-11-06T13:44:40Z'
+  exp-e04-s-ffn_gate-q3_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_gate-q3_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_gate: q3_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: b9b9d2001b4b6b3d529b94679485d67c25cedcd4db338b1ad64dfe347ddd65df
+    bytes: 1402718304
+    bpw: 7.24
+    created: '2026-11-06T13:45:02Z'
+  exp-e04-s-ffn_gate-q4_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_gate-q4_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_gate: q4_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 9199abebd276cadc01165bad005f42e171240f8aa6207cffec7d5baf8ddfb35c
+    bytes: 1453897824
+    bpw: 7.5
+    created: '2026-11-06T13:45:28Z'
+  exp-e04-s-ffn_gate-q5_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_gate-q5_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_gate: q5_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 60fdca5cd2cc6fd4c40a52f6278f3c4ca72fc6a9966158e4a178fdaec0d1793a
+    bytes: 1502066784
+    bpw: 7.75
+    created: '2026-11-06T13:45:53Z'
+  exp-e04-s-ffn_gate-q6_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_gate-q6_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_gate: q6_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 5ef80d5317b6a52f94afb419e5cd44def914f80f68c3dfc41ebd654656ea7d3b
+    bytes: 1553246304
+    bpw: 8.02
+    created: '2026-11-06T13:46:14Z'
+  exp-e04-s-ffn_up-q3_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_up-q3_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_up: q3_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 8b01ec8191836d860f78362dd5088c1ad79b2e45e55bdd3b5043e2492440f2a5
+    bytes: 1402718304
+    bpw: 7.24
+    created: '2026-11-06T13:46:37Z'
+  exp-e04-s-ffn_up-q4_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_up-q4_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_up: q4_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 5708235f9ea4b1d5f4814907707d70530875262e9505e175deb4b6ef986daf83
+    bytes: 1453897824
+    bpw: 7.5
+    created: '2026-11-06T13:47:02Z'
+  exp-e04-s-ffn_up-q5_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_up-q5_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_up: q5_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 5669c47d58aec8e7c75f969198cb74ef1c056b7465c4e026a9aa3796acd05507
+    bytes: 1502066784
+    bpw: 7.75
+    created: '2026-11-06T13:47:27Z'
+  exp-e04-s-ffn_up-q6_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-ffn_up-q6_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      groups:
+        ffn_up: q6_K
+      imatrix: imatrix-bringup.gguf
+    requantized: false
+    sha256: 2a211433fc853824061a9c2e04fc719f5781df6bafbae54cf1c3e1428a451aa4
+    bytes: 1553246304
+    bpw: 8.02
+    created: '2026-11-06T13:47:50Z'
+  exp-e04-s-token_embd-q3_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-token_embd-q3_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      imatrix: imatrix-bringup.gguf
+      token_embd: q3_K
+    requantized: false
+    sha256: 90ea328d743c261f7cb91a17f96ab64986a03d652943364c2151b3dac5b6108d
+    bytes: 1498891872
+    bpw: 7.74
+    created: '2026-11-06T13:48:12Z'
+  exp-e04-s-token_embd-q4_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-token_embd-q4_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      imatrix: imatrix-bringup.gguf
+      token_embd: q4_K
+    requantized: false
+    sha256: 864e9eb07c8245091fead67ba69d3c99763cb335ac9088f221fad1b4f9d74637
+    bytes: 1529886816
+    bpw: 7.9
+    created: '2026-11-06T13:48:35Z'
+  exp-e04-s-token_embd-q5_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-token_embd-q5_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      imatrix: imatrix-bringup.gguf
+      token_embd: q5_K
+    requantized: false
+    sha256: b56089f084509bb543b32083a4ca1752f9f3820bc69da02698de33548821b237
+    bytes: 1559058528
+    bpw: 8.05
+    created: '2026-11-06T13:48:57Z'
+  exp-e04-s-token_embd-q6_K:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-token_embd-q6_K.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+      imatrix: imatrix-bringup.gguf
+      token_embd: q6_K
+    requantized: false
+    sha256: 5b908ac54c4c76f1f6432e605e6903e233d41bca1230bb28dacca7280a27aca4
+    bytes: 1590053472
+    bpw: 8.21
+    created: '2026-11-06T13:49:19Z'
+  exp-e04-s-baseline:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e04-s-baseline.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q8_0
+    requantized: false
+    sha256: 99a550319fdfdbe948dfbe6f0ec530c7616844d08eb15bd09e3a3cef7b497ef8
+    bytes: 1646573408
+    bpw: 8.5
+    created: '2026-11-06T13:49:41Z'
+  exp-e05-g3p6:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e05-g3p6.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q4_K_M
+      groups:
+        attn_k: q6_K
+        attn_output: q4_K
+        attn_q: q4_K
+        attn_v: q8_0
+        ffn_down: q3_K
+        ffn_gate: q3_K
+        ffn_up: q3_K
+      imatrix: imatrix-bringup.gguf
+      token_embd: q3_K
+    requantized: false
+    sha256: aec240c228d9f06216cc0662b93704610adc5f44032ac44f37b85f47d027e4a6
+    bytes: 698599008
+    bpw: 3.59
+    created: '2026-11-06T13:50:06Z'
+  exp-e05-g4p0:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e05-g4p0.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q4_K_M
+      groups:
+        attn_k: q6_K
+        attn_output: q4_K
+        attn_q: q4_K
+        attn_v: q6_K
+        ffn_down: q3_K
+        ffn_gate: q3_K
+        ffn_up: q4_K
+      imatrix: imatrix-bringup.gguf
+      token_embd: q4_K
+    requantized: false
+    sha256: c0d9c53d3b92d578ef707e47be8c433a68a394c23dc5fdfc2496a6d0c2ed7ab7
+    bytes: 778106976
+    bpw: 4.0
+    created: '2026-11-06T13:50:35Z'
+  exp-e05-g4p5:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e05-g4p5.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q4_K_M
+      groups:
+        attn_k: q8_0
+        attn_output: q5_K
+        attn_q: q4_K
+        attn_v: q8_0
+        ffn_down: q4_K
+        ffn_gate: q3_K
+        ffn_up: q4_K
+      imatrix: imatrix-bringup.gguf
+      token_embd: q5_K
+    requantized: false
+    sha256: 9923d4d7d5d95d48b8d8403df5a0e218254e562433a4b507bae3df635c3926e1
+    bytes: 872048736
+    bpw: 4.49
+    created: '2026-11-06T13:51:07Z'
+  exp-e05-g5p0:
+    file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e05-g5p0.gguf
+    kind: experiment
+    source: BF16
+    recipe:
+      base: Q4_K_M
+      groups:
+        attn_k: q6_K
+        attn_output: q5_K
+        attn_q: q4_K
+        attn_v: q8_0
+        ffn_down: q5_K
+        ffn_gate: q4_K
+        ffn_up: q4_K
+      imatrix: imatrix-bringup.gguf
+      token_embd: q5_K
+    requantized: false
+    sha256: 689468dfed7db7c05d6feb9761cb1466d95f948b7d28e373022f04d5a425434d
+    bytes: 968730720
+    bpw: 4.99
+    created: '2026-11-06T13:51:40Z'
+gpt-oss-20b:
+  exp-e10-ne-q8:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e10-ne-q8.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: q8_0
+        attn_output: q8_0
+        attn_q: q8_0
+        attn_v: q8_0
+      output: q8_0
+      token_embd: q8_0
+    requantized: true
+    sha256: d214b44b2401b1a933c43db24f086cff2472106b496df08346a4f4a541df4b4f
+    bytes: 12110350816
+    bpw: 4.63
+    created: '2026-11-07T11:58:24Z'
+  exp-e10-ne-q5:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e10-ne-q5.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: q5_0
+        attn_output: q5_0
+        attn_q: q5_0
+        attn_v: q5_0
+      output: q5_0
+      token_embd: q5_0
+    requantized: true
+    sha256: e63a64a75c2c74389eb41eb4610f319922336a59a3e375aa1010abd5ba9d97f6
+    bytes: 11437122016
+    bpw: 4.37
+    created: '2026-11-07T11:59:31Z'
+  exp-e10-ne-q4:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e10-ne-q4.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: q4_0
+        attn_output: q4_0
+        attn_q: q4_0
+        attn_v: q4_0
+      output: q4_0
+      token_embd: q4_0
+    requantized: true
+    sha256: f236f15487b88cacd51d2feb3687cc23ba988720dbdd6d1e191888320b6f73f6
+    bytes: 11212712416
+    bpw: 4.28
+    created: '2026-11-07T12:00:39Z'
+  exp-e11-kv8-rest4:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e11-kv8-rest4.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: q8_0
+        attn_output: iq4_nl
+        attn_q: iq4_nl
+        attn_v: q8_0
+      imatrix: imatrix-code.gguf
+      output: q8_0
+      token_embd: q8_0
+    requantized: true
+    sha256: 1760ed39ed4053f49b801e61612438eb5724fd2d55b84a6002d087d0d19a4e42
+    bytes: 11827235552
+    bpw: 4.52
+    created: '2026-11-07T12:01:47Z'
+  exp-e11-kv8-rest4-out5:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e11-kv8-rest4-out5.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: q8_0
+        attn_output: iq4_nl
+        attn_q: iq4_nl
+        attn_v: q8_0
+      imatrix: imatrix-code.gguf
+      output: q5_0
+      token_embd: q8_0
+    requantized: true
+    sha256: 4baff8f15e443576071684c378e28082194fc2d708fae0281a314d488a6ff8b9
+    bytes: 11610060512
+    bpw: 4.44
+    created: '2026-11-07T12:02:55Z'
+  exp-e11-attn8-out4:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e11-attn8-out4.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: q8_0
+        attn_output: q8_0
+        attn_q: q8_0
+        attn_v: q8_0
+      imatrix: imatrix-code.gguf
+      output: iq4_nl
+      token_embd: q8_0
+    requantized: true
+    sha256: 104e8d03045549927292a100fa4d36b9d1f992d8c4e9e6296deb534c13159f40
+    bytes: 11820784352
+    bpw: 4.52
+    created: '2026-11-07T12:04:03Z'
+  exp-e11-min-code:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e11-min-code.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: q5_0
+        attn_output: iq4_nl
+        attn_q: iq4_nl
+        attn_v: q5_0
+      imatrix: imatrix-code.gguf
+      output: iq4_nl
+      token_embd: q4_0
+    requantized: true
+    sha256: 99b276cec519123d52cb2cc930cd20818f1ef1c93ceee2c498913bedd976c8e1
+    bytes: 11221560032
+    bpw: 4.29
+    created: '2026-11-07T12:05:10Z'
+  exp-e11-min-gen:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e11-min-gen.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: q5_0
+        attn_output: iq4_nl
+        attn_q: iq4_nl
+        attn_v: q5_0
+      imatrix: imatrix-gen.gguf
+      output: iq4_nl
+      token_embd: q4_0
+    requantized: true
+    sha256: d9e3514ce2f0303cda1b4a97efbe673699b1f70c64d7ebd28fd1c7fd59f8dc61
+    bytes: 11221560032
+    bpw: 4.29
+    created: '2026-11-07T12:06:22Z'
+  exp-e12-only-attn8:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e12-only-attn8.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: q8_0
+        attn_output: q8_0
+        attn_q: q8_0
+        attn_v: q8_0
+      output: bf16
+      token_embd: bf16
+    requantized: true
+    sha256: 1c9a07164eeffbbfdede66ad74f9112f1ae038708908f238fa23b753126b6586
+    bytes: 13196226016
+    bpw: 5.04
+    created: '2026-11-07T12:18:01Z'
+  exp-e12-only-out8:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e12-only-out8.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: bf16
+        attn_output: bf16
+        attn_q: bf16
+        attn_v: bf16
+      output: q8_0
+      token_embd: bf16
+    requantized: true
+    sha256: 042cb6f499499fb51e4d4c172a04db363e409ef906dbd352e4049c9e61920f47
+    bytes: 13250485216
+    bpw: 5.06
+    created: '2026-11-07T12:19:26Z'
+  exp-e12-only-embd8:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e12-only-embd8.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: bf16
+        attn_output: bf16
+        attn_q: bf16
+        attn_v: bf16
+      output: bf16
+      token_embd: q8_0
+    requantized: true
+    sha256: acb639ba550bd1a6628e9ca4ee2b3a87d4b5c0c1e5103d71a3d44a88c39264f1
+    bytes: 13250485216
+    bpw: 5.06
+    created: '2026-11-07T12:21:04Z'
+  exp-e12-all-bf16:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e12-all-bf16.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: bf16
+        attn_output: bf16
+        attn_q: bf16
+        attn_v: bf16
+      output: bf16
+      token_embd: bf16
+    requantized: true
+    sha256: b6a134cf8edfb8446729e3e7e32c186d08f64fdb6640a273f5038baf7ae9ea71
+    bytes: 13793422816
+    bpw: 5.27
+    created: '2026-11-07T12:22:38Z'
+  exp-e13-out8:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e13-out8.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: bf16
+        attn_output: bf16
+        attn_q: bf16
+        attn_v: bf16
+      output: q8_0
+      token_embd: bf16
+    requantized: true
+    sha256: 042cb6f499499fb51e4d4c172a04db363e409ef906dbd352e4049c9e61920f47
+    bytes: 13250485216
+    bpw: 5.06
+    created: '2026-11-07T12:24:38Z'
+  exp-e13-out5:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e13-out5.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: bf16
+        attn_output: bf16
+        attn_q: bf16
+        attn_v: bf16
+      imatrix: imatrix-code.gguf
+      output: q5_0
+      token_embd: bf16
+    requantized: true
+    sha256: 941f5a1e9dc40bf88320bdc8508f7de64e537a5743542f8d4f93fc488387fdce
+    bytes: 13033310432
+    bpw: 4.98
+    created: '2026-11-07T12:26:12Z'
+  exp-e13-out4:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e13-out4.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: bf16
+        attn_output: bf16
+        attn_q: bf16
+        attn_v: bf16
+      imatrix: imatrix-code.gguf
+      output: iq4_nl
+      token_embd: bf16
+    requantized: true
+    sha256: ba529172ffa61a0fea3181156be6995e748ce7ed88423f39919e4a00a2a84108
+    bytes: 12960918752
+    bpw: 4.95
+    created: '2026-11-07T12:27:46Z'
+  exp-e13-out8-qo8:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e13-out8-qo8.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: bf16
+        attn_output: q8_0
+        attn_q: q8_0
+        attn_v: bf16
+      output: q8_0
+      token_embd: bf16
+    requantized: true
+    sha256: 00205d194eee7621a13e6c6b97d128f7ba163d31cf1e95a1e97b72c1a92ff399
+    bytes: 12719643616
+    bpw: 4.86
+    created: '2026-11-07T12:29:18Z'
+  exp-e13-out8-attn8:
+    file: gpt-oss-20b/gpt-oss-20b-exp-e13-out8-attn8.gguf
+    kind: experiment
+    source: MXFP4
+    recipe:
+      base: MXFP4_MOE
+      groups:
+        attn_k: q8_0
+        attn_output: q8_0
+        attn_q: q8_0
+        attn_v: q8_0
+      output: q8_0
+      token_embd: bf16
+    requantized: true
+    sha256: 230aef63f42ec9fb2634f4a956cdbace4cf884ca8ac25996b35a179f0a6d897e
+    bytes: 12653288416
+    bpw: 4.83
+    created: '2026-11-07T12:30:57Z'

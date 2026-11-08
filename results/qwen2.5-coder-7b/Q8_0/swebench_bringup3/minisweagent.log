@@ -1,0 +1,235 @@
+2026-11-06 23:26:15,289 - minisweagent - INFO - Loading dataset /home/soham/Lab/data/swebench/verified-78f471bf, split test...
+2026-11-06 23:26:15,489 - minisweagent - INFO - Instance filter: 500 -> 1 instances
+2026-11-06 23:26:15,490 - minisweagent - INFO - Running on 1 instances...
+2026-11-06 23:26:15,491 - minisweagent - INFO - Building agent config from specs: ['swebench_backticks.yaml', '/home/soham/Lab/configs/mswea_lab.yaml', 'model.model_kwargs.max_tokens=4096', 'model.model_class=litellm_textbased', 'model.model_kwargs.temperature=0.0']
+2026-11-06 23:26:16,779 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-7db54da9 -w /testbed --rm --network none --memory 6g --memory-swap 6g --pids-limit 4096 --cpus 6 --security-opt no-new-privileges docker.io/swebench/sweb.eval.x86_64.pydata_1776_xarray-4356:latest sleep 2h
+2026-11-06 23:26:17,094 - minisweagent.environment - INFO - Started container minisweagent-7db54da9 with ID cb2544c51360c2f7335bde2d9aaea655a141bdd26c22571f53913737282a01e8
+2026-11-06 23:27:26,043 - minisweagent - INFO - Saved trajectory to '/home/soham/Lab/results/qwen2.5-coder-7b/Q8_0/swebench_bringup3/pydata__xarray-4356/pydata__xarray-4356.traj.json'
+2026-11-06 23:27:27,052 - minisweagent - INFO - Loading dataset /home/soham/Lab/data/swebench/verified-78f471bf, split test...
+2026-11-06 23:27:27,144 - minisweagent - INFO - Instance filter: 500 -> 1 instances
+2026-11-06 23:27:27,145 - minisweagent - INFO - Skipping 1 existing instances
+2026-11-06 23:27:27,145 - minisweagent - INFO - Running on 1 instances...
+2026-11-06 23:27:27,145 - minisweagent - INFO - Building agent config from specs: ['swebench_backticks.yaml', '/home/soham/Lab/configs/mswea_lab.yaml', 'model.model_kwargs.max_tokens=4096', 'model.model_class=litellm_textbased', 'model.model_kwargs.temperature=0.0']
+2026-11-06 23:27:28,271 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-741cadff -w /testbed --rm --network none --memory 6g --memory-swap 6g --pids-limit 4096 --cpus 6 --security-opt no-new-privileges docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-20154:latest sleep 2h
+2026-11-06 23:27:28,523 - minisweagent.environment - INFO - Started container minisweagent-741cadff with ID 50b07cdc9948eca2c4ac7b771d38122091e513d4dcd2ee3b6ff6b1f6e852355c
+2026-11-06 23:34:38,729 - minisweagent - ERROR - Error processing instance sympy__sympy-20154: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - request (32774 tokens) exceeds the available context size (32768 tokens), try increasing it
+Traceback (most recent call last):
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 909, in completion
+    raise e
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 845, in completion
+    ) = self.make_sync_openai_chat_completion_request(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py", line 391, in sync_wrapper
+    result: Final = func(*args, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 556, in make_sync_openai_chat_completion_request
+    raw_response = openai_client.chat.completions.with_raw_response.create(**data, timeout=timeout)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 369, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1296, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'code': 400, 'message': 'request (32774 tokens) exceeds the available context size (32768 tokens), try increasing it', 'type': 'exceed_context_size_error', 'n_prompt_tokens': 32774, 'n_ctx': 32768}}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/main.py", line 6000, in completion
+    response = _complete_custom_openai(_dispatch_ctx)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/main.py", line 2746, in _complete_custom_openai
+    raise e
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/main.py", line 2718, in _complete_custom_openai
+    response = openai_chat_completions.completion(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 920, in completion
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 400 - {'error': {'code': 400, 'message': 'request (32774 tokens) exceeds the available context size (32768 tokens), try increasing it', 'type': 'exceed_context_size_error', 'n_prompt_tokens': 32774, 'n_ctx': 32768}}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/run/benchmarks/swebench.py", line 154, in process_instance
+    info = agent.run(task)
+           ^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/agents/default.py", line 98, in run
+    self.step()
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/run/benchmarks/utils/common.py", line 17, in step
+    return super().step()
+           ^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/agents/default.py", line 128, in step
+    return self.execute_actions(self.query())
+                                ^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/agents/default.py", line 149, in query
+    message = self.model.query(self.messages)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/models/litellm_model.py", line 82, in query
+    for attempt in retry(logger=logger, abort_exceptions=self.abort_exceptions):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 514, in __iter__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/models/litellm_model.py", line 84, in query
+    response = self._query(self._prepare_messages_for_api(messages), **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/models/litellm_textbased_model.py", line 22, in _query
+    return litellm.completion(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/chat_completions/dispatch.py", line 91, in completion
+    return _DISPATCH.run(
+           ^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/rust_bridge/dispatch.py", line 81, in run
+    return python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/utils.py", line 1983, in wrapper
+    raise e
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/utils.py", line 1834, in wrapper
+    result = original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/main.py", line 6122, in completion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2745, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2492, in exception_type
+    _map_openai_exception(
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 319, in _map_openai_exception
+    raise ContextWindowExceededError(
+litellm.exceptions.ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - request (32774 tokens) exceeds the available context size (32768 tokens), try increasing it
+2026-11-06 23:34:38,743 - minisweagent - INFO - Saved trajectory to '/home/soham/Lab/results/qwen2.5-coder-7b/Q8_0/swebench_bringup3/sympy__sympy-20154/sympy__sympy-20154.traj.json'
+2026-11-06 23:34:39,972 - minisweagent - INFO - Loading dataset /home/soham/Lab/data/swebench/verified-78f471bf, split test...
+2026-11-06 23:34:40,070 - minisweagent - INFO - Instance filter: 500 -> 1 instances
+2026-11-06 23:34:40,071 - minisweagent - INFO - Skipping 2 existing instances
+2026-11-06 23:34:40,072 - minisweagent - INFO - Running on 1 instances...
+2026-11-06 23:34:40,072 - minisweagent - INFO - Building agent config from specs: ['swebench_backticks.yaml', '/home/soham/Lab/configs/mswea_lab.yaml', 'model.model_kwargs.max_tokens=4096', 'model.model_class=litellm_textbased', 'model.model_kwargs.temperature=0.0']
+2026-11-06 23:34:41,263 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-666a357e -w /testbed --rm --network none --memory 6g --memory-swap 6g --pids-limit 4096 --cpus 6 --security-opt no-new-privileges docker.io/swebench/sweb.eval.x86_64.django_1776_django-15380:latest sleep 2h
+2026-11-06 23:34:41,440 - minisweagent.environment - INFO - Started container minisweagent-666a357e with ID 4f12818ce5bc9eb3b007879fe32ba5fec9b99e250a5c356ef9cfefefc3dc882f
+2026-11-06 23:35:50,606 - minisweagent - ERROR - Error processing instance django__django-15380: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - request (33229 tokens) exceeds the available context size (32768 tokens), try increasing it
+Traceback (most recent call last):
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 909, in completion
+    raise e
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 845, in completion
+    ) = self.make_sync_openai_chat_completion_request(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py", line 391, in sync_wrapper
+    result: Final = func(*args, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 556, in make_sync_openai_chat_completion_request
+    raw_response = openai_client.chat.completions.with_raw_response.create(**data, timeout=timeout)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 369, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1296, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'code': 400, 'message': 'request (33229 tokens) exceeds the available context size (32768 tokens), try increasing it', 'type': 'exceed_context_size_error', 'n_prompt_tokens': 33229, 'n_ctx': 32768}}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/main.py", line 6000, in completion
+    response = _complete_custom_openai(_dispatch_ctx)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/main.py", line 2746, in _complete_custom_openai
+    raise e
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/main.py", line 2718, in _complete_custom_openai
+    response = openai_chat_completions.completion(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 920, in completion
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 400 - {'error': {'code': 400, 'message': 'request (33229 tokens) exceeds the available context size (32768 tokens), try increasing it', 'type': 'exceed_context_size_error', 'n_prompt_tokens': 33229, 'n_ctx': 32768}}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/run/benchmarks/swebench.py", line 154, in process_instance
+    info = agent.run(task)
+           ^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/agents/default.py", line 98, in run
+    self.step()
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/run/benchmarks/utils/common.py", line 17, in step
+    return super().step()
+           ^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/agents/default.py", line 128, in step
+    return self.execute_actions(self.query())
+                                ^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/agents/default.py", line 149, in query
+    message = self.model.query(self.messages)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/models/litellm_model.py", line 82, in query
+    for attempt in retry(logger=logger, abort_exceptions=self.abort_exceptions):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 514, in __iter__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/models/litellm_model.py", line 84, in query
+    response = self._query(self._prepare_messages_for_api(messages), **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/minisweagent/models/litellm_textbased_model.py", line 22, in _query
+    return litellm.completion(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/chat_completions/dispatch.py", line 91, in completion
+    return _DISPATCH.run(
+           ^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/rust_bridge/dispatch.py", line 81, in run
+    return python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/utils.py", line 1983, in wrapper
+    raise e
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/utils.py", line 1834, in wrapper
+    result = original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/main.py", line 6122, in completion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2745, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2492, in exception_type
+    _map_openai_exception(
+  File "/home/soham/Lab/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 319, in _map_openai_exception
+    raise ContextWindowExceededError(
+litellm.exceptions.ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - request (33229 tokens) exceeds the available context size (32768 tokens), try increasing it
+2026-11-06 23:35:50,621 - minisweagent - INFO - Saved trajectory to '/home/soham/Lab/results/qwen2.5-coder-7b/Q8_0/swebench_bringup3/django__django-15380/django__django-15380.traj.json'

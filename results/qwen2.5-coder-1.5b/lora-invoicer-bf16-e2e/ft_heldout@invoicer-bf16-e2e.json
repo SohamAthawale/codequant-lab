@@ -1,0 +1,12 @@
+{
+  "suite": "ft_heldout@invoicer-bf16-e2e",
+  "n": 30,
+  "pass_plus": 1.0,
+  "pass_plus_ci": [
+    0.8864866068260312,
+    1.0
+  ],
+  "mean_f1": 0.9579,
+  "gen_errors": 0,
+  "run": "invoicer-bf16-e2e"
+}

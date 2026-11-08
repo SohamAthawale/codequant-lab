@@ -1,0 +1,24 @@
+{
+  "suite": "mbpp_plus",
+  "n": 378,
+  "pass_plus": 0.6058201058201058,
+  "pass_plus_ci": [
+    0.555729340094924,
+    0.6537816968864388
+  ],
+  "pass_base": 0.7063492063492064,
+  "pass_base_ci": [
+    0.6585455074370024,
+    0.7500010146766554
+  ],
+  "gen_errors": 0,
+  "harness_errors": 0,
+  "truncated": 1,
+  "mean_completion_tokens": 84.3,
+  "dataset_hash": "ee43ecabebf20deef4bb776a405ac5b1",
+  "max_tokens": 768,
+  "limit": null,
+  "sampling": {
+    "temperature": 0.0
+  }
+}

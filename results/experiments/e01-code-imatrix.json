@@ -1,0 +1,148 @@
+{
+ "id": "e01-code-imatrix",
+ "title": "Uniform + code importance matrix",
+ "model": "qwen2.5-coder-1.5b",
+ "source": "BF16",
+ "hypothesis": "An importance matrix from code lowers KLD at every size, most at low bits; IQ types (which need an imatrix) beat K-quant mixes of similar size. Caveat: the bring-up calibration and KLD corpora are both llama.cpp sources (different files), so this is in-domain and somewhat optimistic for the imatrix.",
+ "frontier": false,
+ "measure": [
+  "kld",
+  "kld_ood"
+ ],
+ "conclusion": "Code imatrix alone: OOD ratio 0.44 to 0.69, so the gain carries over to other projects. iq3m-c (4.02 bpw) vs Q3_K_M on benchmarks: retention 0.988 [0.935, 1.041], inconclusive. A good ingredient, not a method by itself.",
+ "status": "done",
+ "variants": {
+  "q3km-c": {
+   "variant": "exp-e01-q3km-c",
+   "recipe": {
+    "base": "Q3_K_M",
+    "imatrix": "imatrix-bringup.gguf"
+   },
+   "built": true,
+   "bytes": 824179296,
+   "bpw": 4.2711,
+   "kld_mean": 0.044025,
+   "kld_p99": 0.380918,
+   "same_top_p": 92.38,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.036957,
+   "kld_ood_p99": 0.434521,
+   "same_top_ood": 94.686,
+   "frontier_kld": 0.06468199999999999,
+   "kld_ratio": 0.6806375807798152,
+   "kld_ood_ratio": 0.7378266685300164
+  },
+  "iq3m-c": {
+   "variant": "exp-e01-iq3m-c",
+   "recipe": {
+    "base": "IQ3_M",
+    "imatrix": "imatrix-bringup.gguf"
+   },
+   "built": true,
+   "bytes": 776664672,
+   "bpw": 4.0249,
+   "kld_mean": 0.047279,
+   "kld_p99": 0.392315,
+   "same_top_p": 92.062,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.039804,
+   "kld_ood_p99": 0.458794,
+   "same_top_ood": 94.288,
+   "humaneval_plus": {
+    "pass": 0.6219512195121951,
+    "n": 164,
+    "ci": [
+     0.545748472106119,
+     0.6925716681086547
+    ]
+   },
+   "mbpp_plus": {
+    "pass": 0.5767195767195767,
+    "n": 378,
+    "ci": [
+     0.5263849712105585,
+     0.6255105306009298
+    ]
+   },
+   "frontier_kld": 0.10830435617875175,
+   "kld_ratio": 0.43653830435008556,
+   "kld_ood_ratio": 0.4605706582701523
+  },
+  "q4km-c": {
+   "variant": "exp-u4-code",
+   "recipe": {
+    "use": "exp-u4-code"
+   },
+   "built": true,
+   "bytes": 986049120,
+   "bpw": 5.11,
+   "kld_mean": 0.012065,
+   "kld_p99": 0.105297,
+   "same_top_p": 95.982,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.009836,
+   "kld_ood_p99": 0.111341,
+   "same_top_ood": 97.199,
+   "humaneval_plus": {
+    "pass": 0.6707317073170732,
+    "n": 164,
+    "ci": [
+     0.5956203559404486,
+     0.7380278403602346
+    ]
+   },
+   "mbpp_plus": {
+    "pass": 0.5767195767195767,
+    "n": 378,
+    "ci": [
+     0.5263849712105585,
+     0.6255105306009298
+    ]
+   },
+   "frontier_kld": 0.017976,
+   "kld_ratio": 0.6711726746773475,
+   "kld_ood_ratio": 0.7086965919734852
+  },
+  "iq4xs-c": {
+   "variant": "exp-e01-iq4xs-c",
+   "recipe": {
+    "base": "IQ4_XS",
+    "imatrix": "imatrix-bringup.gguf"
+   },
+   "built": true,
+   "bytes": 895732320,
+   "bpw": 4.642,
+   "kld_mean": 0.016826,
+   "kld_p99": 0.147571,
+   "same_top_p": 95.028,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.013629,
+   "kld_ood_p99": 0.154594,
+   "same_top_ood": 96.82,
+   "frontier_kld": 0.03672155757740763,
+   "kld_ratio": 0.458204964877414,
+   "kld_ood_ratio": 0.4799058035355578
+  },
+  "q5km-c": {
+   "variant": "exp-e01-q5km-c",
+   "recipe": {
+    "base": "Q5_K_M",
+    "imatrix": "imatrix-bringup.gguf"
+   },
+   "built": true,
+   "bytes": 1125050976,
+   "bpw": 5.8304,
+   "kld_mean": 0.003788,
+   "kld_p99": 0.031159,
+   "same_top_p": 97.584,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.003057,
+   "kld_ood_p99": 0.033018,
+   "same_top_ood": 98.367,
+   "frontier_kld": 0.0054839999999999976,
+   "kld_ratio": 0.6907366885485051,
+   "kld_ood_ratio": 0.7784568372803665
+  }
+ },
+ "updated": "2026-11-07T11:56:32Z"
+}

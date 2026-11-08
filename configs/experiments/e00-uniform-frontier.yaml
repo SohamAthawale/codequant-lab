@@ -1,0 +1,18 @@
+id: e00-uniform-frontier
+title: Uniform quantization frontier
+model: qwen2.5-coder-1.5b
+source: BF16
+ref: BF16
+frontier: true
+hypothesis: >-
+  Baseline curve. Plain uniform llama-quantize mixes (no importance matrix) trace how divergence from BF16 grows as
+  bits per weight shrink. Every other method is scored by how far below this curve it lands at the same size.
+variants:
+  q2k: {base: Q2_K}
+  q3km: {base: Q3_K_M}
+  q4km: {use: exp-u4}
+  q5km: {base: Q5_K_M}
+  q6k: {base: Q6_K}
+  q8: {use: exp-q8}
+measure: [kld, kld_ood]
+conclusion: 'Baseline frontier (BF16 reference, both corpora). Q2_K collapses (OOD KLD 0.27, 40.8% on HE+/MBPP+ combined vs 63.3% BF16); Q3_K_M 59.8%; Q4_K_M 62.5%, same as Q8_0. Every other method is scored against this curve.'

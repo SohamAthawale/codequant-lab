@@ -1,0 +1,27 @@
+minisweagent: INFO: Results will be saved to                                    
+/home/soham/Lab/results/qwen2.5-coder-7b/Q8_0/swebench_bringup3                 
+Logging to '/home/soham/Lab/results/qwen2.5-coder-7b/Q8_0/swebench_bringup3/minisweagent.log'
+minisweagent: INFO: Loading dataset                                             
+/home/soham/Lab/data/swebench/verified-78f471bf, split test...                  
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 500 examples [00:00, 16541.01 examples/s]
+minisweagent: INFO: Instance filter: 500 -> 1 instances                         
+minisweagent: INFO: Running on 1 instances...                                   
+minisweagent: INFO: Building agent config from specs:                           
+['swebench_backticks.yaml', '/home/soham/Lab/configs/mswea_lab.yaml',           
+'model.model_kwargs.max_tokens=4096', 'model.model_class=litellm_textbased',    
+'model.model_kwargs.temperature=0.0']                                           
+minisweagent.environment: DEBUG: Starting container with command: docker run -d 
+--name minisweagent-7db54da9 -w /testbed --rm --network none --memory 6g        
+--memory-swap 6g --pids-limit 4096 --cpus 6 --security-opt no-new-privileges    
+docker.io/swebench/sweb.eval.x86_64.pydata_1776_xarray-4356:latest sleep 2h     
+minisweagent.environment: INFO: Started container minisweagent-7db54da9 with ID 
+cb2544c51360c2f7335bde2d9aaea655a141bdd26c22571f53913737282a01e8                
+minisweagent: INFO: Saved trajectory to                                         
+'/home/soham/Lab/results/qwen2.5-coder-7b/Q8_0/swebench_bringup3/pydata__xarray-
+4356/pydata__xarray-4356.traj.json'                                             
+  Overall Progress ($0.00) ━━━━━━━━━━━━━━━━━━━━━━━ 1/1 100% 0:01:10 eta: 0:00:00
+┏━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Exit Status    ┃ Count ┃ Most recent instances                               ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ LimitsExceeded │     1 │ pydata__xarray-4356                                 │
+└────────────────┴───────┴─────────────────────────────────────────────────────┘

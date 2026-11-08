@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Experiment Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>LLM Experiment Bench <small>RTX 5060 Ti · llama.cpp b12144</small></h1>
+  <div class="strip" aria-live="polite">
+    <div class="gauge"><b id="g-temp">–</b><span>°C</span><svg id="sp-temp" width="70" height="18" aria-hidden="true"></svg></div>
+    <div class="gauge"><b id="g-power">–</b><span>W</span><svg id="sp-power" width="70" height="18" aria-hidden="true"></svg></div>
+    <div class="gauge"><b id="g-vram">–</b><span id="g-vram-t">/ – GiB</span></div>
+    <div class="gauge"><b id="g-util">–</b><span>% util</span></div>
+    <div class="gauge"><b id="g-sm">–</b><span>MHz</span></div>
+    <span class="chip" id="c-throttle"><i></i>clocks</span>
+  </div>
+  <div class="strip"><span class="chip" id="c-llm"><i></i>server</span><span class="chip" id="c-lock"><i></i>GPU lock</span></div>
+</header>
+<nav class="tabsbar" aria-label="Sections">
+  <button type="button" data-go="experiments">Experiments</button>
+  <button type="button" data-go="tests">Tests</button>
+  <button type="button" data-go="quantize">Quantize</button>
+  <button type="button" data-go="runtime">Runtime &amp; sampling</button>
+  <button type="button" data-go="finetune">Fine-tune</button>
+</nav>
+<div class="activity" id="activity" aria-live="polite"></div>
+
+<main>
+<!-- ============================================================== EXPERIMENTS ====================================== -->
+<section data-view="experiments" hidden>
+  <div class="stack">
+    <section class="panel" aria-labelledby="x-h">
+      <div class="inline" style="justify-content:space-between">
+        <h2 id="x-h" style="margin:0">Quantization experiments</h2>
+        <div class="inline"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Model <select id="x-model"></select></label>
+          <button type="button" id="x-runall">Run unfinished experiments</button>
+          <button type="button" class="primary" id="x-confirm">Confirm top 3 on benchmarks</button></div>
+      </div>
+      <p id="x-best" style="margin:12px 0 6px"></p>
+      <p class="note">Each method is scored by its KLD divided by the uniform frontier's KLD at the same bits per weight (×&nbsp;frontier); under 1.00× is better than plain uniform quantization of the same size. Two held-out corpora: <b>in-domain</b> shares a source project with the calibration text (so calibrated methods have an open-book advantage there), <b>out-of-domain</b> is code from six other projects the methods never saw. Ranking uses out-of-domain. The leaderboard is a shortlist: a method is only chosen after the <b>benchmark gate</b> (HumanEval+ and MBPP+, paired against the size-matched uniform variant; confirmed = retention lower bound ≥ 97%).</p>
+      <div class="msg" id="x-msg" role="status"></div>
+      <div class="tabs" id="x-corpus" role="group" aria-label="Held-out corpus" style="margin-top:10px"></div>
+      <div class="chart" id="x-chart"></div>
+    </section>
+    <section class="panel" aria-labelledby="x-lb-h"><h2 id="x-lb-h">Leaderboard</h2><div class="tablewrap"><table id="x-lb"></table></div></section>
+    <div class="stack" id="x-cards"></div>
+  </div>
+</section>
+
+<!-- ============================================================== TESTS ============================================ -->
+<section data-view="tests" hidden>
+  <div class="grid2">
+    <aside class="stack">
+      <section class="panel" aria-labelledby="t-run-h">
+        <h2 id="t-run-h">Run tests</h2>
+        <form class="form" id="t-form">
+          <label class="f">Model <select id="t-model"></select></label>
+          <label class="f">Variant <select id="t-variant"></select></label>
+          <div role="group" aria-labelledby="t-tests-h"><span id="t-tests-h" style="font-size:12px;color:var(--ink-2)">Tests</span><div class="checks" id="t-tests"></div></div>
+          <div class="row">
+            <label class="f">Limit per test <input type="number" id="t-limit" min="1" step="1" placeholder="all"></label>
+            <label class="f" style="flex:0 0 auto;min-width:0;flex-direction:row;align-items:center;gap:6px;padding-bottom:8px"><input type="checkbox" id="t-force"> Rerun</label>
+          </div>
+          <button class="primary" type="submit" id="t-run">Run tests</button>
+          <div class="msg" id="t-msg" role="status"></div>
+          <p class="note">Jobs run one at a time and wait for the GPU. Finished tests are skipped unless you tick Rerun.</p>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="t-q-h"><h2 id="t-q-h">Queue</h2><ul class="jobs" id="t-jobs"></ul></section>
+    </aside>
+    <div class="stack">
+      <section class="panel" aria-labelledby="t-now-h"><h2 id="t-now-h">Now running</h2><div id="t-now"><p class="idle">Nothing running.</p></div></section>
+      <section class="panel" aria-labelledby="t-res-h">
+        <h2 id="t-res-h">Results</h2>
+        <div class="tabs" id="t-mtabs" role="group" aria-label="Model"></div>
+        <div class="tablewrap"><table id="t-table"></table></div>
+        <div id="t-drill"></div>
+      </section>
+      <section class="panel" aria-labelledby="t-cmp-h">
+        <h2 id="t-cmp-h">Compare two variants</h2>
+        <div class="row">
+          <label class="f">Test <select id="c-suite"></select></label>
+          <label class="f">Variant A <select id="c-a"></select></label>
+          <label class="f">Reference B <select id="c-b"></select></label>
+          <button type="button" id="c-btn" style="flex:0 0 auto">Compare</button>
+        </div>
+        <div class="stack" id="c-out" style="gap:6px;margin-top:12px"><span class="note">Paired on the same problems: McNemar's exact test and retention (A ÷ B) with a bootstrap 95% interval.</span></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== QUANTIZE ========================================= -->
+<section data-view="quantize" hidden>
+  <div class="grid2">
+    <aside class="stack">
+      <form class="panel form" id="q-form" aria-labelledby="q-h" onsubmit="return false">
+        <h2 id="q-h">Recipe</h2>
+        <label class="f">Model <select id="q-model"></select></label>
+        <label class="f">Source to quantize from <select id="q-source"></select></label>
+        <button type="button" id="q-convert" hidden>Convert original weights to BF16 (best source)</button>
+        <p class="note" id="q-requant" hidden>This source is already quantized. Requantizing compounds error; convert to BF16 for real experiments.</p>
+        <label class="f">Base mix (llama-quantize type) <select id="q-base"></select></label>
+        <div class="row">
+          <label class="f">Importance matrix <select id="q-imatrix"></select></label>
+          <button type="button" id="q-imx" style="flex:0 0 auto" title="Build one from the calibration corpus on this source">Build</button>
+        </div>
+        <div class="row">
+          <label class="f">Token embeddings <select id="q-embd"></select></label>
+          <label class="f">Output head <select id="q-output"></select></label>
+        </div>
+        <h3 style="margin-top:4px">Per tensor group</h3>
+        <div class="rules" id="q-rules"></div>
+        <h3 style="margin-top:4px">Layer ranges <span class="note" id="q-layers-n"></span></h3>
+        <div class="rules">
+          <span class="g">First <input type="number" id="q-first" min="0" max="200" value="0" style="width:64px"> layers</span><select id="q-first-t" aria-label="type for first layers"></select>
+          <span class="g">Last <input type="number" id="q-last" min="0" max="200" value="0" style="width:64px"> layers</span><select id="q-last-t" aria-label="type for last layers"></select>
+          <span class="g"><input type="checkbox" id="q-range-on" aria-label="use custom range"> Layers <input type="number" id="q-range-a" min="0" value="0" style="width:56px"> to <input type="number" id="q-range-b" min="0" value="0" style="width:56px"></span><select id="q-range-t" aria-label="type for custom range"></select>
+        </div>
+        <p class="note">When several rules match a tensor, the highest precision wins. Embeddings and the output head have their own settings.</p>
+        <h3 style="margin-top:4px">Fit check</h3>
+        <div class="row">
+          <label class="f">Context <select id="q-ctx"><option value="8192">8K</option><option value="16384">16K</option><option value="32768" selected>32K</option><option value="65536">64K</option><option value="131072">128K</option></select></label>
+          <label class="f">KV cache <select id="q-kv"><option>f16</option><option>q8_0</option><option>q4_0</option></select></label>
+          <label class="f">Budget GiB <input type="number" id="q-budget" value="15.0" step="0.1" min="1" max="16"></label>
+        </div>
+      </form>
+    </aside>
+    <div class="stack">
+      <section class="panel" aria-labelledby="q-out-h">
+        <h2 id="q-out-h">What this recipe builds</h2>
+        <div class="tiles" id="q-tiles"></div>
+        <div style="margin-top:14px"><div class="vbar" id="q-vbar" role="img" aria-label="VRAM use against the budget"></div><div class="vbar-legend" id="q-vlegend"></div></div>
+        <h3 style="margin-top:16px">Bits per weight, by tensor group and layer</h3>
+        <div class="heat" id="q-heat"></div>
+        <div class="legend" id="q-legend"></div>
+        <div class="inline" id="q-special" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:14px">
+          <button type="button" id="q-dry" style="flex:0 0 auto">Preview exact sizes</button>
+          <label class="f">Variant name <input type="text" id="q-name" placeholder="s4-code" maxlength="40"></label>
+          <button type="button" class="primary" id="q-build" style="flex:0 0 auto">Build variant</button>
+        </div>
+        <p class="note" id="q-exact" style="margin-top:8px"></p>
+        <div class="msg" id="q-msg" role="status"></div>
+      </section>
+      <section class="panel" aria-labelledby="q-exp-h">
+        <h2 id="q-exp-h">Variants of this model</h2>
+        <div class="inline" style="margin-bottom:8px"><button type="button" id="q-kldbase" hidden></button>
+          <label class="f" style="flex-direction:row;align-items:center;gap:6px">Quick test size <input type="number" id="q-qlimit" value="40" min="5" max="164" style="width:70px"></label></div>
+        <div class="tablewrap"><table id="q-exps"></table></div>
+        <div class="cols2" style="margin-top:14px">
+          <div class="chart" id="q-chart1"></div>
+          <div class="chart" id="q-chart2"></div>
+        </div>
+        <p class="note">Left: how far each variant's next-token predictions drift from the reference (KLD on held-out code). Right: HumanEval+ pass rate. Smaller and higher-left is better.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== RUNTIME ========================================== -->
+<section data-view="runtime" hidden>
+  <div class="stack">
+    <section class="panel" aria-labelledby="r-load-h">
+      <h2 id="r-load-h">Load a model</h2>
+      <div class="row">
+        <label class="f">Model <select id="r-model"></select></label>
+        <label class="f">Variant <select id="r-variant"></select></label>
+        <label class="f">Context <select id="r-ctx"><option value="8192">8K</option><option value="16384">16K</option><option value="32768" selected>32K</option><option value="65536">64K</option></select></label>
+        <label class="f">KV cache <select id="r-kv"><option>f16</option><option>q8_0</option><option>q4_0</option></select></label>
+        <button type="button" class="primary" id="r-load" style="flex:0 0 auto">Load</button>
+      </div>
+      <p class="note" style="margin-top:8px">Loaded now: <span id="r-loaded">–</span></p>
+      <div class="msg" id="r-loadmsg" role="status"></div>
+      <div class="banner warn" id="r-busy" hidden></div>
+    </section>
+    <section class="panel" aria-labelledby="r-p-h">
+      <h2 id="r-p-h">Prompt</h2>
+      <div class="form">
+        <label class="f">System prompt (optional) <textarea id="r-system" rows="2" placeholder="You are a concise senior Python engineer."></textarea></label>
+        <label class="f">Prompt <textarea id="r-prompt" rows="4">Write a Python function that returns the n-th Fibonacci number iteratively. Code only.</textarea></label>
+        <div class="inline">
+          <button type="button" class="primary" id="r-send-both">Send to A and B</button>
+          <button type="button" id="r-send-a">Send to A</button>
+          <button type="button" id="r-send-b">Send to B</button>
+          <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="r-colour" checked> Colour tokens by confidence</label>
+        </div>
+        <div class="msg" id="r-msg" role="status"></div>
+      </div>
+    </section>
+    <div class="cols2">
+      <section class="panel" aria-labelledby="r-a-h">
+        <h2 id="r-a-h">Settings A</h2>
+        <div class="fgrid" id="r-a-fields"></div>
+        <h3 style="margin-top:14px">Answer A</h3>
+        <div class="answer" id="r-a-out"><span class="note">Send a prompt to see the answer.</span></div>
+        <div class="stats" id="r-a-stats"></div>
+      </section>
+      <section class="panel" aria-labelledby="r-b-h">
+        <h2 id="r-b-h">Settings B <button type="button" class="ghost" id="r-copy">copy A → B</button></h2>
+        <div class="fgrid" id="r-b-fields"></div>
+        <h3 style="margin-top:14px">Answer B</h3>
+        <div class="answer" id="r-b-out"><span class="note">Send a prompt to see the answer.</span></div>
+        <div class="stats" id="r-b-stats"></div>
+      </section>
+    </div>
+    <div class="legend"><span><i style="background:var(--p-lo)"></i>model was under 50% sure of this token</span><span><i style="background:var(--p-mid)"></i>50–85%</span><span>unshaded: over 85%. Hover a token for the alternatives it considered.</span></div>
+    <section class="panel" aria-labelledby="r-t-h">
+      <h2 id="r-t-h">Test settings A</h2>
+      <div class="row">
+        <div class="checks" id="r-tests" style="flex-direction:row;flex-wrap:wrap;gap:6px 16px">
+          <label><input type="checkbox" value="humaneval_plus" checked> HumanEval+</label>
+          <label><input type="checkbox" value="mbpp_plus"> MBPP+</label>
+        </div>
+        <label class="f">Problems <input type="number" id="r-limit" value="40" min="5" max="400"></label>
+        <button type="button" id="r-test" style="flex:0 0 auto">Run with settings A</button>
+      </div>
+      <div class="msg" id="r-testmsg" role="status"></div>
+      <p class="note">Runs on the selected model and variant with A's sampling. Results land under their own key in the Tests tab, separate from the greedy protocol runs.</p>
+    </section>
+  </div>
+</section>
+
+<!-- ============================================================== FINE-TUNE ======================================== -->
+<section data-view="finetune" hidden>
+  <div class="banner warn" id="f-nohf" hidden style="margin-bottom:14px">No model has its original weights downloaded yet. Run <code>uv run lab fetch-hf qwen2.5-coder-1.5b</code>.</div>
+  <div class="grid2">
+    <aside class="stack">
+      <section class="panel" aria-labelledby="f-d-h">
+        <h2 id="f-d-h">Dataset</h2>
+        <label class="f">Training data <select id="f-dataset"></select></label>
+        <div id="f-preview" style="margin-top:10px"></div>
+        <details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px">Upload a dataset (JSONL)</summary>
+          <div class="form" style="margin-top:10px">
+            <p class="note">One chat per line: {"messages": [{"role": "user", "content": "…"}, {"role": "assistant", "content": "…"}]}. Optional "check": ["substring", …] marks what a correct answer must contain; "split": "heldout" keeps a row out of training.</p>
+            <label class="f">Name <input type="text" id="f-newname" maxlength="60" placeholder="my-data"></label>
+            <label class="f">File <input type="file" id="f-file" accept=".jsonl,.json,.txt"></label>
+            <label class="f">…or paste <textarea id="f-paste" rows="4"></textarea></label>
+            <button type="button" id="f-upload">Check and save</button>
+            <div class="msg" id="f-upmsg" role="status"></div>
+          </div>
+        </details>
+      </section>
+      <section class="panel form" aria-labelledby="f-s-h">
+        <h2 id="f-s-h">Training</h2>
+        <label class="f">Model <select id="f-model"></select></label>
+        <label class="f">Serve the adapter on <select id="f-base"></select></label>
+        <label class="f">Run name <input type="text" id="f-run" value="invoicer-r16" maxlength="40"></label>
+        <div class="fgrid">
+          <label class="f">LoRA rank <input type="number" id="f-r" value="16" min="1" max="256"></label>
+          <label class="f">Alpha <input type="number" id="f-alpha" value="32" min="1" max="512"></label>
+          <label class="f">Dropout <input type="number" id="f-dropout" value="0.05" step="0.01" min="0" max="0.5"></label>
+          <label class="f">Learning rate <input type="number" id="f-lr" value="0.0002" step="0.00001" min="0.000001" max="0.01"></label>
+          <label class="f">Epochs <input type="number" id="f-epochs" value="3" min="1" max="20"></label>
+          <label class="f">Batch <input type="number" id="f-batch" value="4" min="1" max="64"></label>
+          <label class="f">Grad accum <input type="number" id="f-accum" value="2" min="1" max="64"></label>
+          <label class="f">Max tokens <input type="number" id="f-maxlen" value="1024" min="128" max="8192"></label>
+          <label class="f">Weights <select id="f-quant"><option value="none">bf16 (LoRA)</option><option value="4bit">4-bit (QLoRA)</option></select></label>
+        </div>
+        <div role="group" aria-label="Target modules"><span style="font-size:12px;color:var(--ink-2)">Adapt these layers</span><div class="checks" id="f-targets" style="flex-direction:row;flex-wrap:wrap;gap:4px 12px"></div></div>
+        <button type="button" class="primary" id="f-start">Start training</button>
+        <div class="msg" id="f-msg" role="status"></div>
+        <p class="note">Training stops the model server and holds the GPU. Use 4-bit for 7B-class models; 1.5B fits comfortably in bf16.</p>
+      </section>
+    </aside>
+    <div class="stack">
+      <section class="panel" aria-labelledby="f-runtitle">
+        <div class="inline" style="justify-content:space-between"><h2 id="f-runtitle">Run</h2><button type="button" id="f-stop" hidden>Stop training</button></div>
+        <div class="stats" id="f-runstats"></div>
+        <div class="banner bad" id="f-err" hidden style="margin-top:8px"></div>
+        <div class="chart" id="f-chart" style="margin-top:10px"></div>
+      </section>
+      <section class="panel" id="f-compare" hidden aria-labelledby="f-c-h">
+        <div class="inline" style="justify-content:space-between"><h2 id="f-c-h">Before and after</h2><button type="button" class="primary" id="f-testba">Test before &amp; after</button></div>
+        <div class="msg" id="f-cmpmsg" role="status"></div>
+        <div id="f-cmpout"></div>
+        <p class="note">Both models answer the run's held-out questions, which were never trained on. A question counts as correct when the answer names the right API.</p>
+      </section>
+      <section class="panel" aria-labelledby="f-r-h"><h2 id="f-r-h">Runs</h2><ul class="jobs" id="f-runs"></ul></section>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script src="/static/core.js"></script>
+<script src="/static/tests.js"></script>
+<script src="/static/experiments.js"></script>
+<script src="/static/quantize.js"></script>
+<script src="/static/runtime.js"></script>
+<script src="/static/finetune.js"></script>
+<script>LAB.boot();</script>
+</body>
+</html>

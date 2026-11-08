@@ -1,0 +1,157 @@
+{
+ "id": "e11-gptoss-selective",
+ "title": "gpt-oss selective non-expert precision (code imatrix)",
+ "model": "gpt-oss-20b",
+ "source": "MXFP4",
+ "hypothesis": "Campaign 1's lesson (greedy, sensitivity-driven allocation) applied to the only lever gpt-oss has: which of attention Q/K/V/O and the output head can drop to 4-5 bits. K/V are tiny (36 MiB at Q8_0) and every token reads them; the output head (201K vocab) is the biggest single VRAM tensor (587 MiB at Q8_0).",
+ "frontier": false,
+ "measure": [
+  "kld",
+  "kld_ood"
+ ],
+ "conclusion": null,
+ "status": "done",
+ "variants": {
+  "kv8-rest4": {
+   "variant": "exp-e11-kv8-rest4",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "imatrix": "imatrix-code.gguf",
+    "groups": {
+     "attn_q": "iq4_nl",
+     "attn_k": "q8_0",
+     "attn_v": "q8_0",
+     "attn_output": "iq4_nl"
+    },
+    "output": "q8_0",
+    "token_embd": "q8_0"
+   },
+   "built": true,
+   "bytes": 11827235552,
+   "bpw": 4.524,
+   "kld_mean": 0.024575,
+   "kld_p99": 0.339013,
+   "same_top_p": 95.835,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.120446,
+   "kld_ood_p99": 1.850377,
+   "same_top_ood": 87.922,
+   "frontier_kld": 0.03068250288029139,
+   "kld_ratio": 0.8009450889935552,
+   "kld_ood_ratio": 0.6859451687998983
+  },
+  "kv8-rest4-out5": {
+   "variant": "exp-e11-kv8-rest4-out5",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "imatrix": "imatrix-code.gguf",
+    "groups": {
+     "attn_q": "iq4_nl",
+     "attn_k": "q8_0",
+     "attn_v": "q8_0",
+     "attn_output": "iq4_nl"
+    },
+    "output": "q5_0",
+    "token_embd": "q8_0"
+   },
+   "built": true,
+   "bytes": 11610060512,
+   "bpw": 4.4409,
+   "kld_mean": 0.025675,
+   "kld_p99": 0.351251,
+   "same_top_p": 95.511,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.121608,
+   "kld_ood_p99": 1.870425,
+   "same_top_ood": 87.561,
+   "frontier_kld": 0.060245048752411795,
+   "kld_ratio": 0.42617610130114053,
+   "kld_ood_ratio": 0.3831528195981415
+  },
+  "attn8-out4": {
+   "variant": "exp-e11-attn8-out4",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "imatrix": "imatrix-code.gguf",
+    "groups": {
+     "attn_q": "q8_0",
+     "attn_k": "q8_0",
+     "attn_v": "q8_0",
+     "attn_output": "q8_0"
+    },
+    "output": "iq4_nl",
+    "token_embd": "q8_0"
+   },
+   "built": true,
+   "bytes": 11820784352,
+   "bpw": 4.5215,
+   "kld_mean": 0.015729,
+   "kld_p99": 0.20662,
+   "same_top_p": 95.976,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.085152,
+   "kld_ood_p99": 1.511869,
+   "same_top_ood": 89.873,
+   "frontier_kld": 0.03131168106094927,
+   "kld_ratio": 0.502336491272473,
+   "kld_ood_ratio": 0.47638447823486735
+  },
+  "min-code": {
+   "variant": "exp-e11-min-code",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "imatrix": "imatrix-code.gguf",
+    "groups": {
+     "attn_q": "iq4_nl",
+     "attn_k": "q5_0",
+     "attn_v": "q5_0",
+     "attn_output": "iq4_nl"
+    },
+    "output": "iq4_nl",
+    "token_embd": "q4_0"
+   },
+   "built": true,
+   "bytes": 11221560032,
+   "bpw": 4.2923,
+   "kld_mean": 0.19485,
+   "kld_p99": 2.453956,
+   "same_top_p": 86.907,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.867545,
+   "kld_ood_p99": 8.35799,
+   "same_top_ood": 73.746,
+   "frontier_kld": 0.26930716068311594,
+   "kld_ratio": 0.7235232791647638,
+   "kld_ood_ratio": 1.3249572513742858
+  },
+  "min-gen": {
+   "variant": "exp-e11-min-gen",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "imatrix": "imatrix-gen.gguf",
+    "groups": {
+     "attn_q": "iq4_nl",
+     "attn_k": "q5_0",
+     "attn_v": "q5_0",
+     "attn_output": "iq4_nl"
+    },
+    "output": "iq4_nl",
+    "token_embd": "q4_0"
+   },
+   "built": true,
+   "bytes": 11221560032,
+   "bpw": 4.2923,
+   "kld_mean": 0.19369,
+   "kld_p99": 2.448717,
+   "same_top_p": 87.029,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.885666,
+   "kld_ood_p99": 8.182978,
+   "same_top_ood": 73.63,
+   "frontier_kld": 0.26930716068311594,
+   "kld_ratio": 0.7192159299020945,
+   "kld_ood_ratio": 1.3526325308723561
+  }
+ },
+ "updated": "2026-11-07T12:07:10Z"
+}

@@ -1,0 +1,14 @@
+0.10 minutes
+[1]4.0084,[2]5.2219,[3]3.6071,[4]3.3495,[5]3.3593,[6]3.2853,[7]3.4532,[8]3.6515,[9]3.6695,[10]3.6527,[11]3.6485,[12]3.6788,[13]3.7335,[14]3.9073,[15]3.9616,[16]3.9806,[17]4.0948,[18]4.3097,[19]4.4167,[20]4.5385,[21]4.3246,[22]4.5145,[23]4.5719,[24]4.6162,[25]4.6302,[26]4.4316,[27]4.3882,[28]4.4582,[29]4.4601,[30]4.4245,[31]4.3911,[32]4.3280,
+
+ Container codequant-lab-tools-run-ba27aecd6fcc Creating 
+ Container codequant-lab-tools-run-ba27aecd6fcc Created 
+0.00.394.456 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.223.071 I cmn          init: llama threadpool init, n_threads = 3
+0.01.266.066 I 
+0.01.266.152 I system_info: n_threads = 3 (n_threads_batch = 3) / 18 | CUDA : ARCHS = 1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.266.216 I perplexity: saving all logits to /work/kld/qwen2.5-coder-1.5b__Q8_0__0ddd9e8019ce__c1024x32.kld
+0.01.266.222 I perplexity: tokenizing the input ..
+0.01.588.739 I perplexity: tokenization took 322.51 ms
+0.01.588.881 I perplexity: calculating perplexity over 32 chunks, n_ctx=1024, batch_size=2048, n_seq=2
+0.02.148.364 I perplexity: 0.43 seconds per pass - ETA 0.09.341.022 I Final estimate: PPL = 4.3280 +/- 0.08872

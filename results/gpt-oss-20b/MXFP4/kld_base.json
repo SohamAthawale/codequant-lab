@@ -1,0 +1,28 @@
+{
+  "model": "gpt-oss-20b",
+  "ref": "MXFP4",
+  "base_file": "work/kld/gpt-oss-20b__MXFP4__0ddd9e8019ce__c1024x32.kld",
+  "base_bytes": 6576643860,
+  "corpus": "data/bringup/heldout_code.txt",
+  "corpus_sha256": "0ddd9e8019cef64539ef0ba6aa9c9d84bffbfd6ccc5507105a172a02a6d0c312",
+  "ctx": 1024,
+  "chunks": 32,
+  "ref_ppl": 3.7792,
+  "start": "2026-11-07T05:58:51Z",
+  "end": "2026-11-07T05:59:21Z",
+  "gguf_sha256": "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+  "gpu": {
+    "rows": 30,
+    "temp_max_c": 66.0,
+    "temp_mean_c": 49.83,
+    "temp_ge_90_s": 0,
+    "power_max_w": 136.99,
+    "power_mean_w": 62.83,
+    "vram_max_mib": 13524.0,
+    "sm_clock_mean_mhz": 2609.8,
+    "sm_clock_min_mhz": 795.0,
+    "throttled_frac": 0.0,
+    "thermal_frac": 0.0,
+    "reasons_seen": {}
+  }
+}

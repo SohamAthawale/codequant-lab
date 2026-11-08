@@ -1,0 +1,8 @@
+#!/bin/sh
+# OpenAI's reference apply_patch (openai/gpt-oss@27702013 gpt_oss/tools/apply_patch.py, Apache-2.0), unmodified.
+# gpt-oss is trained to edit files with it: `apply_patch <<'PATCH' *** Begin Patch ... *** End Patch PATCH`.
+# It needs Python >= 3.7. SWE-bench images activate an old testbed env (3.5/3.6 for some), so prefer conda base.
+for py in /opt/miniconda3/bin/python3 python3; do
+  if command -v "$py" >/dev/null 2>&1; then exec "$py" /opt/apply_patch/apply_patch.py "$@"; fi
+done
+echo "apply_patch: no python3 found" >&2; exit 127

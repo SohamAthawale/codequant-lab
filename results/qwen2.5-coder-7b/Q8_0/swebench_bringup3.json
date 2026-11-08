@@ -1,0 +1,20 @@
+{
+  "suite": "swebench_bringup3",
+  "n": 3,
+  "resolved": 0,
+  "resolve_rate": 0.0,
+  "resolve_ci": [
+    0.0,
+    0.5614970317550454
+  ],
+  "exit_status": {
+    "LimitsExceeded": 1,
+    "ContextWindowExceededError": 2
+  },
+  "empty_patches": 3,
+  "eval_errors": 0,
+  "mean_steps": 44.0,
+  "subset": "bringup3",
+  "dataset_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+  "overlay": "# Lab overlay for mini-swe-agent 2.4.6 (merged AFTER its bundled swebench.yaml). Plan §8.5 bounds:\n# step limit + per-instance wall clock, local OpenAI-compatible endpoint, no cost limit.\n# The API key comes from the scrubbed environment (OPENAI_API_KEY), never from this file.\nagent:\n  step_limit: 50\n  cost_limit: 0                 # 0 = no limit (local model; litellm has no price for it)\n  wall_time_limit_seconds: 1800\nenvironment:\n  timeout: 120                  # per command\n  # Tighter than the default (which only passes --rm): no network for model-run commands, resource caps.\n  # The images ship their dependencies; installing from the internet is never needed to solve an instance.\n  run_args: [\"--rm\", \"--network\", \"none\", \"--memory\", \"6g\", \"--memory-swap\", \"6g\", \"--pids-limit\", \"4096\",\n             \"--cpus\", \"6\", \"--security-opt\", \"no-new-privileges\"]\nmodel:\n  model_name: \"openai/model\"    # llama-server --alias model\n  cost_tracking: \"ignore_errors\"\n  model_kwargs:\n    api_base: \"http://127.0.0.1:8080/v1\"\n    temperature: 0.0\n    drop_params: true\n    parallel_tool_calls: true\n"
+}

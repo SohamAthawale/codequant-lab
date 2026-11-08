@@ -1,0 +1,17 @@
+id: e01-code-imatrix
+title: Uniform + code importance matrix
+model: qwen2.5-coder-1.5b
+source: BF16
+ref: BF16
+hypothesis: >-
+  An importance matrix from code lowers KLD at every size, most at low bits; IQ types (which need an imatrix)
+  beat K-quant mixes of similar size. Caveat: the bring-up calibration and KLD corpora are both llama.cpp sources
+  (different files), so this is in-domain and somewhat optimistic for the imatrix.
+variants:
+  q3km-c: {base: Q3_K_M, imatrix: imatrix-bringup.gguf}
+  iq3m-c: {base: IQ3_M, imatrix: imatrix-bringup.gguf}
+  q4km-c: {use: exp-u4-code}
+  iq4xs-c: {base: IQ4_XS, imatrix: imatrix-bringup.gguf}
+  q5km-c: {base: Q5_K_M, imatrix: imatrix-bringup.gguf}
+measure: [kld, kld_ood]
+conclusion: 'Code imatrix alone: OOD ratio 0.44 to 0.69, so the gain carries over to other projects. iq3m-c (4.02 bpw) vs Q3_K_M on benchmarks: retention 0.988 [0.935, 1.041], inconclusive. A good ingredient, not a method by itself.'

@@ -1,0 +1,89 @@
+{
+ "id": "e10-gptoss-frontier",
+ "title": "gpt-oss uniform frontier (experts native MXFP4, non-expert tensors uniform)",
+ "model": "gpt-oss-20b",
+ "source": "MXFP4",
+ "hypothesis": "gpt-oss expert tensors are 2880 wide, so every K/IQ type falls back to a 32-block type that is larger than native MXFP4 (dry-run 2026-11-07: q2_K/q3_K -> q4_0, iq3_s/iq4_xs -> iq4_nl, q4_K -> q5_0). Experts therefore stay native MXFP4 (bit-identical to REF), and the only quantization lever is the non-expert tensors (attention + output head; token_embd lives in host RAM). The uniform frontier sets all of those to one type.",
+ "frontier": true,
+ "measure": [
+  "kld",
+  "kld_ood"
+ ],
+ "conclusion": null,
+ "status": "done",
+ "variants": {
+  "ne-q8": {
+   "variant": "exp-e10-ne-q8",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "groups": {
+     "attn_q": "q8_0",
+     "attn_k": "q8_0",
+     "attn_v": "q8_0",
+     "attn_output": "q8_0"
+    },
+    "output": "q8_0",
+    "token_embd": "q8_0"
+   },
+   "built": true,
+   "bytes": 12110350816,
+   "bpw": 4.6323,
+   "kld_mean": 0.012735,
+   "kld_p99": 0.204695,
+   "same_top_p": 97.389,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.081181,
+   "kld_ood_p99": 1.503269,
+   "same_top_ood": 90.815
+  },
+  "ne-q5": {
+   "variant": "exp-e10-ne-q5",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "groups": {
+     "attn_q": "q5_0",
+     "attn_k": "q5_0",
+     "attn_v": "q5_0",
+     "attn_output": "q5_0"
+    },
+    "output": "q5_0",
+    "token_embd": "q5_0"
+   },
+   "built": true,
+   "bytes": 11437122016,
+   "bpw": 4.3748,
+   "kld_mean": 0.10304,
+   "kld_p99": 1.558004,
+   "same_top_p": 91.402,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.508258,
+   "kld_ood_p99": 5.816008,
+   "same_top_ood": 78.021
+  },
+  "ne-q4": {
+   "variant": "exp-e10-ne-q4",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "groups": {
+     "attn_q": "q4_0",
+     "attn_k": "q4_0",
+     "attn_v": "q4_0",
+     "attn_output": "q4_0"
+    },
+    "output": "q4_0",
+    "token_embd": "q4_0"
+   },
+   "built": true,
+   "bytes": 11212712416,
+   "bpw": 4.2889,
+   "kld_mean": 0.280184,
+   "kld_p99": 2.530833,
+   "same_top_p": 82.913,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.661643,
+   "kld_ood_p99": 6.630924,
+   "same_top_ood": 72.909
+  }
+ },
+ "updated": "2026-11-07T12:01:24Z"
+}

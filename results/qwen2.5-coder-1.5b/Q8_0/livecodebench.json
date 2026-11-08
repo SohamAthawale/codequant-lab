@@ -1,0 +1,28 @@
+{
+  "suite": "livecodebench",
+  "n": 30,
+  "pass_plus": 0.0,
+  "pass_plus_ci": [
+    0.0,
+    0.11351339317396876
+  ],
+  "by_difficulty": {
+    "easy": {
+      "n": 7,
+      "pass": 0.0
+    },
+    "medium": {
+      "n": 10,
+      "pass": 0.0
+    },
+    "hard": {
+      "n": 13,
+      "pass": 0.0
+    }
+  },
+  "window_start": "2024-10-01",
+  "dataset_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+  "max_tokens": 2048,
+  "gen_errors": 0,
+  "truncated": 1
+}

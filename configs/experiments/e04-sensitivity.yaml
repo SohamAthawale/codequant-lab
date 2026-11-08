@@ -1,0 +1,12 @@
+id: e04-sensitivity
+title: Measured sensitivity per tensor group
+model: qwen2.5-coder-1.5b
+source: BF16
+ref: BF16
+hypothesis: >-
+  Instead of guessing which tensors matter, measure it: quantize one tensor group at a time (everything else Q8_0)
+  and read the KLD increase. This is the input for data-driven allocation (e05).
+generator: {type: sensitivity, levels: [q3_K, q4_K, q5_K, q6_K], imatrix: imatrix-bringup.gguf}
+variants: {}
+measure: [kld, kld_ood]
+conclusion: 'Sensitivity probe (one tensor group at a time, everything else Q8_0). Not a method; it feeds e05. Measures which groups are cheap to compress and which are not.'

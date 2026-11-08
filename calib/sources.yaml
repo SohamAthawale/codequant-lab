@@ -1,0 +1,27 @@
+# Code-calibration corpus sources (plan §7.2). Every repo pinned by tag (+ commit recorded in the manifest).
+# Exclusions checked by hand on 2026-11-07: none of these repos is in SWE-bench Verified (the 12 Python repos) or
+# SWE-bench Multilingual (e.g. fmt, gson, axios, redis, jq, ripgrep, caddy, gin, hugo, tokio are avoided), none is
+# an Exercism/Aider exercise source, and none is in the out-of-domain KLD corpus (httpx, ripgrep, fzf, express, zod,
+# gson) or llama.cpp (in-domain bring-up KLD corpus). License = GitHub's SPDX id; NOASSERTION repos were dropped.
+target_tokens: 250000         # plan: ~150-300K
+mix: {code: 0.40, conversations: 0.25, agent: 0.20, prose: 0.15}
+repos:
+  - {repo: more-itertools/more-itertools, ref: v11.2.1, license: MIT, lang: python, ext: [.py], agent_repo: true}
+  - {repo: Textualize/rich, ref: v15.0.0, license: MIT, lang: python, ext: [.py]}
+  - {repo: sindresorhus/ky, ref: v2.2.0, license: MIT, lang: typescript, ext: [.ts]}
+  - {repo: sindresorhus/execa, ref: v10.2.1, license: MIT, lang: javascript, ext: [.js]}
+  - {repo: spf13/cobra, ref: v1.10.2, license: Apache-2.0, lang: go, ext: [.go]}
+  - {repo: clap-rs/clap, ref: v4.6.7, license: Apache-2.0, lang: rust, ext: [.rs]}
+  - {repo: square/javapoet, ref: javapoet-1.13.0, license: Apache-2.0, lang: java, ext: [.java]}
+  - {repo: DaveGamble/cJSON, ref: v1.7.19, license: MIT, lang: c, ext: [.c, .h]}
+  - {repo: jarro2783/cxxopts, ref: v3.3.1, license: MIT, lang: cpp, ext: [.cpp, .hpp]}
+  - {repo: nvm-sh/nvm, ref: v0.41.0, license: MIT, lang: bash, ext: [.sh]}
+  - {repo: jOOQ/sakila, ref: e089a5b1ec9af0df7a9c6a5d47d49fa1736a4e84, license: BSD-2-Clause, lang: sql, ext: [.sql]}
+  - {repo: docker-library/python, ref: f4c67ece208dead594e43628d22e3c6027dd97ab, license: MIT, lang: dockerfile, ext: [Dockerfile, .yml, .yaml]}
+# repos whose recent history is sampled for real unified diffs / git log output (agent material)
+git_history: [more-itertools/more-itertools, spf13/cobra, Textualize/rich, sindresorhus/ky]
+generic:
+  name: calibration_datav3.txt
+  url: https://gist.githubusercontent.com/bartowski1182/eb213dccb3571f863da82e99418f81e8/raw/2c64bb691316d32915b188e495754ef34931ae71/calibration_datav3.txt
+  gist_revision: 2c64bb691316d32915b188e495754ef34931ae71
+  bytes: 279515

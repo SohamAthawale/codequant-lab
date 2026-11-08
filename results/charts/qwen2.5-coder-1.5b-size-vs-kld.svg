@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" font-family="monospace" font-size="11">
+<rect width="560" height="260" fill="#ffffff"/>
+<line x1="56" x2="540" y1="218.0" y2="218.0" stroke="#e2e5e1"/><text x="50" y="222.0" text-anchor="end" fill="#555">0.000</text>
+<line x1="56" x2="540" y1="167.5" y2="167.5" stroke="#e2e5e1"/><text x="50" y="171.5" text-anchor="end" fill="#555">0.093</text>
+<line x1="56" x2="540" y1="117.0" y2="117.0" stroke="#e2e5e1"/><text x="50" y="121.0" text-anchor="end" fill="#555">0.185</text>
+<line x1="56" x2="540" y1="66.5" y2="66.5" stroke="#e2e5e1"/><text x="50" y="70.5" text-anchor="end" fill="#555">0.278</text>
+<line x1="56" x2="540" y1="16.0" y2="16.0" stroke="#e2e5e1"/><text x="50" y="20.0" text-anchor="end" fill="#555">0.370</text>
+<text x="56.0" y="234" text-anchor="middle" fill="#555">0.46</text>
+<text x="177.0" y="234" text-anchor="middle" fill="#555">0.83</text>
+<text x="298.0" y="234" text-anchor="middle" fill="#555">1.20</text>
+<text x="419.0" y="234" text-anchor="middle" fill="#555">1.57</text>
+<text x="540.0" y="234" text-anchor="middle" fill="#555">1.93</text>
+<text x="298.0" y="252" text-anchor="middle" fill="#333">file size (GiB)</text><text x="14" y="22" transform="rotate(-90 14 22)" text-anchor="end" fill="#333">mean KLD vs BF16 (lower = closer)</text>
+<circle cx="246.6" cy="205.8" r="5" fill="#858b86" stroke="#fff" stroke-width="2"/><text x="254.6" y="198.8" fill="#333">Q4_K_M</text>
+<circle cx="484.2" cy="213.8" r="5" fill="#858b86" stroke="#fff" stroke-width="2"/><text x="492.2" y="206.8" fill="#333">Q8_0</text>
+<circle cx="111.8" cy="42.3" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="119.8" y="35.3" fill="#333">exp-e00-q2k</text>
+<circle cx="157.0" cy="182.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="165.0" y="175.7" fill="#333">exp-e00-q3km</text>
+<circle cx="249.0" cy="215.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="257.0" y="208.0" fill="#333">exp-e00-q5km</text>
+<circle cx="294.1" cy="216.8" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="302.1" y="209.8" fill="#333">exp-e00-q6k</text>
+<circle cx="142.5" cy="192.2" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="150.5" y="185.2" fill="#333">exp-e01-iq3m-c</text>
+<circle cx="178.9" cy="208.8" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="186.9" y="201.8" fill="#333">exp-e01-iq4xs-c</text>
+<circle cx="157.0" cy="194.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="165.0" y="187.0" fill="#333">exp-e01-q3km-c</text>
+<circle cx="249.0" cy="215.9" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="257.0" y="208.9" fill="#333">exp-e01-q5km-c</text>
+<circle cx="182.0" cy="209.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="190.0" y="202.6" fill="#333">exp-e02-iq4xs-kv8</text>
+<circle cx="160.8" cy="196.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="168.8" y="189.6" fill="#333">exp-e02-q3km-kv8</text>
+<circle cx="209.4" cy="212.3" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="217.4" y="205.3" fill="#333">exp-e02-q4km-kv8</text>
+<circle cx="187.1" cy="210.1" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="195.1" y="203.1" fill="#333">exp-e03-iq4xs-edge1</text>
+<circle cx="176.7" cy="200.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="184.7" y="193.0" fill="#333">exp-e03-q3km-edge2</text>
+<circle cx="216.8" cy="212.3" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="224.8" y="205.3" fill="#333">exp-e03-q4km-edge2</text>
+<circle cx="406.2" cy="215.8" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="414.2" y="208.8" fill="#333">exp-e04-s-attn_k-q3_K</text>
+<circle cx="406.7" cy="217.3" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="414.7" y="210.3" fill="#333">exp-e04-s-attn_k-q4_K</text>
+<circle cx="407.1" cy="217.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="415.1" y="210.6" fill="#333">exp-e04-s-attn_k-q5_K</text>
+<circle cx="407.6" cy="217.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="415.6" y="210.7" fill="#333">exp-e04-s-attn_k-q6_K</text>
+<circle cx="395.6" cy="211.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="403.6" y="204.7" fill="#333">exp-e04-s-attn_output-q3_K</text>
+<circle cx="398.3" cy="216.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="406.3" y="209.6" fill="#333">exp-e04-s-attn_output-q4_K</text>
+<circle cx="400.8" cy="217.4" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="408.8" y="210.4" fill="#333">exp-e04-s-attn_output-q5_K</text>
+<circle cx="403.5" cy="217.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="411.5" y="210.7" fill="#333">exp-e04-s-attn_output-q6_K</text>
+<circle cx="395.6" cy="216.1" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="403.6" y="209.1" fill="#333">exp-e04-s-attn_q-q3_K</text>
+<circle cx="398.3" cy="217.4" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="406.3" y="210.4" fill="#333">exp-e04-s-attn_q-q4_K</text>
+<circle cx="400.8" cy="217.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="408.8" y="210.6" fill="#333">exp-e04-s-attn_q-q5_K</text>
+<circle cx="403.5" cy="217.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="411.5" y="210.7" fill="#333">exp-e04-s-attn_q-q6_K</text>
+<circle cx="406.2" cy="212.9" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="414.2" y="205.9" fill="#333">exp-e04-s-attn_v-q3_K</text>
+<circle cx="406.7" cy="216.9" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="414.7" y="209.9" fill="#333">exp-e04-s-attn_v-q4_K</text>
+<circle cx="407.1" cy="217.5" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="415.1" y="210.5" fill="#333">exp-e04-s-attn_v-q5_K</text>
+<circle cx="407.6" cy="217.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="415.6" y="210.6" fill="#333">exp-e04-s-attn_v-q6_K</text>
+<circle cx="408.4" cy="217.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="416.4" y="210.7" fill="#333">exp-e04-s-baseline</text>
+<circle cx="333.8" cy="208.2" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="341.8" y="201.2" fill="#333">exp-e04-s-ffn_down-q3_K</text>
+<circle cx="349.5" cy="215.9" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="357.5" y="208.9" fill="#333">exp-e04-s-ffn_down-q4_K</text>
+<circle cx="364.2" cy="217.3" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="372.2" y="210.3" fill="#333">exp-e04-s-ffn_down-q5_K</text>
+<circle cx="379.9" cy="217.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="387.9" y="210.6" fill="#333">exp-e04-s-ffn_down-q6_K</text>
+<circle cx="333.8" cy="211.3" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="341.8" y="204.3" fill="#333">exp-e04-s-ffn_gate-q3_K</text>
+<circle cx="349.5" cy="216.5" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="357.5" y="209.5" fill="#333">exp-e04-s-ffn_gate-q4_K</text>
+<circle cx="364.2" cy="217.4" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="372.2" y="210.4" fill="#333">exp-e04-s-ffn_gate-q5_K</text>
+<circle cx="379.9" cy="217.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="387.9" y="210.6" fill="#333">exp-e04-s-ffn_gate-q6_K</text>
+<circle cx="333.8" cy="207.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="341.8" y="200.7" fill="#333">exp-e04-s-ffn_up-q3_K</text>
+<circle cx="349.5" cy="215.9" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="357.5" y="208.9" fill="#333">exp-e04-s-ffn_up-q4_K</text>
+<circle cx="364.2" cy="217.3" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="372.2" y="210.3" fill="#333">exp-e04-s-ffn_up-q5_K</text>
+<circle cx="379.9" cy="217.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="387.9" y="210.6" fill="#333">exp-e04-s-ffn_up-q6_K</text>
+<circle cx="363.2" cy="203.9" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="371.2" y="196.9" fill="#333">exp-e04-s-token_embd-q3_K</text>
+<circle cx="372.7" cy="214.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="380.7" y="207.7" fill="#333">exp-e04-s-token_embd-q4_K</text>
+<circle cx="381.6" cy="217.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="389.6" y="210.0" fill="#333">exp-e04-s-token_embd-q5_K</text>
+<circle cx="391.1" cy="217.5" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="399.1" y="210.5" fill="#333">exp-e04-s-token_embd-q6_K</text>
+<circle cx="118.7" cy="174.1" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="126.7" y="167.1" fill="#333">exp-e05-g3p6</text>
+<circle cx="143.0" cy="194.0" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="151.0" y="187.0" fill="#333">exp-e05-g4p0</text>
+<circle cx="171.7" cy="206.4" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="179.7" y="199.4" fill="#333">exp-e05-g4p5</text>
+<circle cx="201.2" cy="213.1" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="209.2" y="206.1" fill="#333">exp-e05-g5p0</text>
+<circle cx="408.4" cy="217.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="416.4" y="210.7" fill="#333">exp-q8</text>
+<circle cx="214.0" cy="212.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="222.0" y="205.7" fill="#333">exp-s4</text>
+<circle cx="206.5" cy="208.2" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="214.5" y="201.2" fill="#333">exp-u4</text>
+<circle cx="206.5" cy="211.4" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="214.5" y="204.4" fill="#333">exp-u4-code</text>
+</svg>

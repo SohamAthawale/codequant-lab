@@ -1,0 +1,17 @@
+{
+  "pydata__xarray-4356": {
+    "model_name_or_path": "openai/model",
+    "instance_id": "pydata__xarray-4356",
+    "model_patch": ""
+  },
+  "sympy__sympy-20154": {
+    "model_name_or_path": "openai/model",
+    "instance_id": "sympy__sympy-20154",
+    "model_patch": ""
+  },
+  "django__django-15380": {
+    "model_name_or_path": "openai/model",
+    "instance_id": "django__django-15380",
+    "model_patch": ""
+  }
+}

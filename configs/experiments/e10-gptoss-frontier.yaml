@@ -1,0 +1,16 @@
+id: e10-gptoss-frontier
+title: gpt-oss uniform frontier (experts native MXFP4, non-expert tensors uniform)
+model: gpt-oss-20b
+source: MXFP4
+ref: MXFP4
+frontier: true
+hypothesis: >-
+  gpt-oss expert tensors are 2880 wide, so every K/IQ type falls back to a 32-block type that is larger than native
+  MXFP4 (dry-run 2026-11-07: q2_K/q3_K -> q4_0, iq3_s/iq4_xs -> iq4_nl, q4_K -> q5_0). Experts therefore stay
+  native MXFP4 (bit-identical to REF), and the only quantization lever is the non-expert tensors (attention + output
+  head; token_embd lives in host RAM). The uniform frontier sets all of those to one type.
+variants:
+  ne-q8: {base: MXFP4_MOE, groups: {attn_q: q8_0, attn_k: q8_0, attn_v: q8_0, attn_output: q8_0}, output: q8_0, token_embd: q8_0}
+  ne-q5: {base: MXFP4_MOE, groups: {attn_q: q5_0, attn_k: q5_0, attn_v: q5_0, attn_output: q5_0}, output: q5_0, token_embd: q5_0}
+  ne-q4: {base: MXFP4_MOE, groups: {attn_q: q4_0, attn_k: q4_0, attn_v: q4_0, attn_output: q4_0}, output: q4_0, token_embd: q4_0}
+measure: [kld, kld_ood]

@@ -1,0 +1,162 @@
+{
+  "model": "gpt-oss-20b",
+  "variant": "MXFP4",
+  "start": "2026-11-07T06:24:08Z",
+  "end": "2026-11-07T06:26:09Z",
+  "mmq_prec": "q8",
+  "gguf": {
+    "file": "gpt-oss-20b/gpt-oss-20b-MXFP4-ollama.gguf",
+    "sha256": "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+    "bytes": 13793422816
+  },
+  "llama_bench": [
+    {
+      "test": "pp512",
+      "depth": 0,
+      "tps": 2627.536574,
+      "tps_std": 153.227091,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "pp4096",
+      "depth": 0,
+      "tps": 4426.992069,
+      "tps_std": 60.300954,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "tg128",
+      "depth": 0,
+      "tps": 98.489531,
+      "tps_std": 0.249646,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "pp512",
+      "depth": 8192,
+      "tps": 3783.719054,
+      "tps_std": 94.28927,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "pp4096",
+      "depth": 8192,
+      "tps": 3949.576123,
+      "tps_std": 5.919196,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "tg128",
+      "depth": 8192,
+      "tps": 93.772563,
+      "tps_std": 0.222205,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "pp512",
+      "depth": 32768,
+      "tps": 2183.078475,
+      "tps_std": 18.539198,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "pp4096",
+      "depth": 32768,
+      "tps": 2150.378809,
+      "tps_std": 5.908211,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "tg128",
+      "depth": 32768,
+      "tps": 82.853507,
+      "tps_std": 0.193241,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    }
+  ],
+  "vram_by_ctx": [
+    {
+      "ctx": 32768,
+      "fits": true,
+      "vram_mib_measured": 13136,
+      "vram_mib_est": 12945.45,
+      "kv_mib": 786.0,
+      "beyond_n_ctx_train": false
+    },
+    {
+      "ctx": 65536,
+      "fits": true,
+      "vram_mib_measured": 13936,
+      "vram_mib_est": 13745.45,
+      "kv_mib": 1554.0,
+      "beyond_n_ctx_train": false
+    },
+    {
+      "ctx": 131072,
+      "fits": false,
+      "reason": "cuda_oom",
+      "error": "-ollama.gguf'\n0.11.521.706 E cmn  common_init_: failed to create context with model '/models/gpt-oss-20b/gpt-oss-20b-MXFP4-ollama.gguf'\n0.11.522.300 E srv    load_model: failed to create_context with model '/models/gpt-oss-20b/gpt-oss-20b-MXFP4-ollama.gguf'\n0.11.522.375 I srv    operator(): operator(): cleaning up before exit...\n0.11.524.964 E srv  server_run_i: exiting due to model loading error\n"
+    }
+  ],
+  "ttft": [
+    {
+      "prompt_tokens": 1102,
+      "ttft_s": 0.332,
+      "prompt_ms": 322.619,
+      "pp_tps": 3220.517080519126,
+      "ok": true,
+      "error": null
+    },
+    {
+      "prompt_tokens": 8270,
+      "ttft_s": 2.012,
+      "prompt_ms": 1990.209,
+      "pp_tps": 4123.687512216054,
+      "ok": true,
+      "error": null
+    },
+    {
+      "prompt_tokens": 16461,
+      "ttft_s": 4.253,
+      "prompt_ms": 4213.407,
+      "pp_tps": 3891.862333736095,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "gpu": {
+    "rows": 121,
+    "temp_max_c": 76.0,
+    "temp_mean_c": 56.64,
+    "temp_ge_90_s": 0,
+    "power_max_w": 182.29,
+    "power_mean_w": 83.58,
+    "vram_max_mib": 14731.0,
+    "sm_clock_mean_mhz": 2670.1,
+    "sm_clock_min_mhz": 2595.0,
+    "throttled_frac": 0.0,
+    "thermal_frac": 0.0,
+    "reasons_seen": {}
+  },
+  "host": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti, 595.99.02, 98.06.39.40.B2, 180.00 W"
+  }
+}

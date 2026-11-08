@@ -1,0 +1,14 @@
+id: e03-edge-layers
+title: Extra bits for the first and last blocks
+model: qwen2.5-coder-1.5b
+source: BF16
+ref: BF16
+hypothesis: >-
+  The first and last transformer blocks are more sensitive than the middle; giving them Q6_K buys more KLD per bit
+  than spreading the same bits evenly.
+variants:
+  q4km-edge2: {base: Q4_K_M, imatrix: imatrix-bringup.gguf, layers: [{first: 2, type: q6_K}, {last: 2, type: q6_K}]}
+  q3km-edge2: {base: Q3_K_M, imatrix: imatrix-bringup.gguf, layers: [{first: 2, type: q6_K}, {last: 2, type: q6_K}]}
+  iq4xs-edge1: {base: IQ4_XS, imatrix: imatrix-bringup.gguf, layers: [{first: 1, type: q6_K}, {last: 1, type: q6_K}]}
+measure: [kld, kld_ood]
+conclusion: "Edge layers kept at higher precision: best OOD ratio 0.48 (iq4xs-edge1). Edge-2 variants 0.78 to 0.85: bits spent on edges mostly don't pay off. Dropped."

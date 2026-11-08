@@ -1,0 +1,21 @@
+# Lab overlay for mini-swe-agent 2.4.6 (merged AFTER its bundled swebench.yaml). Plan §8.5 bounds:
+# step limit + per-instance wall clock, local OpenAI-compatible endpoint, no cost limit.
+# The API key comes from the scrubbed environment (OPENAI_API_KEY), never from this file.
+agent:
+  step_limit: 50
+  cost_limit: 0                 # 0 = no limit (local model; litellm has no price for it)
+  wall_time_limit_seconds: 1800
+environment:
+  timeout: 120                  # per command
+  # Tighter than the default (which only passes --rm): no network for model-run commands, resource caps.
+  # The images ship their dependencies; installing from the internet is never needed to solve an instance.
+  run_args: ["--rm", "--network", "none", "--memory", "6g", "--memory-swap", "6g", "--pids-limit", "4096",
+             "--cpus", "6", "--security-opt", "no-new-privileges"]
+model:
+  model_name: "openai/model"    # llama-server --alias model
+  cost_tracking: "ignore_errors"
+  model_kwargs:
+    api_base: "http://127.0.0.1:8080/v1"
+    temperature: 0.0
+    drop_params: true
+    parallel_tool_calls: true

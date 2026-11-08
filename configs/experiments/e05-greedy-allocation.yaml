@@ -1,0 +1,12 @@
+id: e05-greedy-allocation
+title: Greedy bit allocation from measured sensitivity
+model: qwen2.5-coder-1.5b
+source: BF16
+ref: BF16
+hypothesis: >-
+  Spending each budget's bits where e04 measured the largest KLD drop per bit (assuming group contributions add)
+  beats every hand-written recipe at the same size.
+generator: {type: greedy, from: e04-sensitivity, budgets: [3.6, 4.0, 4.5, 5.0], base: Q4_K_M, imatrix: imatrix-bringup.gguf}
+variants: {}
+measure: [kld, kld_ood]
+conclusion: "WINNER of campaign 1. Greedy allocation from the e04 sensitivity data, with the code imatrix: OOD ratio 0.32 at 3.62 bpw, the best of every method. Gate: g3p6 vs Q2_K 'better' (58.3% vs 40.8%, p<0.001), and it lands within 1.5 points of Q3_K_M (59.8%) while 15% smaller. g4p0 vs Q3_K_M: inconclusive (0.972 [0.922, 1.024]). At 1.5B nothing below ~5 bpw reaches 97% of BF16; gpt-oss is the real test."

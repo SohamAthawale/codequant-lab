@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" font-family="monospace" font-size="11">
+<rect width="560" height="260" fill="#ffffff"/>
+<line x1="56" x2="540" y1="218.0" y2="218.0" stroke="#e2e5e1"/><text x="50" y="222.0" text-anchor="end" fill="#555">0%</text>
+<line x1="56" x2="540" y1="167.5" y2="167.5" stroke="#e2e5e1"/><text x="50" y="171.5" text-anchor="end" fill="#555">18%</text>
+<line x1="56" x2="540" y1="117.0" y2="117.0" stroke="#e2e5e1"/><text x="50" y="121.0" text-anchor="end" fill="#555">35%</text>
+<line x1="56" x2="540" y1="66.5" y2="66.5" stroke="#e2e5e1"/><text x="50" y="70.5" text-anchor="end" fill="#555">53%</text>
+<line x1="56" x2="540" y1="16.0" y2="16.0" stroke="#e2e5e1"/><text x="50" y="20.0" text-anchor="end" fill="#555">71%</text>
+<text x="56.0" y="234" text-anchor="middle" fill="#555">0.29</text>
+<text x="177.0" y="234" text-anchor="middle" fill="#555">1.02</text>
+<text x="298.0" y="234" text-anchor="middle" fill="#555">1.76</text>
+<text x="419.0" y="234" text-anchor="middle" fill="#555">2.49</text>
+<text x="540.0" y="234" text-anchor="middle" fill="#555">3.22</text>
+<text x="298.0" y="252" text-anchor="middle" fill="#333">file size (GiB)</text><text x="14" y="22" transform="rotate(-90 14 22)" text-anchor="end" fill="#333">MBPP+ pass@1</text>
+<circle cx="484.2" cy="42.3" r="5" fill="#121513" stroke="#fff" stroke-width="2"/><text x="492.2" y="35.3" fill="#333">BF16</text>
+<circle cx="179.8" cy="45.4" r="5" fill="#858b86" stroke="#fff" stroke-width="2"/><text x="187.8" y="38.4" fill="#333">Q4_K_M</text>
+<circle cx="299.5" cy="45.4" r="5" fill="#858b86" stroke="#fff" stroke-width="2"/><text x="307.5" y="38.4" fill="#333">Q8_0</text>
+<circle cx="111.8" cy="101.9" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="119.8" y="94.9" fill="#333">exp-e00-q2k</text>
+<circle cx="134.6" cy="49.9" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="142.6" y="42.9" fill="#333">exp-e00-q3km</text>
+<circle cx="127.3" cy="53.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="135.3" y="46.7" fill="#333">exp-e01-iq3m-c</text>
+<circle cx="115.3" cy="56.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="123.3" y="49.7" fill="#333">exp-e05-g3p6</text>
+<circle cx="127.5" cy="56.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="135.5" y="49.7" fill="#333">exp-e05-g4p0</text>
+<circle cx="261.3" cy="43.9" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="269.3" y="36.9" fill="#333">exp-q8</text>
+<circle cx="163.3" cy="47.6" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="171.3" y="40.6" fill="#333">exp-s4</text>
+<circle cx="159.6" cy="46.1" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="167.6" y="39.1" fill="#333">exp-u4</text>
+<circle cx="159.6" cy="53.7" r="5" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="167.6" y="46.7" fill="#333">exp-u4-code</text>
+</svg>

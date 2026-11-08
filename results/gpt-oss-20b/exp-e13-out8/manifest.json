@@ -1,0 +1,544 @@
+{
+  "model": "gpt-oss-20b",
+  "variant": "exp-e13-out8",
+  "runs": [
+    {
+      "suite": "kld",
+      "status": "complete",
+      "start": "2026-11-07T12:24:39Z",
+      "end": "2026-11-07T12:25:05Z",
+      "summary": {
+        "ppl_q": 3.779748,
+        "ppl_base": 3.777727,
+        "ln_ppl_cor_pct": 99.99,
+        "ln_ppl_ratio": 0.000535,
+        "ppl_ratio": 1.000535,
+        "delta_ppl": 0.002021,
+        "kld_mean": 4.2e-05,
+        "kld_mean_se": 0.0,
+        "kld_max": 0.000626,
+        "kld_p99_9": 0.000433,
+        "kld_p99": 0.000264,
+        "kld_p95": 0.000163,
+        "kld_median": 1.4e-05,
+        "dp_mean_pct": -0.003,
+        "rms_dp": 0.188,
+        "same_top_p": 99.743,
+        "corpus": "data/bringup/heldout_code.txt",
+        "corpus_sha256": "0ddd9e8019cef64539ef0ba6aa9c9d84bffbfd6ccc5507105a172a02a6d0c312"
+      }
+    },
+    {
+      "suite": "kld-ood",
+      "status": "complete",
+      "start": "2026-11-07T12:25:06Z",
+      "end": "2026-11-07T12:25:32Z",
+      "summary": {
+        "ppl_q": 6.055175,
+        "ppl_base": 6.051679,
+        "ln_ppl_cor_pct": 99.99,
+        "ln_ppl_ratio": 0.000577,
+        "ppl_ratio": 1.000578,
+        "delta_ppl": 0.003495,
+        "kld_mean": 4.9e-05,
+        "kld_mean_se": 0.0,
+        "kld_max": 0.000667,
+        "kld_p99_9": 0.00041,
+        "kld_p99": 0.000236,
+        "kld_p95": 0.000151,
+        "kld_median": 3.2e-05,
+        "dp_mean_pct": -0.005,
+        "rms_dp": 0.177,
+        "same_top_p": 99.627,
+        "corpus": "data/heldout/ood-v0.txt",
+        "corpus_sha256": "643a8bcbe3687162fdd401a314161e0a4aab74128f83b9098af2fc81918fefbe"
+      }
+    },
+    {
+      "suite": "humaneval_plus",
+      "status": "complete",
+      "start": "2026-11-08T03:51:55Z",
+      "end": "2026-11-08T04:22:53Z",
+      "limit": null,
+      "summary": {
+        "suite": "humaneval_plus",
+        "n": 164,
+        "pass_plus": 0.8841463414634146,
+        "pass_plus_ci": [
+          0.8261434832590658,
+          0.9245649584174714
+        ],
+        "pass_base": 0.926829268292683,
+        "pass_base_ci": [
+          0.8764697885530748,
+          0.9576507021986334
+        ],
+        "gen_errors": 0,
+        "harness_errors": 0,
+        "truncated": 4,
+        "mean_completion_tokens": 1167.2,
+        "dataset_hash": "fe585eb4df8c88d844eeb463ea4d0302",
+        "max_tokens": 8192,
+        "limit": null,
+        "sampling": {
+          "temperature": 0.0
+        }
+      },
+      "suite_cfg": {
+        "max_tokens": 768,
+        "eval_parallel": 8
+      },
+      "generation": {
+        "agent_format": "tools",
+        "agent_tools": [
+          "apply_patch"
+        ],
+        "reasoning_budget": 7424,
+        "server_args": "--chat-template-file /models/gpt-oss-20b/chat_template.jinja --reasoning-format auto",
+        "recommended_sampling": {
+          "temperature": 1.0,
+          "top_p": 1.0
+        }
+      },
+      "sampling": {
+        "temperature": 0.0
+      },
+      "gguf": {
+        "file": "gpt-oss-20b/gpt-oss-20b-exp-e13-out8.gguf",
+        "sha256": "042cb6f499499fb51e4d4c172a04db363e409ef906dbd352e4049c9e61920f47"
+      },
+      "server": {
+        "launch": {
+          "MODEL_FILE": "gpt-oss-20b/gpt-oss-20b-exp-e13-out8.gguf",
+          "MODEL_ALIAS": "model",
+          "CTX": "32768",
+          "PARALLEL": "1",
+          "KV_K": "f16",
+          "KV_V": "f16",
+          "NGL": "all",
+          "GGML_CUDA_MMQ_PREC": "q8",
+          "LLM_EXTRA_ARGS": "--chat-template-file /models/gpt-oss-20b/chat_template.jinja --reasoning-format auto"
+        },
+        "load_s": 20.7,
+        "startup": {
+          "buffers_mib": {
+            "CPU_Mapped model": 1104.61,
+            "CUDA0 model": 11518.89,
+            "CUDA_Host output": 0.77,
+            "CUDA0 KV": 786.0,
+            "CUDA0 compute": 122.77,
+            "CUDA_Host compute": 55.28
+          },
+          "kv": [
+            {
+              "size_mib": 768.0,
+              "cells": 32768,
+              "layers": 12,
+              "k_type": "f16",
+              "v_type": "f16"
+            },
+            {
+              "size_mib": 18.0,
+              "cells": 768,
+              "layers": 12,
+              "k_type": "f16",
+              "v_type": "f16"
+            }
+          ],
+          "arch": {
+            "verbosity": "4 (adjust with the `-lv N` CLI arg)",
+            "file format": "GGUF V3 (latest)",
+            "file type": "MXFP4 MoE",
+            "file size": "12.33 GiB (5.06 BPW)",
+            "arch": "gpt-oss",
+            "vocab_only": "0",
+            "no_alloc": "0",
+            "n_ctx_train": 131072,
+            "n_embd_inp": "2880",
+            "n_embd": 2880,
+            "n_embd_out": "2880",
+            "n_layer": 24,
+            "n_layer_all": "24",
+            "n_head": 64,
+            "n_head_kv": 8,
+            "n_rot": "64",
+            "n_swa": 128,
+            "is_swa_any": "1",
+            "non_causal_type": "0",
+            "n_embd_head_k": 64,
+            "n_embd_head_v": 64,
+            "n_gqa": "8",
+            "n_embd_k_gqa": "512",
+            "n_embd_v_gqa": "512",
+            "f_norm_eps": "0.0e+00",
+            "f_norm_rms_eps": "1.0e-05",
+            "f_clamp_kqv": "0.0e+00",
+            "f_max_alibi_bias": "0.0e+00",
+            "f_logit_scale": "0.0e+00",
+            "f_attn_scale": "0.0e+00",
+            "f_attn_value_scale": "0.0000",
+            "n_ff": "2880",
+            "n_expert": 32,
+            "n_expert_used": 4,
+            "n_expert_groups": "0",
+            "n_group_used": "0",
+            "causal attn": "1",
+            "pooling type": "-1",
+            "rope type": "2",
+            "rope scaling": "yarn",
+            "freq_base_train": "150000.0",
+            "freq_scale_train": "0.03125",
+            "freq_base_swa": "150000.0",
+            "freq_scale_swa": "0.03125",
+            "n_embd_head_k_swa": "64",
+            "n_embd_head_v_swa": "64",
+            "n_rot_swa": "64",
+            "n_ctx_orig_yarn": "4096",
+            "rope_yarn_log_mul": "0.0000",
+            "rope_finetuned": "unknown",
+            "model type": "20B",
+            "model params": "20.91 B",
+            "n_ff_exp": "2880",
+            "vocab type": "BPE",
+            "n_vocab": 201088,
+            "n_merges": "446189",
+            "BOS token": "199998 '<|startoftext|>'",
+            "EOS token": "199999 '<|endoftext|>'",
+            "EOT token": "200007 '<|end|>'",
+            "PAD token": "199999 '<|endoftext|>'",
+            "LF token": "198 '\u010a'",
+            "EOG token": "199999 '<|endoftext|>'",
+            "max token length": "256"
+          },
+          "system_info": {
+            "n_threads": "3",
+            "ARCHS": "1200",
+            "USE_GRAPHS": "1",
+            "FA_QUANTS": "q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16",
+            "BLACKWELL_NATIVE_FP4": "1",
+            "SSE3": "1",
+            "SSSE3": "1",
+            "AVX": "1",
+            "AVX_VNNI": "1",
+            "AVX2": "1",
+            "F16C": "1",
+            "FMA": "1",
+            "BMI2": "1",
+            "LLAMAFILE": "1",
+            "OPENMP": "1",
+            "REPACK": "1"
+          },
+          "layers_offloaded": 25,
+          "layers_total": 25,
+          "flash_attn": "enabled",
+          "graph_splits": 2,
+          "n_slots": 1,
+          "n_ctx_slot": 32768,
+          "vram_mib_est": 12427.66,
+          "sampler_defaults": {
+            "repeat_last_n": 64.0,
+            "repeat_penalty": 1.0,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "top_k": 40.0,
+            "top_p": 0.95,
+            "min_p": 0.05,
+            "xtc_probability": 0.0,
+            "typical_p": 1.0,
+            "top_n_sigma": -1.0,
+            "temp": 0.0,
+            "mirostat": 0.0
+          }
+        },
+        "llama_cpp_commit": "69ee2ecc0150ba7d1204a7f7393dfd651569db8c",
+        "image": "sha256:06cf427a7dba4140fa8edea25fa7fd10338a706387935657adee6bc8d4b3658d",
+        "props": {
+          "build_info": "b1-69ee2ec",
+          "model_path": "/models/gpt-oss-20b/gpt-oss-20b-exp-e13-out8.gguf",
+          "total_slots": 1,
+          "chat_template_caps": {
+            "supports_object_arguments": true,
+            "supports_parallel_tool_calls": false,
+            "supports_preserve_reasoning": false,
+            "supports_reasoning_effort": true,
+            "supports_string_content": true,
+            "supports_system_role": true,
+            "supports_tool_calls": true,
+            "supports_tools": true,
+            "supports_typed_content": false,
+            "reasoning_effort_levels": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "n_ctx": 32768
+        }
+      },
+      "host": {
+        "gpu": "NVIDIA GeForce RTX 5060 Ti, 595.99.02, 98.06.39.40.B2, 180.00 W"
+      },
+      "gpu": {
+        "rows": 1854,
+        "temp_max_c": 74.0,
+        "temp_mean_c": 69.26,
+        "temp_ge_90_s": 0,
+        "power_max_w": 165.21,
+        "power_mean_w": 157.2,
+        "vram_max_mib": 14190.0,
+        "sm_clock_mean_mhz": 2746.45,
+        "sm_clock_min_mhz": 322.0,
+        "throttled_frac": 0.0,
+        "thermal_frac": 0.0,
+        "reasons_seen": {}
+      }
+    },
+    {
+      "suite": "mbpp_plus",
+      "status": "complete",
+      "start": "2026-11-08T04:22:53Z",
+      "end": "2026-11-08T05:19:01Z",
+      "limit": null,
+      "summary": {
+        "suite": "mbpp_plus",
+        "n": 378,
+        "pass_plus": 0.7645502645502645,
+        "pass_plus_ci": [
+          0.7192498606124998,
+          0.8045277318409073
+        ],
+        "pass_base": 0.9232804232804233,
+        "pass_base_ci": [
+          0.8919897747078395,
+          0.946054373217612
+        ],
+        "gen_errors": 0,
+        "harness_errors": 0,
+        "truncated": 4,
+        "mean_completion_tokens": 849.3,
+        "dataset_hash": "ee43ecabebf20deef4bb776a405ac5b1",
+        "max_tokens": 8192,
+        "limit": null,
+        "sampling": {
+          "temperature": 0.0
+        }
+      },
+      "suite_cfg": {
+        "max_tokens": 768,
+        "eval_parallel": 8
+      },
+      "generation": {
+        "agent_format": "tools",
+        "agent_tools": [
+          "apply_patch"
+        ],
+        "reasoning_budget": 7424,
+        "server_args": "--chat-template-file /models/gpt-oss-20b/chat_template.jinja --reasoning-format auto",
+        "recommended_sampling": {
+          "temperature": 1.0,
+          "top_p": 1.0
+        }
+      },
+      "sampling": {
+        "temperature": 0.0
+      },
+      "gguf": {
+        "file": "gpt-oss-20b/gpt-oss-20b-exp-e13-out8.gguf",
+        "sha256": "042cb6f499499fb51e4d4c172a04db363e409ef906dbd352e4049c9e61920f47"
+      },
+      "server": {
+        "launch": {
+          "MODEL_FILE": "gpt-oss-20b/gpt-oss-20b-exp-e13-out8.gguf",
+          "MODEL_ALIAS": "model",
+          "CTX": "32768",
+          "PARALLEL": "1",
+          "KV_K": "f16",
+          "KV_V": "f16",
+          "NGL": "all",
+          "GGML_CUDA_MMQ_PREC": "q8",
+          "LLM_EXTRA_ARGS": "--chat-template-file /models/gpt-oss-20b/chat_template.jinja --reasoning-format auto"
+        },
+        "load_s": 20.7,
+        "startup": {
+          "buffers_mib": {
+            "CPU_Mapped model": 1104.61,
+            "CUDA0 model": 11518.89,
+            "CUDA_Host output": 0.77,
+            "CUDA0 KV": 786.0,
+            "CUDA0 compute": 122.77,
+            "CUDA_Host compute": 55.28
+          },
+          "kv": [
+            {
+              "size_mib": 768.0,
+              "cells": 32768,
+              "layers": 12,
+              "k_type": "f16",
+              "v_type": "f16"
+            },
+            {
+              "size_mib": 18.0,
+              "cells": 768,
+              "layers": 12,
+              "k_type": "f16",
+              "v_type": "f16"
+            }
+          ],
+          "arch": {
+            "verbosity": "4 (adjust with the `-lv N` CLI arg)",
+            "file format": "GGUF V3 (latest)",
+            "file type": "MXFP4 MoE",
+            "file size": "12.33 GiB (5.06 BPW)",
+            "arch": "gpt-oss",
+            "vocab_only": "0",
+            "no_alloc": "0",
+            "n_ctx_train": 131072,
+            "n_embd_inp": "2880",
+            "n_embd": 2880,
+            "n_embd_out": "2880",
+            "n_layer": 24,
+            "n_layer_all": "24",
+            "n_head": 64,
+            "n_head_kv": 8,
+            "n_rot": "64",
+            "n_swa": 128,
+            "is_swa_any": "1",
+            "non_causal_type": "0",
+            "n_embd_head_k": 64,
+            "n_embd_head_v": 64,
+            "n_gqa": "8",
+            "n_embd_k_gqa": "512",
+            "n_embd_v_gqa": "512",
+            "f_norm_eps": "0.0e+00",
+            "f_norm_rms_eps": "1.0e-05",
+            "f_clamp_kqv": "0.0e+00",
+            "f_max_alibi_bias": "0.0e+00",
+            "f_logit_scale": "0.0e+00",
+            "f_attn_scale": "0.0e+00",
+            "f_attn_value_scale": "0.0000",
+            "n_ff": "2880",
+            "n_expert": 32,
+            "n_expert_used": 4,
+            "n_expert_groups": "0",
+            "n_group_used": "0",
+            "causal attn": "1",
+            "pooling type": "-1",
+            "rope type": "2",
+            "rope scaling": "yarn",
+            "freq_base_train": "150000.0",
+            "freq_scale_train": "0.03125",
+            "freq_base_swa": "150000.0",
+            "freq_scale_swa": "0.03125",
+            "n_embd_head_k_swa": "64",
+            "n_embd_head_v_swa": "64",
+            "n_rot_swa": "64",
+            "n_ctx_orig_yarn": "4096",
+            "rope_yarn_log_mul": "0.0000",
+            "rope_finetuned": "unknown",
+            "model type": "20B",
+            "model params": "20.91 B",
+            "n_ff_exp": "2880",
+            "vocab type": "BPE",
+            "n_vocab": 201088,
+            "n_merges": "446189",
+            "BOS token": "199998 '<|startoftext|>'",
+            "EOS token": "199999 '<|endoftext|>'",
+            "EOT token": "200007 '<|end|>'",
+            "PAD token": "199999 '<|endoftext|>'",
+            "LF token": "198 '\u010a'",
+            "EOG token": "199999 '<|endoftext|>'",
+            "max token length": "256"
+          },
+          "system_info": {
+            "n_threads": "3",
+            "ARCHS": "1200",
+            "USE_GRAPHS": "1",
+            "FA_QUANTS": "q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16",
+            "BLACKWELL_NATIVE_FP4": "1",
+            "SSE3": "1",
+            "SSSE3": "1",
+            "AVX": "1",
+            "AVX_VNNI": "1",
+            "AVX2": "1",
+            "F16C": "1",
+            "FMA": "1",
+            "BMI2": "1",
+            "LLAMAFILE": "1",
+            "OPENMP": "1",
+            "REPACK": "1"
+          },
+          "layers_offloaded": 25,
+          "layers_total": 25,
+          "flash_attn": "enabled",
+          "graph_splits": 2,
+          "n_slots": 1,
+          "n_ctx_slot": 32768,
+          "vram_mib_est": 12427.66,
+          "sampler_defaults": {
+            "repeat_last_n": 64.0,
+            "repeat_penalty": 1.0,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "top_k": 40.0,
+            "top_p": 0.95,
+            "min_p": 0.05,
+            "xtc_probability": 0.0,
+            "typical_p": 1.0,
+            "top_n_sigma": -1.0,
+            "temp": 0.0,
+            "mirostat": 0.0
+          }
+        },
+        "llama_cpp_commit": "69ee2ecc0150ba7d1204a7f7393dfd651569db8c",
+        "image": "sha256:06cf427a7dba4140fa8edea25fa7fd10338a706387935657adee6bc8d4b3658d",
+        "props": {
+          "build_info": "b1-69ee2ec",
+          "model_path": "/models/gpt-oss-20b/gpt-oss-20b-exp-e13-out8.gguf",
+          "total_slots": 1,
+          "chat_template_caps": {
+            "supports_object_arguments": true,
+            "supports_parallel_tool_calls": false,
+            "supports_preserve_reasoning": false,
+            "supports_reasoning_effort": true,
+            "supports_string_content": true,
+            "supports_system_role": true,
+            "supports_tool_calls": true,
+            "supports_tools": true,
+            "supports_typed_content": false,
+            "reasoning_effort_levels": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "n_ctx": 32768
+        }
+      },
+      "host": {
+        "gpu": "NVIDIA GeForce RTX 5060 Ti, 595.99.02, 98.06.39.40.B2, 180.00 W"
+      },
+      "gpu": {
+        "rows": 3275,
+        "temp_max_c": 72.0,
+        "temp_mean_c": 69.15,
+        "temp_ge_90_s": 0,
+        "power_max_w": 165.15,
+        "power_mean_w": 153.3,
+        "vram_max_mib": 14166.0,
+        "sm_clock_mean_mhz": 2745.08,
+        "sm_clock_min_mhz": 172.0,
+        "throttled_frac": 0.0,
+        "thermal_frac": 0.0,
+        "reasons_seen": {}
+      }
+    }
+  ]
+}

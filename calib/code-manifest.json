@@ -1,0 +1,65 @@
+{
+ "tokens": 272882,
+ "chars": 1052203,
+ "sha256": "b3ecb46acc7e0815dfcdac54fde1adc1028fa28569b1caa578b36880e6fc6e1e",
+ "mix": {
+  "code": {
+   "target_tokens": 100000,
+   "tokens": 102254,
+   "docs": 75,
+   "available_tokens": 104780,
+   "share": 0.375
+  },
+  "conversations": {
+   "target_tokens": 62500,
+   "tokens": 65863,
+   "docs": 18,
+   "available_tokens": 252308,
+   "share": 0.241
+  },
+  "agent": {
+   "target_tokens": 50000,
+   "tokens": 69321,
+   "docs": 29,
+   "available_tokens": 99669,
+   "share": 0.254
+  },
+  "prose": {
+   "target_tokens": 37500,
+   "tokens": 35444,
+   "docs": 27,
+   "available_tokens": 35444,
+   "share": 0.13
+  }
+ },
+ "dropped_for_leakage": 17,
+ "tokens_by_source": {
+  "more-itertools/more-itertools": 68739,
+  "Textualize/rich": 18678,
+  "spf13/cobra": 17153,
+  "nvm-sh/nvm": 16107,
+  "DaveGamble/cJSON": 15054,
+  "sindresorhus/execa": 14281,
+  "sindresorhus/ky": 13745,
+  "docker-library/python": 13704,
+  "clap-rs/clap": 11980,
+  "jOOQ/sakila": 10180,
+  "scratch": 8139,
+  "sindresorhus__execa/test/verbose/output-buffer.js": 6829,
+  "sindresorhus__execa/lib/ipc/outgoing.js": 6481,
+  "spf13__cobra/zsh_completions.go": 6039,
+  "clap-rs__clap/tests/derive/default_value.rs": 5556,
+  "sindresorhus__execa/test/io/strip-newline.js": 5315,
+  "sindresorhus__execa/test/stdio/handle-normal.js": 4750,
+  "DaveGamble__cJSON/tests/parse_examples.c": 4216,
+  "sindresorhus__execa/lib/pipe/setup.js": 4213,
+  "square/javapoet": 4153,
+  "sindresorhus__execa/lib/io/contents.js": 3717,
+  "jarro2783/cxxopts": 3245,
+  "sindresorhus__ky/source/errors/HTTPError.ts": 2814,
+  "Textualize__rich/rich/_unicode_data/unicode9-0-0.py": 2168,
+  "Textualize__rich/examples/table_movie.py": 2124,
+  "sindresorhus__execa/test/arguments/env.js": 2120,
+  "sindresorhus__execa/test/fixtures/nested-pipe-verbose.js": 1382
+ }
+}

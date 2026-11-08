@@ -1,0 +1,14 @@
+# Runtime deps of evalplus.evaluate + evalplus.sanitize only (evalplus itself installed --no-deps:
+# its full dep list drags in transformers/anthropic/google-generativeai/datasets, unused here).
+numpy
+tqdm
+termcolor
+psutil
+tempdir
+wget
+appdirs
+multipledispatch
+tree-sitter
+tree-sitter-python
+fire
+rich

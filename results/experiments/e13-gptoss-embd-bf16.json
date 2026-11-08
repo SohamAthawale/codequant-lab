@@ -1,0 +1,154 @@
+{
+ "id": "e13-gptoss-embd-bf16",
+ "title": "gpt-oss \u2014 token embedding kept BF16; how low can the output head and attention go?",
+ "model": "gpt-oss-20b",
+ "source": "MXFP4",
+ "hypothesis": "e12: token_embd Q8_0 alone costs KLD 0.012 / 0.078 (OOD) and it lives in host RAM, so keep it BF16 (no VRAM cost). The output head is nearly free at Q8_0 (4e-5). Test lower output types and attention options with the code imatrix.",
+ "frontier": false,
+ "measure": [
+  "kld",
+  "kld_ood"
+ ],
+ "conclusion": null,
+ "status": "done",
+ "variants": {
+  "out8": {
+   "variant": "exp-e13-out8",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "groups": {
+     "attn_q": "bf16",
+     "attn_k": "bf16",
+     "attn_v": "bf16",
+     "attn_output": "bf16"
+    },
+    "output": "q8_0",
+    "token_embd": "bf16"
+   },
+   "built": true,
+   "bytes": 13250485216,
+   "bpw": 5.0684,
+   "kld_mean": 4.2e-05,
+   "kld_p99": 0.000264,
+   "same_top_p": 99.743,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 4.9e-05,
+   "kld_ood_p99": 0.000236,
+   "same_top_ood": 99.627,
+   "frontier_kld": null,
+   "kld_ratio": null,
+   "kld_ood_ratio": null
+  },
+  "out5": {
+   "variant": "exp-e13-out5",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "imatrix": "imatrix-code.gguf",
+    "groups": {
+     "attn_q": "bf16",
+     "attn_k": "bf16",
+     "attn_v": "bf16",
+     "attn_output": "bf16"
+    },
+    "output": "q5_0",
+    "token_embd": "bf16"
+   },
+   "built": true,
+   "bytes": 13033310432,
+   "bpw": 4.9853,
+   "kld_mean": 0.001033,
+   "kld_p99": 0.006179,
+   "same_top_p": 98.52,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.001353,
+   "kld_ood_p99": 0.006399,
+   "same_top_ood": 97.737,
+   "frontier_kld": null,
+   "kld_ratio": null,
+   "kld_ood_ratio": null
+  },
+  "out4": {
+   "variant": "exp-e13-out4",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "imatrix": "imatrix-code.gguf",
+    "groups": {
+     "attn_q": "bf16",
+     "attn_k": "bf16",
+     "attn_v": "bf16",
+     "attn_output": "bf16"
+    },
+    "output": "iq4_nl",
+    "token_embd": "bf16"
+   },
+   "built": true,
+   "bytes": 12960918752,
+   "bpw": 4.9576,
+   "kld_mean": 0.003075,
+   "kld_p99": 0.01772,
+   "same_top_p": 97.493,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.00424,
+   "kld_ood_p99": 0.020987,
+   "same_top_ood": 96.117,
+   "frontier_kld": null,
+   "kld_ratio": null,
+   "kld_ood_ratio": null
+  },
+  "out8-qo8": {
+   "variant": "exp-e13-out8-qo8",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "groups": {
+     "attn_q": "q8_0",
+     "attn_k": "bf16",
+     "attn_v": "bf16",
+     "attn_output": "q8_0"
+    },
+    "output": "q8_0",
+    "token_embd": "bf16"
+   },
+   "built": true,
+   "bytes": 12719643616,
+   "bpw": 4.8653,
+   "kld_mean": 0.006499,
+   "kld_p99": 0.107263,
+   "same_top_p": 98.306,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.04241,
+   "kld_ood_p99": 0.872906,
+   "same_top_ood": 93.585,
+   "frontier_kld": null,
+   "kld_ratio": null,
+   "kld_ood_ratio": null
+  },
+  "out8-attn8": {
+   "variant": "exp-e13-out8-attn8",
+   "recipe": {
+    "base": "MXFP4_MOE",
+    "groups": {
+     "attn_q": "q8_0",
+     "attn_k": "q8_0",
+     "attn_v": "q8_0",
+     "attn_output": "q8_0"
+    },
+    "output": "q8_0",
+    "token_embd": "bf16"
+   },
+   "built": true,
+   "bytes": 12653288416,
+   "bpw": 4.8399,
+   "kld_mean": 0.007514,
+   "kld_p99": 0.109989,
+   "same_top_p": 97.805,
+   "kld_ref": "MXFP4",
+   "kld_ood_mean": 0.056622,
+   "kld_ood_p99": 1.091729,
+   "same_top_ood": 92.772,
+   "frontier_kld": null,
+   "kld_ratio": null,
+   "kld_ood_ratio": null
+  }
+ },
+ "updated": "2026-11-07T12:31:48Z"
+}

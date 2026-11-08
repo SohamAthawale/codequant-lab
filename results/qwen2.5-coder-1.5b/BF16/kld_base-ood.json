@@ -1,0 +1,28 @@
+{
+  "model": "qwen2.5-coder-1.5b",
+  "ref": "BF16",
+  "base_file": "work/kld/qwen2.5-coder-1.5b__BF16__643a8bcbe368__c1024x32.kld",
+  "base_bytes": 4969176852,
+  "corpus": "data/heldout/ood-v0.txt",
+  "corpus_sha256": "643a8bcbe3687162fdd401a314161e0a4aab74128f83b9098af2fc81918fefbe",
+  "ctx": 1024,
+  "chunks": 32,
+  "ref_ppl": 2.2662,
+  "start": "2026-11-06T13:26:29Z",
+  "end": "2026-11-06T13:26:39Z",
+  "gguf_sha256": "ef63eae77c7242dfb1b22ae718dad2248ecb89f33294553dcf3849287f0ac885",
+  "gpu": {
+    "rows": 10,
+    "temp_max_c": 60.0,
+    "temp_mean_c": 52.7,
+    "temp_ge_90_s": 0,
+    "power_max_w": 90.7,
+    "power_mean_w": 62.45,
+    "vram_max_mib": 4467.0,
+    "sm_clock_mean_mhz": 2744.8,
+    "sm_clock_min_mhz": 2595.0,
+    "throttled_frac": 0.0,
+    "thermal_frac": 0.0,
+    "reasons_seen": {}
+  }
+}

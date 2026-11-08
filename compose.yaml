@@ -1,0 +1,103 @@
+name: codequant-lab
+
+# Rules (plan §4.3):
+#  - ONE heavy GPU job at a time (llm | tools | prune). The `lab` CLI holds flock(.gpu.lock).
+#  - Ports bind to 127.0.0.1 only. The Docker socket mounted into `bench` == root on this host;
+#    never expose it or this compose project over the network.
+#  - Server flags come from configs/server.yaml (the env defaults below mirror it).
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+services:
+  llm:
+    build: { context: ., dockerfile: docker/llamacpp.Dockerfile, target: server }
+    image: codequant/llamacpp:server-b12144
+    <<: *gpu
+    environment:
+      GGML_CUDA_MMQ_PREC: ${GGML_CUDA_MMQ_PREC:-q8}
+    command: >
+      -m /models/${MODEL_FILE:?set MODEL_FILE (path under ./models)}
+      --alias ${MODEL_ALIAS:-model}
+      --host 0.0.0.0 --port 8080
+      -ngl ${NGL:-all} --fit off -fa on -lv 4
+      -c ${CTX:-32768} --parallel ${PARALLEL:-1}
+      --cache-type-k ${KV_K:-f16} --cache-type-v ${KV_V:-f16}
+      --cache-ram 0
+      --samplers 'penalties;dry;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature'
+      --temp 0.0 --top-k 40 --top-p 0.95 --min-p 0.05 --typical 1.0 --top-nsigma -1
+      --xtc-probability 0.0 --xtc-threshold 0.1 --repeat-last-n 64 --repeat-penalty 1.0
+      --presence-penalty 0.0 --frequency-penalty 0.0 --dry-multiplier 0.0 --mirostat 0
+      --api-key ${LLM_API_KEY:?set LLM_API_KEY in .env}
+      --jinja --metrics --no-ui
+      ${LLM_EXTRA_ARGS:-}
+    volumes: ["${MODELS_DIR:-./models}:/models:ro"]
+    ports: ["127.0.0.1:8080:8080"]
+    # lab-internal has no route outside the host: harness containers that run model-written code
+    # (Aider polyglot) join ONLY it, so they can reach llm:8080 and nothing else.
+    networks: [lab, lab-internal]
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 90
+
+  tools:
+    build: { context: ., dockerfile: docker/llamacpp.Dockerfile, target: tools }
+    image: codequant/llamacpp:tools-b12144
+    <<: *gpu
+    profiles: [tools]
+    user: "1000:1000"          # outputs (GGUFs, KLD files) must be owned by the host user, not root
+    environment:
+      HOME: /tmp
+      GGML_CUDA_MMQ_PREC: ${GGML_CUDA_MMQ_PREC:-q8}
+    volumes:
+      - "${MODELS_DIR:-./models}:/models"
+      - ./hf:/hf
+      - ./calib:/calib
+      - ./data:/data
+      - ./results:/results
+      - ./work:/work
+    entrypoint: ["bash"]
+
+  bench:
+    build: { context: ., dockerfile: docker/bench.Dockerfile }
+    image: codequant/bench:dev
+    profiles: [bench]
+    environment:
+      OPENAI_BASE_URL: http://llm:8080/v1
+      OPENAI_API_KEY: ${LLM_API_KEY:?set LLM_API_KEY in .env}
+      HF_HUB_OFFLINE: "1"
+      HF_DATASETS_OFFLINE: "1"
+      HOST_LAB_DIR: ${HOST_LAB_DIR:?set HOST_LAB_DIR in .env (absolute host path of this repo)}
+    volumes:
+      - ./harness:/lab/harness
+      - ./configs:/lab/configs:ro
+      - ./results:/lab/results
+      - ./data:/lab/data:ro
+      - ./legacy:/lab/legacy:ro
+      - hf-cache:/root/.cache/huggingface
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [lab]
+
+  monitor:
+    image: nvidia/cuda:12.8.1-base-ubuntu24.04@sha256:133c78a0575303be34164d0b90137a042172bdf60696af01a3c424ab402d86e2
+    <<: *gpu
+    profiles: [monitor]
+    # One row per second, appended. A header line is re-emitted on every (re)start; parsers skip it.
+    # clocks_event_reasons.active is the current name of clocks_throttle_reasons.active (bitmask).
+    # Timestamps carry no zone: pinned to UTC, like every other lab timestamp (host is Australia/Melbourne).
+    environment: { TZ: UTC }
+    command: >
+      bash -c "nvidia-smi
+      --query-gpu=timestamp,pstate,utilization.gpu,utilization.memory,memory.used,memory.total,temperature.gpu,power.draw,power.limit,clocks.sm,clocks.mem,fan.speed,clocks_event_reasons.active
+      --format=csv,nounits -l 1 >> /results/gpu.csv"
+    volumes: ["./results:/results"]
+
+networks:
+  lab: {}
+  lab-internal: { internal: true }
+volumes: { hf-cache: {} }

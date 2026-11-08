@@ -1,0 +1,55 @@
+{
+ "file": "data/heldout/ood-v0.txt",
+ "sha256": "643a8bcbe3687162fdd401a314161e0a4aab74128f83b9098af2fc81918fefbe",
+ "chars": 785622,
+ "sources": [
+  {
+   "repo": "encode/httpx",
+   "tag": "0.28.1",
+   "commit": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+   "license": "BSD-3-Clause",
+   "files": 11,
+   "chars": 126413
+  },
+  {
+   "repo": "BurntSushi/ripgrep",
+   "tag": "15.2.0",
+   "commit": "e89fff89ac9af12e8d4ce9d5fd07beb408ca730f",
+   "license": "Unlicense",
+   "files": 8,
+   "chars": 131369
+  },
+  {
+   "repo": "junegunn/fzf",
+   "tag": "v0.74.5",
+   "commit": "c0a193e031f01fb50bf6f7be4381990a3753f7cf",
+   "license": "MIT",
+   "files": 16,
+   "chars": 146336
+  },
+  {
+   "repo": "expressjs/express",
+   "tag": "v5.3.0",
+   "commit": "cf6722bf89a86905281d9160b6482e08166b5ef0",
+   "license": "MIT",
+   "files": 25,
+   "chars": 121691
+  },
+  {
+   "repo": "colinhacks/zod",
+   "tag": "v4.6.7",
+   "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+   "license": "MIT",
+   "files": 20,
+   "chars": 133571
+  },
+  {
+   "repo": "google/gson",
+   "tag": "gson-parent-2.15.0",
+   "commit": "fcd416909db2bea96eb916bcfb2d0a83cb9b86c3",
+   "license": "Apache-2.0",
+   "files": 16,
+   "chars": 120222
+  }
+ ]
+}

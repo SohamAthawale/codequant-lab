@@ -1,0 +1,177 @@
+{
+ "id": "e00-uniform-frontier",
+ "title": "Uniform quantization frontier",
+ "model": "qwen2.5-coder-1.5b",
+ "source": "BF16",
+ "hypothesis": "Baseline curve. Plain uniform llama-quantize mixes (no importance matrix) trace how divergence from BF16 grows as bits per weight shrink. Every other method is scored by how far below this curve it lands at the same size.",
+ "frontier": true,
+ "measure": [
+  "kld",
+  "kld_ood"
+ ],
+ "conclusion": "Baseline frontier (BF16 reference, both corpora). Q2_K collapses (OOD KLD 0.27, 40.8% on HE+/MBPP+ combined vs 63.3% BF16); Q3_K_M 59.8%; Q4_K_M 62.5%, same as Q8_0. Every other method is scored against this curve.",
+ "status": "done",
+ "variants": {
+  "q2k": {
+   "variant": "exp-e00-q2k",
+   "recipe": {
+    "base": "Q2_K"
+   },
+   "built": true,
+   "bytes": 676305248,
+   "bpw": 3.5048,
+   "kld_mean": 0.321779,
+   "kld_p99": 2.385613,
+   "same_top_p": 80.186,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.273564,
+   "kld_ood_p99": 2.681197,
+   "same_top_ood": 84.993,
+   "humaneval_plus": {
+    "pass": 0.40853658536585363,
+    "n": 164,
+    "ci": [
+     0.33623389642845614,
+     0.48502599841046334
+    ]
+   },
+   "mbpp_plus": {
+    "pass": 0.4074074074074074,
+    "n": 378,
+    "ci": [
+     0.3590468936115797,
+     0.4576309490297277
+    ]
+   }
+  },
+  "q3km": {
+   "variant": "exp-e00-q3km",
+   "recipe": {
+    "base": "Q3_K_M"
+   },
+   "built": true,
+   "bytes": 824179040,
+   "bpw": 4.2711,
+   "kld_mean": 0.064682,
+   "kld_p99": 0.561767,
+   "same_top_p": 90.662,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.050089,
+   "kld_ood_p99": 0.551042,
+   "same_top_ood": 93.652,
+   "humaneval_plus": {
+    "pass": 0.6158536585365854,
+    "n": 164,
+    "ci": [
+     0.5395699364340087,
+     0.6868341967700262
+    ]
+   },
+   "mbpp_plus": {
+    "pass": 0.58994708994709,
+    "n": 378,
+    "ci": [
+     0.5397014027628245,
+     0.6383829786713341
+    ]
+   }
+  },
+  "q4km": {
+   "variant": "exp-u4",
+   "recipe": {
+    "use": "exp-u4"
+   },
+   "built": true,
+   "bytes": 986048864,
+   "bpw": 5.11,
+   "kld_mean": 0.017976,
+   "kld_p99": 0.147698,
+   "same_top_p": 95.089,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.013879,
+   "kld_ood_p99": 0.147804,
+   "same_top_ood": 96.698,
+   "humaneval_plus": {
+    "pass": 0.676829268292683,
+    "n": 164,
+    "ci": [
+     0.6019119505159681,
+     0.743652252795454
+    ]
+   },
+   "mbpp_plus": {
+    "pass": 0.6031746031746031,
+    "n": 378,
+    "ci": [
+     0.5530543268222647,
+     0.651218934234564
+    ]
+   }
+  },
+  "q5km": {
+   "variant": "exp-e00-q5km",
+   "recipe": {
+    "base": "Q5_K_M"
+   },
+   "built": true,
+   "bytes": 1125050720,
+   "bpw": 5.8304,
+   "kld_mean": 0.005484,
+   "kld_p99": 0.042699,
+   "same_top_p": 97.052,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.003927,
+   "kld_ood_p99": 0.042669,
+   "same_top_ood": 98.055
+  },
+  "q6k": {
+   "variant": "exp-e00-q6k",
+   "recipe": {
+    "base": "Q6_K"
+   },
+   "built": true,
+   "bytes": 1272740192,
+   "bpw": 6.5957,
+   "kld_mean": 0.002168,
+   "kld_p99": 0.016798,
+   "same_top_p": 98.049,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.00155,
+   "kld_ood_p99": 0.016554,
+   "same_top_ood": 98.82
+  },
+  "q8": {
+   "variant": "exp-q8",
+   "recipe": {
+    "use": "exp-q8"
+   },
+   "built": true,
+   "bytes": 1646573408,
+   "bpw": 8.533,
+   "kld_mean": 0.000506,
+   "kld_p99": 0.004017,
+   "same_top_p": 98.985,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.000358,
+   "kld_ood_p99": 0.003733,
+   "same_top_ood": 99.419,
+   "humaneval_plus": {
+    "pass": 0.6585365853658537,
+    "n": 164,
+    "ci": [
+     0.5830765300709659,
+     0.7267396522082399
+    ]
+   },
+   "mbpp_plus": {
+    "pass": 0.6111111111111112,
+    "n": 378,
+    "ci": [
+     0.5610838349535613,
+     0.6589027538768698
+    ]
+   }
+  }
+ },
+ "updated": "2026-11-07T11:56:32Z"
+}

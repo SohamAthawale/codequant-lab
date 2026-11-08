@@ -1,0 +1,41 @@
+# The ONE set of llama-server flags used for every variant (plan §4.3, §9).
+# compose.yaml renders these via env vars; the harness re-checks the live server's /props
+# against this file before every suite and refuses to run on a mismatch.
+#
+# Verified against llama.cpp b12144 (common/arg.cpp):
+#   --fit defaults to ON (auto-adjusts unset params to free VRAM)  -> force off: a variant that
+#       does not fit must fail loudly, never silently offload or shrink context.
+#   --cache-ram defaults to 8192 MiB of host RAM                    -> 0: host has 14.5 GiB, swap full;
+#       also keeps timing independent of cross-request prompt restores.
+#   -ngl accepts 'all'.
+llama_cpp: b12144
+flags:
+  n_gpu_layers: all          # -ngl all  — no CPU offload for scored variants (NGL=N only for approved references)
+  fit: "off"                 # --fit off
+  flash_attn: "on"           # -fa on
+  ctx_size: 32768            # -c        — per-run override only for the long-context layer (§8.7)
+  parallel: 1                # --parallel
+  cache_type_k: f16          # --cache-type-k  — KV matrix (§8.7) overrides on finalists only
+  cache_type_v: f16          # --cache-type-v
+  cache_ram_mib: 0           # --cache-ram 0
+  jinja: true                # --jinja (model's own chat template; tool calling)
+  metrics: true              # --metrics
+  log_verbosity: 4           # -lv 4 — startup log shows offload counts, buffer sizes, KV types; harness verifies them
+  ui: false                  # --no-ui
+  # Every sampler default pinned on the CLI (llama.cpp built-ins, temp 0). A GGUF's general.sampling.* metadata
+  # replaces any default NOT given on the CLI, so files converted by different tools would otherwise get different
+  # samplers (our conversions carry Qwen's repeat_penalty 1.1). server.start probes one request and verifies.
+  sampling_defaults: {samplers: "penalties;dry;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature", temp: 0.0,
+                      top_k: 40, top_p: 0.95, min_p: 0.05, typical: 1.0, top_nsigma: -1, xtc_probability: 0.0,
+                      xtc_threshold: 0.1, repeat_last_n: 64, repeat_penalty: 1.0, presence_penalty: 0.0,
+                      frequency_penalty: 0.0, dry_multiplier: 0.0, mirostat: 0}
+# Not server flags, but part of "identical settings" and checked by the harness:
+env:
+  # On Blackwell, this build's batched matmul kernel (MMQ, ggml-cuda/mmq.cu) runs MXFP4/NVFP4 weights
+  # with 4-bit ACTIVATIONS (W4A4) by default. That kernel handles prompt processing: the KLD reference
+  # pass and every benchmark prefill. Single-token generation (MMVQ, mmvq.cu) always uses Q8 activations.
+  # Our requantized K/IQ-quant variants always use Q8 activations, so 'auto' would put the native-MXFP4
+  # gpt-oss reference at a precision disadvantage against its own variants.
+  # q8 = W4A8 everywhere, the same as other GPUs. W4A4 ('auto') is only measured in Phase 3 as a
+  # deployment speed option (KLD of REF@auto against REF@q8 + llama-bench pp), never as the reference.
+  GGML_CUDA_MMQ_PREC: q8

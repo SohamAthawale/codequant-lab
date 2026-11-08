@@ -1,0 +1,420 @@
+=== 2026-11-06T13:49:56Z lab quantize qwen2.5-coder-1.5b e05-g3p6 --source BF16 --recipe {"base": "Q4_K_M", "groups": {"attn_k": "q6_K", "attn_output": "q4_K", "attn_q": "q4_K", "attn_v": "q8_0", "ffn_down": "q3_K", "ffn_gate": "q3_K", "ffn_up": "q3_K"}, "imatrix": "imatrix-bringup.gguf", "token_embd": "q3_K"}
+qwen2.5-coder-1.5b/exp-e05-g3p6: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e05-g3p6.gguf (0.699 GB, 3.59 BPW)
+=== exit 0
+=== 2026-11-06T13:50:06Z lab kld qwen2.5-coder-1.5b exp-e05-g3p6 --ref BF16
+{
+ "model": "qwen2.5-coder-1.5b",
+ "variant": "exp-e05-g3p6",
+ "ref": "BF16",
+ "base_file": "qwen2.5-coder-1.5b__BF16__0ddd9e8019ce__c1024x32.kld",
+ "corpus": "data/bringup/heldout_code.txt",
+ "corpus_sha256": "0ddd9e8019cef64539ef0ba6aa9c9d84bffbfd6ccc5507105a172a02a6d0c312",
+ "ctx": 1024,
+ "chunks": 32,
+ "ppl_q": 4.637208,
+ "ppl_base": 4.250153,
+ "ln_ppl_cor_pct": 98.48,
+ "ln_ppl_ratio": 0.087157,
+ "ppl_ratio": 1.091069,
+ "delta_ppl": 0.387055,
+ "kld_mean": 0.080388,
+ "kld_mean_se": 0.00107,
+ "kld_max": 3.288263,
+ "kld_p99_9": 1.243459,
+ "kld_p99": 0.610282,
+ "kld_p95": 0.307316,
+ "kld_median": 0.022483,
+ "dp_mean_pct": -1.0,
+ "rms_dp": 8.459,
+ "same_top_p": 89.212,
+ "gguf_bytes": 698599008,
+ "gguf_sha256": "aec240c228d9f06216cc0662b93704610adc5f44032ac44f37b85f47d027e4a6",
+ "start": "2026-11-06T13:50:07Z",
+ "end": "2026-11-06T13:50:14Z",
+ "gpu": {
+  "rows": 7,
+  "temp_max_c": 59.0,
+  "temp_mean_c": 48.86,
+  "temp_ge_90_s": 0,
+  "power_max_w": 107.91,
+  "power_mean_w": 71.26,
+  "vram_max_mib": 2095.0,
+  "sm_clock_mean_mhz": 2381.57,
+  "sm_clock_min_mhz": 180.0,
+  "throttled_frac": 0.0,
+  "thermal_frac": 0.0,
+  "reasons_seen": {}
+ }
+}
+=== exit 0
+=== 2026-11-06T13:50:14Z lab kld qwen2.5-coder-1.5b exp-e05-g3p6 --ref BF16 --corpus data/heldout/ood-v0.txt --tag ood
+{
+ "model": "qwen2.5-coder-1.5b",
+ "variant": "exp-e05-g3p6",
+ "ref": "BF16",
+ "base_file": "qwen2.5-coder-1.5b__BF16__643a8bcbe368__c1024x32.kld",
+ "corpus": "data/heldout/ood-v0.txt",
+ "corpus_sha256": "643a8bcbe3687162fdd401a314161e0a4aab74128f83b9098af2fc81918fefbe",
+ "ctx": 1024,
+ "chunks": 32,
+ "ppl_q": 2.435991,
+ "ppl_base": 2.265033,
+ "ln_ppl_cor_pct": 97.52,
+ "ln_ppl_ratio": 0.072764,
+ "ppl_ratio": 1.075477,
+ "delta_ppl": 0.170958,
+ "kld_mean": 0.064985,
+ "kld_mean_se": 0.001305,
+ "kld_max": 7.702729,
+ "kld_p99_9": 1.805457,
+ "kld_p99": 0.695478,
+ "kld_p95": 0.292617,
+ "kld_median": 0.005197,
+ "dp_mean_pct": -1.392,
+ "rms_dp": 9.086,
+ "same_top_p": 92.301,
+ "gguf_bytes": 698599008,
+ "gguf_sha256": "aec240c228d9f06216cc0662b93704610adc5f44032ac44f37b85f47d027e4a6",
+ "start": "2026-11-06T13:50:15Z",
+ "end": "2026-11-06T13:50:21Z",
+ "gpu": {
+  "rows": 6,
+  "temp_max_c": 64.0,
+  "temp_mean_c": 53.67,
+  "temp_ge_90_s": 0,
+  "power_max_w": 109.15,
+  "power_mean_w": 83.8,
+  "vram_max_mib": 2078.0,
+  "sm_clock_mean_mhz": 2777.33,
+  "sm_clock_min_mhz": 2760.0,
+  "throttled_frac": 0.0,
+  "thermal_frac": 0.0,
+  "reasons_seen": {}
+ }
+}
+=== exit 0
+=== 2026-11-06T13:50:21Z lab bench qwen2.5-coder-1.5b exp-e05-g3p6 -s kld_ood
+Usage: lab bench [OPTIONS] {model} {variant}
+Try 'lab bench --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value: unknown suite 'kld_ood'; known: humaneval_plus, mbpp_plus,    │
+│ code_needle, code_needle_hard, agent_safety, livecodebench, aider_bringup6,  │
+│ aider_screen42, aider_full, swebench_bringup3, swebench_screen30,            │
+│ swebench_final100, ft_heldout@<run>                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+=== exit 2
+=== 2026-11-06T13:50:22Z lab quantize qwen2.5-coder-1.5b e05-g4p0 --source BF16 --recipe {"base": "Q4_K_M", "groups": {"attn_k": "q6_K", "attn_output": "q4_K", "attn_q": "q4_K", "attn_v": "q6_K", "ffn_down": "q3_K", "ffn_gate": "q3_K", "ffn_up": "q4_K"}, "imatrix": "imatrix-bringup.gguf", "token_embd": "q4_K"}
+qwen2.5-coder-1.5b/exp-e05-g4p0: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e05-g4p0.gguf (0.778 GB, 4.0 BPW)
+=== exit 0
+=== 2026-11-06T13:50:35Z lab kld qwen2.5-coder-1.5b exp-e05-g4p0 --ref BF16
+{
+ "model": "qwen2.5-coder-1.5b",
+ "variant": "exp-e05-g4p0",
+ "ref": "BF16",
+ "base_file": "qwen2.5-coder-1.5b__BF16__0ddd9e8019ce__c1024x32.kld",
+ "corpus": "data/bringup/heldout_code.txt",
+ "corpus_sha256": "0ddd9e8019cef64539ef0ba6aa9c9d84bffbfd6ccc5507105a172a02a6d0c312",
+ "ctx": 1024,
+ "chunks": 32,
+ "ppl_q": 4.469833,
+ "ppl_base": 4.250153,
+ "ln_ppl_cor_pct": 99.12,
+ "ln_ppl_ratio": 0.050396,
+ "ppl_ratio": 1.051688,
+ "delta_ppl": 0.219681,
+ "kld_mean": 0.043941,
+ "kld_mean_se": 0.000648,
+ "kld_max": 1.822866,
+ "kld_p99_9": 0.911259,
+ "kld_p99": 0.377147,
+ "kld_p95": 0.177775,
+ "kld_median": 0.011397,
+ "dp_mean_pct": -0.655,
+ "rms_dp": 6.266,
+ "same_top_p": 92.374,
+ "gguf_bytes": 778106976,
+ "gguf_sha256": "c0d9c53d3b92d578ef707e47be8c433a68a394c23dc5fdfc2496a6d0c2ed7ab7",
+ "start": "2026-11-06T13:50:36Z",
+ "end": "2026-11-06T13:50:43Z",
+ "gpu": {
+  "rows": 7,
+  "temp_max_c": 57.0,
+  "temp_mean_c": 49.86,
+  "temp_ge_90_s": 0,
+  "power_max_w": 108.16,
+  "power_mean_w": 71.72,
+  "vram_max_mib": 2158.0,
+  "sm_clock_mean_mhz": 2388.0,
+  "sm_clock_min_mhz": 180.0,
+  "throttled_frac": 0.0,
+  "thermal_frac": 0.0,
+  "reasons_seen": {}
+ }
+}
+=== exit 0
+=== 2026-11-06T13:50:43Z lab kld qwen2.5-coder-1.5b exp-e05-g4p0 --ref BF16 --corpus data/heldout/ood-v0.txt --tag ood
+{
+ "model": "qwen2.5-coder-1.5b",
+ "variant": "exp-e05-g4p0",
+ "ref": "BF16",
+ "base_file": "qwen2.5-coder-1.5b__BF16__643a8bcbe368__c1024x32.kld",
+ "corpus": "data/heldout/ood-v0.txt",
+ "corpus_sha256": "643a8bcbe3687162fdd401a314161e0a4aab74128f83b9098af2fc81918fefbe",
+ "ctx": 1024,
+ "chunks": 32,
+ "ppl_q": 2.381026,
+ "ppl_base": 2.265033,
+ "ln_ppl_cor_pct": 98.43,
+ "ln_ppl_ratio": 0.049943,
+ "ppl_ratio": 1.051211,
+ "delta_ppl": 0.115994,
+ "kld_mean": 0.038436,
+ "kld_mean_se": 0.000932,
+ "kld_max": 4.522953,
+ "kld_p99_9": 1.464719,
+ "kld_p99": 0.445958,
+ "kld_p95": 0.169782,
+ "kld_median": 0.002905,
+ "dp_mean_pct": -0.933,
+ "rms_dp": 7.1,
+ "same_top_p": 94.49,
+ "gguf_bytes": 778106976,
+ "gguf_sha256": "c0d9c53d3b92d578ef707e47be8c433a68a394c23dc5fdfc2496a6d0c2ed7ab7",
+ "start": "2026-11-06T13:50:43Z",
+ "end": "2026-11-06T13:50:51Z",
+ "gpu": {
+  "rows": 8,
+  "temp_max_c": 53.0,
+  "temp_mean_c": 48.75,
+  "temp_ge_90_s": 0,
+  "power_max_w": 95.52,
+  "power_mean_w": 74.82,
+  "vram_max_mib": 2154.0,
+  "sm_clock_mean_mhz": 2773.88,
+  "sm_clock_min_mhz": 2707.0,
+  "throttled_frac": 0.0,
+  "thermal_frac": 0.0,
+  "reasons_seen": {}
+ }
+}
+=== exit 0
+=== 2026-11-06T13:50:51Z lab bench qwen2.5-coder-1.5b exp-e05-g4p0 -s kld_ood
+Usage: lab bench [OPTIONS] {model} {variant}
+Try 'lab bench --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value: unknown suite 'kld_ood'; known: humaneval_plus, mbpp_plus,    │
+│ code_needle, code_needle_hard, agent_safety, livecodebench, aider_bringup6,  │
+│ aider_screen42, aider_full, swebench_bringup3, swebench_screen30,            │
+│ swebench_final100, ft_heldout@<run>                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+=== exit 2
+=== 2026-11-06T13:50:51Z lab quantize qwen2.5-coder-1.5b e05-g4p5 --source BF16 --recipe {"base": "Q4_K_M", "groups": {"attn_k": "q8_0", "attn_output": "q5_K", "attn_q": "q4_K", "attn_v": "q8_0", "ffn_down": "q4_K", "ffn_gate": "q3_K", "ffn_up": "q4_K"}, "imatrix": "imatrix-bringup.gguf", "token_embd": "q5_K"}
+qwen2.5-coder-1.5b/exp-e05-g4p5: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e05-g4p5.gguf (0.872 GB, 4.49 BPW)
+=== exit 0
+=== 2026-11-06T13:51:07Z lab kld qwen2.5-coder-1.5b exp-e05-g4p5 --ref BF16
+{
+ "model": "qwen2.5-coder-1.5b",
+ "variant": "exp-e05-g4p5",
+ "ref": "BF16",
+ "base_file": "qwen2.5-coder-1.5b__BF16__0ddd9e8019ce__c1024x32.kld",
+ "corpus": "data/bringup/heldout_code.txt",
+ "corpus_sha256": "0ddd9e8019cef64539ef0ba6aa9c9d84bffbfd6ccc5507105a172a02a6d0c312",
+ "ctx": 1024,
+ "chunks": 32,
+ "ppl_q": 4.351129,
+ "ppl_base": 4.250153,
+ "ln_ppl_cor_pct": 99.57,
+ "ln_ppl_ratio": 0.02348,
+ "ppl_ratio": 1.023758,
+ "delta_ppl": 0.100976,
+ "kld_mean": 0.021329,
+ "kld_mean_se": 0.000315,
+ "kld_max": 0.777683,
+ "kld_p99_9": 0.403709,
+ "kld_p99": 0.185948,
+ "kld_p95": 0.085313,
+ "kld_median": 0.005455,
+ "dp_mean_pct": -0.218,
+ "rms_dp": 4.333,
+ "same_top_p": 94.576,
+ "gguf_bytes": 872048736,
+ "gguf_sha256": "9923d4d7d5d95d48b8d8403df5a0e218254e562433a4b507bae3df635c3926e1",
+ "start": "2026-11-06T13:51:07Z",
+ "end": "2026-11-06T13:51:15Z",
+ "gpu": {
+  "rows": 8,
+  "temp_max_c": 61.0,
+  "temp_mean_c": 49.12,
+  "temp_ge_90_s": 0,
+  "power_max_w": 105.64,
+  "power_mean_w": 66.19,
+  "vram_max_mib": 2263.0,
+  "sm_clock_mean_mhz": 2117.62,
+  "sm_clock_min_mhz": 180.0,
+  "throttled_frac": 0.0,
+  "thermal_frac": 0.0,
+  "reasons_seen": {}
+ }
+}
+=== exit 0
+=== 2026-11-06T13:51:15Z lab kld qwen2.5-coder-1.5b exp-e05-g4p5 --ref BF16 --corpus data/heldout/ood-v0.txt --tag ood
+{
+ "model": "qwen2.5-coder-1.5b",
+ "variant": "exp-e05-g4p5",
+ "ref": "BF16",
+ "base_file": "qwen2.5-coder-1.5b__BF16__643a8bcbe368__c1024x32.kld",
+ "corpus": "data/heldout/ood-v0.txt",
+ "corpus_sha256": "643a8bcbe3687162fdd401a314161e0a4aab74128f83b9098af2fc81918fefbe",
+ "ctx": 1024,
+ "chunks": 32,
+ "ppl_q": 2.327692,
+ "ppl_base": 2.265033,
+ "ln_ppl_cor_pct": 99.18,
+ "ln_ppl_ratio": 0.027288,
+ "ppl_ratio": 1.027664,
+ "delta_ppl": 0.062659,
+ "kld_mean": 0.018811,
+ "kld_mean_se": 0.000436,
+ "kld_max": 2.111037,
+ "kld_p99_9": 0.698255,
+ "kld_p99": 0.223607,
+ "kld_p95": 0.084811,
+ "kld_median": 0.001405,
+ "dp_mean_pct": -0.452,
+ "rms_dp": 4.912,
+ "same_top_p": 96.166,
+ "gguf_bytes": 872048736,
+ "gguf_sha256": "9923d4d7d5d95d48b8d8403df5a0e218254e562433a4b507bae3df635c3926e1",
+ "start": "2026-11-06T13:51:15Z",
+ "end": "2026-11-06T13:51:22Z",
+ "gpu": {
+  "rows": 7,
+  "temp_max_c": 63.0,
+  "temp_mean_c": 53.57,
+  "temp_ge_90_s": 0,
+  "power_max_w": 103.78,
+  "power_mean_w": 75.15,
+  "vram_max_mib": 2246.0,
+  "sm_clock_mean_mhz": 2772.71,
+  "sm_clock_min_mhz": 2707.0,
+  "throttled_frac": 0.0,
+  "thermal_frac": 0.0,
+  "reasons_seen": {}
+ }
+}
+=== exit 0
+=== 2026-11-06T13:51:22Z lab bench qwen2.5-coder-1.5b exp-e05-g4p5 -s kld_ood
+Usage: lab bench [OPTIONS] {model} {variant}
+Try 'lab bench --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value: unknown suite 'kld_ood'; known: humaneval_plus, mbpp_plus,    │
+│ code_needle, code_needle_hard, agent_safety, livecodebench, aider_bringup6,  │
+│ aider_screen42, aider_full, swebench_bringup3, swebench_screen30,            │
+│ swebench_final100, ft_heldout@<run>                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+=== exit 2
+=== 2026-11-06T13:51:23Z lab quantize qwen2.5-coder-1.5b e05-g5p0 --source BF16 --recipe {"base": "Q4_K_M", "groups": {"attn_k": "q6_K", "attn_output": "q5_K", "attn_q": "q4_K", "attn_v": "q8_0", "ffn_down": "q5_K", "ffn_gate": "q4_K", "ffn_up": "q4_K"}, "imatrix": "imatrix-bringup.gguf", "token_embd": "q5_K"}
+qwen2.5-coder-1.5b/exp-e05-g5p0: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-exp-e05-g5p0.gguf (0.969 GB, 4.99 BPW)
+=== exit 0
+=== 2026-11-06T13:51:40Z lab kld qwen2.5-coder-1.5b exp-e05-g5p0 --ref BF16
+{
+ "model": "qwen2.5-coder-1.5b",
+ "variant": "exp-e05-g5p0",
+ "ref": "BF16",
+ "base_file": "qwen2.5-coder-1.5b__BF16__0ddd9e8019ce__c1024x32.kld",
+ "corpus": "data/bringup/heldout_code.txt",
+ "corpus_sha256": "0ddd9e8019cef64539ef0ba6aa9c9d84bffbfd6ccc5507105a172a02a6d0c312",
+ "ctx": 1024,
+ "chunks": 32,
+ "ppl_q": 4.274182,
+ "ppl_base": 4.250153,
+ "ln_ppl_cor_pct": 99.81,
+ "ln_ppl_ratio": 0.005638,
+ "ppl_ratio": 1.005654,
+ "delta_ppl": 0.02403,
+ "kld_mean": 0.00899,
+ "kld_mean_se": 0.000134,
+ "kld_max": 0.371402,
+ "kld_p99_9": 0.199909,
+ "kld_p99": 0.074692,
+ "kld_p95": 0.035723,
+ "kld_median": 0.002371,
+ "dp_mean_pct": -0.064,
+ "rms_dp": 2.772,
+ "same_top_p": 96.251,
+ "gguf_bytes": 968730720,
+ "gguf_sha256": "689468dfed7db7c05d6feb9761cb1466d95f948b7d28e373022f04d5a425434d",
+ "start": "2026-11-06T13:51:41Z",
+ "end": "2026-11-06T13:51:48Z",
+ "gpu": {
+  "rows": 7,
+  "temp_max_c": 60.0,
+  "temp_mean_c": 49.57,
+  "temp_ge_90_s": 0,
+  "power_max_w": 98.56,
+  "power_mean_w": 64.17,
+  "vram_max_mib": 2344.0,
+  "sm_clock_mean_mhz": 2134.14,
+  "sm_clock_min_mhz": 450.0,
+  "throttled_frac": 0.0,
+  "thermal_frac": 0.0,
+  "reasons_seen": {}
+ }
+}
+=== exit 0
+=== 2026-11-06T13:51:48Z lab kld qwen2.5-coder-1.5b exp-e05-g5p0 --ref BF16 --corpus data/heldout/ood-v0.txt --tag ood
+{
+ "model": "qwen2.5-coder-1.5b",
+ "variant": "exp-e05-g5p0",
+ "ref": "BF16",
+ "base_file": "qwen2.5-coder-1.5b__BF16__643a8bcbe368__c1024x32.kld",
+ "corpus": "data/heldout/ood-v0.txt",
+ "corpus_sha256": "643a8bcbe3687162fdd401a314161e0a4aab74128f83b9098af2fc81918fefbe",
+ "ctx": 1024,
+ "chunks": 32,
+ "ppl_q": 2.291799,
+ "ppl_base": 2.265033,
+ "ln_ppl_cor_pct": 99.67,
+ "ln_ppl_ratio": 0.011748,
+ "ppl_ratio": 1.011817,
+ "delta_ppl": 0.026766,
+ "kld_mean": 0.007493,
+ "kld_mean_se": 0.000156,
+ "kld_max": 0.630625,
+ "kld_p99_9": 0.225707,
+ "kld_p99": 0.088689,
+ "kld_p95": 0.035024,
+ "kld_median": 0.000596,
+ "dp_mean_pct": -0.186,
+ "rms_dp": 3.003,
+ "same_top_p": 97.609,
+ "gguf_bytes": 968730720,
+ "gguf_sha256": "689468dfed7db7c05d6feb9761cb1466d95f948b7d28e373022f04d5a425434d",
+ "start": "2026-11-06T13:51:49Z",
+ "end": "2026-11-06T13:51:55Z",
+ "gpu": {
+  "rows": 6,
+  "temp_max_c": 59.0,
+  "temp_mean_c": 52.83,
+  "temp_ge_90_s": 0,
+  "power_max_w": 101.66,
+  "power_mean_w": 78.43,
+  "vram_max_mib": 2340.0,
+  "sm_clock_mean_mhz": 2762.17,
+  "sm_clock_min_mhz": 2640.0,
+  "throttled_frac": 0.0,
+  "thermal_frac": 0.0,
+  "reasons_seen": {}
+ }
+}
+=== exit 0
+=== 2026-11-06T13:51:55Z lab bench qwen2.5-coder-1.5b exp-e05-g5p0 -s kld_ood
+Usage: lab bench [OPTIONS] {model} {variant}
+Try 'lab bench --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value: unknown suite 'kld_ood'; known: humaneval_plus, mbpp_plus,    │
+│ code_needle, code_needle_hard, agent_safety, livecodebench, aider_bringup6,  │
+│ aider_screen42, aider_full, swebench_bringup3, swebench_screen30,            │
+│ swebench_final100, ft_heldout@<run>                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+=== exit 2

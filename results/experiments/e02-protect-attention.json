@@ -1,0 +1,124 @@
+{
+ "id": "e02-protect-attention",
+ "title": "Keep attention K/V at Q8_0",
+ "model": "qwen2.5-coder-1.5b",
+ "source": "BF16",
+ "hypothesis": "K and V projections are small (2 of 128 heads' worth with GQA) but every token's attention goes through them; holding them at Q8_0 costs few bits and buys a large KLD reduction.",
+ "frontier": false,
+ "measure": [
+  "kld",
+  "kld_ood"
+ ],
+ "conclusion": "Keeping attention and KV at 8-bit on top of the imatrix: best OOD ratio 0.45 (iq4xs-kv8, 4.69 bpw). Little better than e01 at the same size, and it costs bits. Not carried forward on its own.",
+ "status": "done",
+ "variants": {
+  "q4km-kv8": {
+   "variant": "exp-e02-q4km-kv8",
+   "recipe": {
+    "base": "Q4_K_M",
+    "imatrix": "imatrix-bringup.gguf",
+    "groups": {
+     "attn_k": "q8_0",
+     "attn_v": "q8_0"
+    }
+   },
+   "built": true,
+   "bytes": 995639904,
+   "bpw": 5.1597,
+   "kld_mean": 0.010421,
+   "kld_p99": 0.088859,
+   "same_top_p": 96.294,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.008858,
+   "kld_ood_p99": 0.101388,
+   "same_top_ood": 97.254,
+   "frontier_kld": 0.01656236691113606,
+   "kld_ratio": 0.6291975087807781,
+   "kld_ood_ratio": 0.6963125580113257
+  },
+  "iq4xs-kv8": {
+   "variant": "exp-e02-iq4xs-kv8",
+   "recipe": {
+    "base": "IQ4_XS",
+    "imatrix": "imatrix-bringup.gguf",
+    "groups": {
+     "attn_k": "q8_0",
+     "attn_v": "q8_0"
+    }
+   },
+   "built": true,
+   "bytes": 905710176,
+   "bpw": 4.6937,
+   "kld_mean": 0.015342,
+   "kld_p99": 0.135042,
+   "same_top_p": 95.193,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.012797,
+   "kld_ood_p99": 0.141989,
+   "same_top_ood": 96.838,
+   "frontier_kld": 0.033935181507139034,
+   "kld_ratio": 0.4520971840616931,
+   "kld_ood_ratio": 0.48769784081786016
+  },
+  "q3km-kv8": {
+   "variant": "exp-e02-q3km-kv8",
+   "recipe": {
+    "base": "Q3_K_M",
+    "imatrix": "imatrix-bringup.gguf",
+    "groups": {
+     "attn_k": "q8_0",
+     "attn_v": "q8_0"
+    }
+   },
+   "built": true,
+   "bytes": 836553312,
+   "bpw": 4.3353,
+   "kld_mean": 0.039251,
+   "kld_p99": 0.329701,
+   "same_top_p": 92.857,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.033042,
+   "kld_ood_p99": 0.388112,
+   "same_top_ood": 94.906,
+   "frontier_kld": 0.0586443959566086,
+   "kld_ratio": 0.6693052142448886,
+   "kld_ood_ratio": 0.7277461248338853
+  },
+  "s4": {
+   "variant": "exp-s4",
+   "recipe": {
+    "use": "exp-s4"
+   },
+   "built": true,
+   "bytes": 1010514528,
+   "bpw": 5.2368,
+   "kld_mean": 0.009718,
+   "kld_p99": 0.084762,
+   "same_top_p": 96.282,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.007948,
+   "kld_ood_p99": 0.09314,
+   "same_top_ood": 97.627,
+   "humaneval_plus": {
+    "pass": 0.6585365853658537,
+    "n": 164,
+    "ci": [
+     0.5830765300709659,
+     0.7267396522082399
+    ]
+   },
+   "mbpp_plus": {
+    "pass": 0.5978835978835979,
+    "n": 378,
+    "ci": [
+     0.5477087430988066,
+     0.6460889661089542
+    ]
+   },
+   "frontier_kld": 0.014586173015194343,
+   "kld_ratio": 0.6662474104672149,
+   "kld_ood_ratio": 0.7151667414396164
+  }
+ },
+ "updated": "2026-11-07T11:56:33Z"
+}

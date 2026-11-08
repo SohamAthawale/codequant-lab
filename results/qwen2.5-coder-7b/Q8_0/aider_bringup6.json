@@ -1,0 +1,24 @@
+{
+  "suite": "aider_bringup6",
+  "n": 6,
+  "n_selected": 6,
+  "exit_code": 0,
+  "pass_plus": 0.0,
+  "pass_plus_ci": [
+    0.0,
+    0.3903342879021653
+  ],
+  "pass_rate_1": 0.0,
+  "well_formed_rate": 1.0,
+  "by_language": {
+    "cpp": 0.0,
+    "go": 0.0,
+    "java": 0.0,
+    "javascript": 0.0,
+    "python": 0.0,
+    "rust": 0.0
+  },
+  "edit_format": "whole",
+  "aider": "v0.86.0",
+  "exercises_commit": "7e0611e"
+}

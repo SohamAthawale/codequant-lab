@@ -1,0 +1,107 @@
+{
+ "id": "e03-edge-layers",
+ "title": "Extra bits for the first and last blocks",
+ "model": "qwen2.5-coder-1.5b",
+ "source": "BF16",
+ "hypothesis": "The first and last transformer blocks are more sensitive than the middle; giving them Q6_K buys more KLD per bit than spreading the same bits evenly.",
+ "frontier": false,
+ "measure": [
+  "kld",
+  "kld_ood"
+ ],
+ "conclusion": "Edge layers kept at higher precision: best OOD ratio 0.48 (iq4xs-edge1). Edge-2 variants 0.78 to 0.85: bits spent on edges mostly don't pay off. Dropped.",
+ "status": "done",
+ "variants": {
+  "q4km-edge2": {
+   "variant": "exp-e03-q4km-edge2",
+   "recipe": {
+    "base": "Q4_K_M",
+    "imatrix": "imatrix-bringup.gguf",
+    "layers": [
+     {
+      "first": 2,
+      "type": "q6_K"
+     },
+     {
+      "last": 2,
+      "type": "q6_K"
+     }
+    ]
+   },
+   "built": true,
+   "bytes": 1019705952,
+   "bpw": 5.2844,
+   "kld_mean": 0.010459,
+   "kld_p99": 0.092683,
+   "same_top_p": 96.117,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.00855,
+   "kld_ood_p99": 0.097084,
+   "same_top_ood": 97.205,
+   "frontier_kld": 0.013485706025955776,
+   "kld_ratio": 0.7755619156957514,
+   "kld_ood_ratio": 0.8362651160029347
+  },
+  "q3km-edge2": {
+   "variant": "exp-e03-q3km-edge2",
+   "recipe": {
+    "base": "Q3_K_M",
+    "imatrix": "imatrix-bringup.gguf",
+    "layers": [
+     {
+      "first": 2,
+      "type": "q6_K"
+     },
+     {
+      "last": 2,
+      "type": "q6_K"
+     }
+    ]
+   },
+   "built": true,
+   "bytes": 888519264,
+   "bpw": 4.6046,
+   "kld_mean": 0.033048,
+   "kld_p99": 0.288134,
+   "same_top_p": 93.42,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.028152,
+   "kld_ood_p99": 0.319576,
+   "same_top_ood": 95.468,
+   "frontier_kld": 0.038878797274189955,
+   "kld_ratio": 0.8500262949733586,
+   "kld_ood_ratio": 0.9361638267025063
+  },
+  "iq4xs-edge1": {
+   "variant": "exp-e03-iq4xs-edge1",
+   "recipe": {
+    "base": "IQ4_XS",
+    "imatrix": "imatrix-bringup.gguf",
+    "layers": [
+     {
+      "first": 1,
+      "type": "q6_K"
+     },
+     {
+      "last": 1,
+      "type": "q6_K"
+     }
+    ]
+   },
+   "built": true,
+   "bytes": 922661472,
+   "bpw": 4.7815,
+   "kld_mean": 0.01439,
+   "kld_p99": 0.126861,
+   "same_top_p": 95.352,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.011929,
+   "kld_ood_p99": 0.135987,
+   "same_top_ood": 97.046,
+   "frontier_kld": 0.02967900082921338,
+   "kld_ratio": 0.4848545974578686,
+   "kld_ood_ratio": 0.5199756574566816
+  }
+ },
+ "updated": "2026-11-07T11:56:33Z"
+}

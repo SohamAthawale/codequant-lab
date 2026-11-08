@@ -1,0 +1,3 @@
+repo: openai/gpt-oss  commit: 277020131d524f06bed5f66b694a92ed7f6e5224  license: Apache-2.0
+gpt_oss/tools/apply_patch.py  git_oid a1ecb113c26643dcae498c57bc3a3e64b9d2750d
+gpt_oss/tools/apply_patch.md  git_oid ea6c9c5863398979a9209c6171c1a531941873af

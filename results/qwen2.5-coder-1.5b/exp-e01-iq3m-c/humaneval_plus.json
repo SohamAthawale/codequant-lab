@@ -1,0 +1,24 @@
+{
+  "suite": "humaneval_plus",
+  "n": 164,
+  "pass_plus": 0.6219512195121951,
+  "pass_plus_ci": [
+    0.545748472106119,
+    0.6925716681086547
+  ],
+  "pass_base": 0.6646341463414634,
+  "pass_base_ci": [
+    0.58934194124892,
+    0.7323902480410245
+  ],
+  "gen_errors": 0,
+  "harness_errors": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 198.9,
+  "dataset_hash": "fe585eb4df8c88d844eeb463ea4d0302",
+  "max_tokens": 768,
+  "limit": null,
+  "sampling": {
+    "temperature": 0.0
+  }
+}

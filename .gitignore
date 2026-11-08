@@ -1,0 +1,33 @@
+# Large / regenerable artifacts
+models/
+hf/
+work/
+logs/
+data/cache/
+calib/*.txt
+data/heldout_code/*.txt
+*.gguf
+*.kld
+
+# GPU telemetry grows forever; per-run slices are kept in results/<model>/<variant>/
+results/gpu.csv
+
+# Local config
+.env
+.gpu.lock
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Superpowers scratch
+.superpowers/
+
+# Third-party benchmark data: large, fetched by the harness, licensed by their owners
+data/lcb/
+data/swebench/
+# Aider run workspaces (contain a cloned benchmark repo)
+results/**/aider_*/

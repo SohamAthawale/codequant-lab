@@ -1,0 +1,161 @@
+{
+  "model": "qwen2.5-coder-7b",
+  "variant": "Q8_0",
+  "start": "2026-11-06T09:45:56Z",
+  "end": "2026-11-06T09:47:50Z",
+  "mmq_prec": "q8",
+  "gguf": {
+    "file": "qwen2.5-coder-7b/qwen2.5-coder-7b-instruct-q8_0.gguf",
+    "sha256": "b36a4e1c3ddf2ba6fd5501b926128e5fc6430881caaff07e9629bd18f06f685f",
+    "bytes": 8098525184
+  },
+  "llama_bench": [
+    {
+      "test": "pp512",
+      "depth": 0,
+      "tps": 2893.59593,
+      "tps_std": 285.845052,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "pp4096",
+      "depth": 0,
+      "tps": 4261.654357,
+      "tps_std": 27.642192,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "tg128",
+      "depth": 0,
+      "tps": 53.720746,
+      "tps_std": 0.088441,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "pp512",
+      "depth": 8192,
+      "tps": 3439.072662,
+      "tps_std": 6.432188,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "pp4096",
+      "depth": 8192,
+      "tps": 3264.105842,
+      "tps_std": 4.143039,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "tg128",
+      "depth": 8192,
+      "tps": 50.322371,
+      "tps_std": 0.049833,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "pp512",
+      "depth": 32768,
+      "tps": 1900.923738,
+      "tps_std": 7.223113,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "pp4096",
+      "depth": 32768,
+      "tps": 1819.945293,
+      "tps_std": 0.486121,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    },
+    {
+      "test": "tg128",
+      "depth": 32768,
+      "tps": 42.953339,
+      "tps_std": 0.12867,
+      "type_k": "f16",
+      "type_v": "f16",
+      "build_commit": "69ee2ec"
+    }
+  ],
+  "vram_by_ctx": [
+    {
+      "ctx": 8192,
+      "vram_mib_measured": 7910,
+      "vram_mib_est": 7760.45,
+      "kv_mib": 448.0,
+      "beyond_n_ctx_train": false
+    },
+    {
+      "ctx": 16384,
+      "vram_mib_measured": 8366,
+      "vram_mib_est": 8216.45,
+      "kv_mib": 896.0,
+      "beyond_n_ctx_train": false
+    },
+    {
+      "ctx": 32768,
+      "vram_mib_measured": 9278,
+      "vram_mib_est": 9128.45,
+      "kv_mib": 1792.0,
+      "beyond_n_ctx_train": false
+    }
+  ],
+  "ttft": [
+    {
+      "prompt_tokens": 1064,
+      "ttft_s": 0.249,
+      "prompt_ms": 245.792,
+      "pp_tps": 4231.219893243067,
+      "ok": true,
+      "error": null
+    },
+    {
+      "prompt_tokens": 8231,
+      "ttft_s": 2.091,
+      "prompt_ms": 2080.236,
+      "pp_tps": 3945.2254455744446,
+      "ok": true,
+      "error": null
+    },
+    {
+      "prompt_tokens": 16424,
+      "ttft_s": 4.763,
+      "prompt_ms": 4742.557,
+      "pp_tps": 3458.0501615478743,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "gpu": {
+    "rows": 114,
+    "temp_max_c": 77.0,
+    "temp_mean_c": 60.73,
+    "temp_ge_90_s": 0,
+    "power_max_w": 183.47,
+    "power_mean_w": 105.92,
+    "vram_max_mib": 10371.0,
+    "sm_clock_mean_mhz": 2661.15,
+    "sm_clock_min_mhz": 2535.0,
+    "throttled_frac": 0.0,
+    "thermal_frac": 0.0,
+    "reasons_seen": {}
+  },
+  "host": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti, 595.99.02, 98.06.39.40.B2, 180.00 W"
+  }
+}

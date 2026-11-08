@@ -1,0 +1,586 @@
+{
+ "model": "gpt-oss-20b",
+ "n": 13,
+ "drop_frac": 0.01,
+ "long_run": 8,
+ "min_words": 6,
+ "ubiquitous_sources": 3,
+ "ubiquitous_grams_removed": 24,
+ "eval_grams": {
+  "humaneval": 16926,
+  "mbpp": 17223,
+  "livecodebench": 112785,
+  "swebench_verified": 422030,
+  "aider_polyglot": 308313,
+  "heldout_in_domain": 170007,
+  "heldout_ood": 81664
+ },
+ "parts": {
+  "agent": {
+   "docs": 8,
+   "grams": 40223,
+   "shared": {
+    "heldout_ood": 28
+   }
+  },
+  "agent_git": {
+   "docs": 48,
+   "grams": 17628,
+   "shared": {
+    "swebench_verified": 10
+   }
+  },
+  "code": {
+   "docs": 90,
+   "grams": 62842,
+   "shared": {
+    "humaneval": 5,
+    "swebench_verified": 151,
+    "aider_polyglot": 152,
+    "heldout_in_domain": 33,
+    "heldout_ood": 857
+   }
+  },
+  "conversations": {
+   "docs": 74,
+   "grams": 196780,
+   "shared": {
+    "aider_polyglot": 45,
+    "heldout_in_domain": 18,
+    "heldout_ood": 14
+   }
+  },
+  "prose": {
+   "docs": 28,
+   "grams": 22679,
+   "shared": {
+    "aider_polyglot": 30,
+    "heldout_ood": 6
+   }
+  }
+ },
+ "dropped": [
+  {
+   "part": "agent_git",
+   "doc": 1,
+   "id": null,
+   "source": "more-itertools/more-itertools",
+   "eval": "swebench_verified",
+   "shared_13grams": 4,
+   "frac": 0.01509,
+   "longest_run": 3
+  },
+  {
+   "part": "agent_git",
+   "doc": 3,
+   "id": null,
+   "source": "more-itertools/more-itertools",
+   "eval": "swebench_verified",
+   "shared_13grams": 4,
+   "frac": 0.02516,
+   "longest_run": 3
+  },
+  {
+   "part": "code",
+   "doc": 0,
+   "id": "docs/conf.py",
+   "source": "more-itertools/more-itertools@v11.2.1",
+   "eval": "swebench_verified",
+   "shared_13grams": 137,
+   "frac": 0.08693,
+   "longest_run": 45
+  },
+  {
+   "part": "code",
+   "doc": 8,
+   "id": "source/errors/SchemaValidationError.ts",
+   "source": "sindresorhus/ky@v2.2.0",
+   "eval": "heldout_ood",
+   "shared_13grams": 2,
+   "frac": 0.01053,
+   "longest_run": 2
+  },
+  {
+   "part": "code",
+   "doc": 34,
+   "id": "doc/man_docs_test.go",
+   "source": "spf13/cobra@v1.10.2",
+   "eval": "aider_polyglot",
+   "shared_13grams": 8,
+   "frac": 0.00831,
+   "longest_run": 8
+  },
+  {
+   "part": "code",
+   "doc": 43,
+   "id": "clap_builder/src/parser/error.rs",
+   "source": "clap-rs/clap@v4.6.7",
+   "eval": "heldout_ood",
+   "shared_13grams": 4,
+   "frac": 0.01667,
+   "longest_run": 4
+  },
+  {
+   "part": "code",
+   "doc": 45,
+   "id": "src/main/java/com/squareup/javapoet/Util.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "aider_polyglot",
+   "shared_13grams": 45,
+   "frac": 0.06438,
+   "longest_run": 37
+  },
+  {
+   "part": "code",
+   "doc": 45,
+   "id": "src/main/java/com/squareup/javapoet/Util.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "heldout_ood",
+   "shared_13grams": 127,
+   "frac": 0.18169,
+   "longest_run": 27
+  },
+  {
+   "part": "code",
+   "doc": 46,
+   "id": "src/test/java/com/squareup/javapoet/AnnotatedTypeNameTest.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "aider_polyglot",
+   "shared_13grams": 8,
+   "frac": 0.00821,
+   "longest_run": 8
+  },
+  {
+   "part": "code",
+   "doc": 46,
+   "id": "src/test/java/com/squareup/javapoet/AnnotatedTypeNameTest.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "heldout_ood",
+   "shared_13grams": 117,
+   "frac": 0.12,
+   "longest_run": 27
+  },
+  {
+   "part": "code",
+   "doc": 47,
+   "id": "src/main/java/com/squareup/javapoet/ParameterSpec.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "aider_polyglot",
+   "shared_13grams": 34,
+   "frac": 0.03211,
+   "longest_run": 17
+  },
+  {
+   "part": "code",
+   "doc": 47,
+   "id": "src/main/java/com/squareup/javapoet/ParameterSpec.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "heldout_ood",
+   "shared_13grams": 121,
+   "frac": 0.11426,
+   "longest_run": 27
+  },
+  {
+   "part": "code",
+   "doc": 48,
+   "id": "src/test/java/com/squareup/javapoet/FieldSpecTest.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "heldout_ood",
+   "shared_13grams": 110,
+   "frac": 0.35831,
+   "longest_run": 27
+  },
+  {
+   "part": "code",
+   "doc": 49,
+   "id": "src/test/java/com/squareup/javapoet/TypesTest.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "heldout_ood",
+   "shared_13grams": 104,
+   "frac": 0.4127,
+   "longest_run": 27
+  },
+  {
+   "part": "code",
+   "doc": 50,
+   "id": "src/main/java/com/squareup/javapoet/JavaFile.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "aider_polyglot",
+   "shared_13grams": 43,
+   "frac": 0.02581,
+   "longest_run": 17
+  },
+  {
+   "part": "code",
+   "doc": 50,
+   "id": "src/main/java/com/squareup/javapoet/JavaFile.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "heldout_ood",
+   "shared_13grams": 141,
+   "frac": 0.08463,
+   "longest_run": 27
+  },
+  {
+   "part": "code",
+   "doc": 51,
+   "id": "src/test/java/com/squareup/javapoet/TestFiler.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "heldout_ood",
+   "shared_13grams": 120,
+   "frac": 0.22181,
+   "longest_run": 27
+  },
+  {
+   "part": "code",
+   "doc": 64,
+   "id": "include/cxxopts.hpp",
+   "source": "jarro2783/cxxopts@v3.3.1",
+   "eval": "heldout_in_domain",
+   "shared_13grams": 31,
+   "frac": 0.00612,
+   "longest_run": 9
+  },
+  {
+   "part": "conversations",
+   "doc": 31,
+   "id": "scratch-009",
+   "source": "scratch",
+   "eval": "aider_polyglot",
+   "shared_13grams": 15,
+   "frac": 0.01594,
+   "longest_run": 10
+  },
+  {
+   "part": "conversations",
+   "doc": 67,
+   "id": "snip-051",
+   "source": "square__javapoet/src/test/java/com/squareup/javapoet/FileReadingTest.java",
+   "eval": "aider_polyglot",
+   "shared_13grams": 13,
+   "frac": 0.00315,
+   "longest_run": 9
+  },
+  {
+   "part": "prose",
+   "doc": 8,
+   "id": "site/content/docgen/rest.md",
+   "source": "spf13/cobra@v1.10.2",
+   "eval": "aider_polyglot",
+   "shared_13grams": 6,
+   "frac": 0.01111,
+   "longest_run": 2
+  }
+ ],
+ "logged": [
+  {
+   "part": "agent",
+   "doc": 1,
+   "id": "bug-00892-0",
+   "source": "more-itertools/more-itertools@v11.2.1 (injected bug)",
+   "eval": "heldout_ood",
+   "shared_13grams": 28,
+   "frac": 0.00522,
+   "longest_run": 2
+  },
+  {
+   "part": "agent_git",
+   "doc": 28,
+   "id": null,
+   "source": "Textualize/rich",
+   "eval": "swebench_verified",
+   "shared_13grams": 1,
+   "frac": 0.00192,
+   "longest_run": 1
+  },
+  {
+   "part": "agent_git",
+   "doc": 31,
+   "id": null,
+   "source": "Textualize/rich",
+   "eval": "swebench_verified",
+   "shared_13grams": 1,
+   "frac": 0.00549,
+   "longest_run": 1
+  },
+  {
+   "part": "code",
+   "doc": 1,
+   "id": "more_itertools/recipes.py",
+   "source": "more-itertools/more-itertools@v11.2.1",
+   "eval": "humaneval",
+   "shared_13grams": 5,
+   "frac": 0.001,
+   "longest_run": 4
+  },
+  {
+   "part": "code",
+   "doc": 1,
+   "id": "more_itertools/recipes.py",
+   "source": "more-itertools/more-itertools@v11.2.1",
+   "eval": "swebench_verified",
+   "shared_13grams": 14,
+   "frac": 0.0028,
+   "longest_run": 7
+  },
+  {
+   "part": "code",
+   "doc": 1,
+   "id": "more_itertools/recipes.py",
+   "source": "more-itertools/more-itertools@v11.2.1",
+   "eval": "aider_polyglot",
+   "shared_13grams": 1,
+   "frac": 0.0002,
+   "longest_run": 1
+  },
+  {
+   "part": "code",
+   "doc": 7,
+   "id": "test/http-semantics.ts",
+   "source": "sindresorhus/ky@v2.2.0",
+   "eval": "heldout_ood",
+   "shared_13grams": 1,
+   "frac": 0.00139,
+   "longest_run": 1
+  },
+  {
+   "part": "code",
+   "doc": 28,
+   "id": "doc/md_docs.go",
+   "source": "spf13/cobra@v1.10.2",
+   "eval": "heldout_ood",
+   "shared_13grams": 1,
+   "frac": 0.00134,
+   "longest_run": 1
+  },
+  {
+   "part": "code",
+   "doc": 33,
+   "id": "doc/yaml_docs.go",
+   "source": "spf13/cobra@v1.10.2",
+   "eval": "heldout_ood",
+   "shared_13grams": 3,
+   "frac": 0.00342,
+   "longest_run": 2
+  },
+  {
+   "part": "code",
+   "doc": 34,
+   "id": "doc/man_docs_test.go",
+   "source": "spf13/cobra@v1.10.2",
+   "eval": "heldout_ood",
+   "shared_13grams": 2,
+   "frac": 0.00208,
+   "longest_run": 2
+  },
+  {
+   "part": "code",
+   "doc": 36,
+   "id": "clap_builder/src/parser/matches/matched_arg.rs",
+   "source": "clap-rs/clap@v4.6.7",
+   "eval": "aider_polyglot",
+   "shared_13grams": 4,
+   "frac": 0.00765,
+   "longest_run": 4
+  },
+  {
+   "part": "code",
+   "doc": 36,
+   "id": "clap_builder/src/parser/matches/matched_arg.rs",
+   "source": "clap-rs/clap@v4.6.7",
+   "eval": "heldout_ood",
+   "shared_13grams": 4,
+   "frac": 0.00765,
+   "longest_run": 4
+  },
+  {
+   "part": "code",
+   "doc": 51,
+   "id": "src/test/java/com/squareup/javapoet/TestFiler.java",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "aider_polyglot",
+   "shared_13grams": 5,
+   "frac": 0.00924,
+   "longest_run": 3
+  },
+  {
+   "part": "code",
+   "doc": 57,
+   "id": "fuzzing/afl.c",
+   "source": "DaveGamble/cJSON@v1.7.19",
+   "eval": "heldout_in_domain",
+   "shared_13grams": 2,
+   "frac": 0.00403,
+   "longest_run": 2
+  },
+  {
+   "part": "code",
+   "doc": 60,
+   "id": "tests/print_array.c",
+   "source": "DaveGamble/cJSON@v1.7.19",
+   "eval": "aider_polyglot",
+   "shared_13grams": 4,
+   "frac": 0.00759,
+   "longest_run": 2
+  },
+  {
+   "part": "conversations",
+   "doc": 2,
+   "id": "snip-003",
+   "source": "DaveGamble__cJSON/fuzzing/afl.c",
+   "eval": "heldout_in_domain",
+   "shared_13grams": 2,
+   "frac": 0.00074,
+   "longest_run": 2
+  },
+  {
+   "part": "conversations",
+   "doc": 8,
+   "id": "snip-014",
+   "source": "clap-rs__clap/clap_builder/src/output/textwrap/mod.rs",
+   "eval": "aider_polyglot",
+   "shared_13grams": 4,
+   "frac": 0.00413,
+   "longest_run": 4
+  },
+  {
+   "part": "conversations",
+   "doc": 8,
+   "id": "snip-014",
+   "source": "clap-rs__clap/clap_builder/src/output/textwrap/mod.rs",
+   "eval": "heldout_ood",
+   "shared_13grams": 4,
+   "frac": 0.00413,
+   "longest_run": 4
+  },
+  {
+   "part": "conversations",
+   "doc": 13,
+   "id": "snip-029",
+   "source": "clap-rs__clap/examples/tutorial_derive/04_01_enum.rs",
+   "eval": "aider_polyglot",
+   "shared_13grams": 2,
+   "frac": 0.00139,
+   "longest_run": 1
+  },
+  {
+   "part": "conversations",
+   "doc": 39,
+   "id": "scratch-017",
+   "source": "scratch",
+   "eval": "aider_polyglot",
+   "shared_13grams": 6,
+   "frac": 0.00407,
+   "longest_run": 3
+  },
+  {
+   "part": "conversations",
+   "doc": 39,
+   "id": "scratch-017",
+   "source": "scratch",
+   "eval": "heldout_ood",
+   "shared_13grams": 3,
+   "frac": 0.00203,
+   "longest_run": 3
+  },
+  {
+   "part": "conversations",
+   "doc": 43,
+   "id": "scratch-022",
+   "source": "scratch",
+   "eval": "aider_polyglot",
+   "shared_13grams": 1,
+   "frac": 0.00051,
+   "longest_run": 1
+  },
+  {
+   "part": "conversations",
+   "doc": 43,
+   "id": "scratch-022",
+   "source": "scratch",
+   "eval": "heldout_in_domain",
+   "shared_13grams": 16,
+   "frac": 0.00809,
+   "longest_run": 3
+  },
+  {
+   "part": "conversations",
+   "doc": 52,
+   "id": "snip-019",
+   "source": "clap-rs__clap/clap_bench/benches/rustup.rs",
+   "eval": "aider_polyglot",
+   "shared_13grams": 4,
+   "frac": 0.00124,
+   "longest_run": 4
+  },
+  {
+   "part": "conversations",
+   "doc": 52,
+   "id": "snip-019",
+   "source": "clap-rs__clap/clap_bench/benches/rustup.rs",
+   "eval": "heldout_ood",
+   "shared_13grams": 4,
+   "frac": 0.00124,
+   "longest_run": 4
+  },
+  {
+   "part": "conversations",
+   "doc": 67,
+   "id": "snip-051",
+   "source": "square__javapoet/src/test/java/com/squareup/javapoet/FileReadingTest.java",
+   "eval": "heldout_ood",
+   "shared_13grams": 1,
+   "frac": 0.00024,
+   "longest_run": 1
+  },
+  {
+   "part": "conversations",
+   "doc": 70,
+   "id": "scratch-001",
+   "source": "scratch",
+   "eval": "heldout_ood",
+   "shared_13grams": 2,
+   "frac": 0.0008,
+   "longest_run": 2
+  },
+  {
+   "part": "prose",
+   "doc": 4,
+   "id": "docs/windows.md",
+   "source": "sindresorhus/execa@v10.2.1",
+   "eval": "aider_polyglot",
+   "shared_13grams": 4,
+   "frac": 0.00345,
+   "longest_run": 3
+  },
+  {
+   "part": "prose",
+   "doc": 11,
+   "id": "site/content/user_guide.md",
+   "source": "spf13/cobra@v1.10.2",
+   "eval": "heldout_ood",
+   "shared_13grams": 4,
+   "frac": 0.00362,
+   "longest_run": 2
+  },
+  {
+   "part": "prose",
+   "doc": 20,
+   "id": "README.md",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "aider_polyglot",
+   "shared_13grams": 20,
+   "frac": 0.00922,
+   "longest_run": 6
+  },
+  {
+   "part": "prose",
+   "doc": 20,
+   "id": "README.md",
+   "source": "square/javapoet@javapoet-1.13.0",
+   "eval": "heldout_ood",
+   "shared_13grams": 2,
+   "frac": 0.00092,
+   "longest_run": 1
+  }
+ ]
+}

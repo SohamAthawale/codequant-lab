@@ -1,0 +1,14 @@
+No instances to run.
+Total instances: 3
+Instances submitted: 3
+Instances completed: 0
+Instances incomplete: 0
+Instances resolved: 0
+Instances unresolved: 0
+Instances with likely infrastructure failures: 0
+Instances with ambiguous failures: 0
+Instances with empty patches: 3
+Instances with errors: 0
+Unstopped containers: 0
+Unremoved images: 3
+Report written to /home/soham/Lab/results/qwen2.5-coder-7b/Q8_0/swebench_bringup3/eval/openai__model.qwen2.5-coder-7b__Q8_0__bringup3__1793968551.json

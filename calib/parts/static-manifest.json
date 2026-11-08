@@ -1,0 +1,119 @@
+{
+ "repos": [
+  {
+   "repo": "more-itertools/more-itertools",
+   "ref": "v11.2.1",
+   "commit": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+   "license": "MIT",
+   "code_docs": 2,
+   "prose_docs": 1
+  },
+  {
+   "repo": "Textualize/rich",
+   "ref": "v15.0.0",
+   "commit": "6ac483cbea39cab124dfd3483bba70ffafb71050",
+   "license": "MIT",
+   "code_docs": 4,
+   "prose_docs": 2
+  },
+  {
+   "repo": "sindresorhus/ky",
+   "ref": "v2.2.0",
+   "commit": "3541888878c4d303a8bc2ad61815f4e048f55a5d",
+   "license": "MIT",
+   "code_docs": 13,
+   "prose_docs": 1
+  },
+  {
+   "repo": "sindresorhus/execa",
+   "ref": "v10.2.1",
+   "commit": "247faa0ff0641020e8790475989cee72df85d62b",
+   "license": "MIT",
+   "code_docs": 9,
+   "prose_docs": 4
+  },
+  {
+   "repo": "spf13/cobra",
+   "ref": "v1.10.2",
+   "commit": "88b30ab89da2d0d0abb153818746c5a2d30eccec",
+   "license": "Apache-2.0",
+   "code_docs": 8,
+   "prose_docs": 4
+  },
+  {
+   "repo": "clap-rs/clap",
+   "ref": "v4.6.7",
+   "commit": "13f2db5072d600c11d8d6298e4e9ba53ffc6c1ab",
+   "license": "Apache-2.0",
+   "code_docs": 9,
+   "prose_docs": 8
+  },
+  {
+   "repo": "square/javapoet",
+   "ref": "javapoet-1.13.0",
+   "commit": "714e05ca60179285746604452324262b126dcb2d",
+   "license": "Apache-2.0",
+   "code_docs": 7,
+   "prose_docs": 1
+  },
+  {
+   "repo": "DaveGamble/cJSON",
+   "ref": "v1.7.19",
+   "commit": "c859b25da02955fef659d658b8f324b5cde87be3",
+   "license": "MIT",
+   "code_docs": 12,
+   "prose_docs": 1
+  },
+  {
+   "repo": "jarro2783/cxxopts",
+   "ref": "v3.3.1",
+   "commit": "44380e5a44706ab7347f400698c703eb2a196202",
+   "license": "MIT",
+   "code_docs": 1,
+   "prose_docs": 2
+  },
+  {
+   "repo": "nvm-sh/nvm",
+   "ref": "v0.41.0",
+   "commit": "4e8758a801eea9479b32a904f31093e410ddaba4",
+   "license": "MIT",
+   "code_docs": 7,
+   "prose_docs": 2
+  },
+  {
+   "repo": "jOOQ/sakila",
+   "ref": "e089a5b1ec9af0df7a9c6a5d47d49fa1736a4e84",
+   "commit": "e089a5b1ec9af0df7a9c6a5d47d49fa1736a4e84",
+   "license": "BSD-2-Clause",
+   "code_docs": 9,
+   "prose_docs": 1
+  },
+  {
+   "repo": "docker-library/python",
+   "ref": "f4c67ece208dead594e43628d22e3c6027dd97ab",
+   "commit": "f4c67ece208dead594e43628d22e3c6027dd97ab",
+   "license": "MIT",
+   "code_docs": 9,
+   "prose_docs": 1
+  }
+ ],
+ "generic": {
+  "name": "calibration_datav3.txt",
+  "url": "https://gist.githubusercontent.com/bartowski1182/eb213dccb3571f863da82e99418f81e8/raw/2c64bb691316d32915b188e495754ef34931ae71/calibration_datav3.txt",
+  "gist_revision": "2c64bb691316d32915b188e495754ef34931ae71",
+  "bytes": 279515,
+  "sha256": "200e109bcd2b599fabcceaada7f52bbd1e7c8f9ae030b8dc59c011de039a8026"
+ },
+ "code": {
+  "docs": 90,
+  "chars": 486159
+ },
+ "prose": {
+  "docs": 28,
+  "chars": 147723
+ },
+ "agent_git": {
+  "docs": 48,
+  "chars": 108222
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "model": "qwen2.5-coder-1.5b",
+ "suites": [
+  "humaneval_plus",
+  "mbpp_plus"
+ ],
+ "retention_floor": 0.97,
+ "candidates": [
+  {
+   "variant": "exp-e05-g3p6",
+   "experiment": "e05-greedy-allocation",
+   "bpw": 3.6204,
+   "kld_ood_ratio": 0.30688940262880604,
+   "kld_ratio": 0.31823301778407465,
+   "baseline": "exp-e00-q2k",
+   "baseline_bpw": 3.5048,
+   "verdict": "better",
+   "n": 542,
+   "cand_pass": 0.5830258302583026,
+   "base_pass": 0.4077490774907749,
+   "mcnemar_p": 4.36997097460836e-16,
+   "retention": 1.4298642533936652,
+   "lo": 1.3064433838051348,
+   "hi": 1.5673209798994974
+  },
+  {
+   "variant": "exp-e05-g4p0",
+   "experiment": "e05-greedy-allocation",
+   "bpw": 4.0324,
+   "kld_ood_ratio": 0.45219323915734333,
+   "kld_ratio": 0.41213883837749626,
+   "baseline": "exp-e00-q3km",
+   "baseline_bpw": 4.2711,
+   "verdict": "inconclusive",
+   "n": 542,
+   "cand_pass": 0.5811808118081181,
+   "base_pass": 0.5977859778597786,
+   "mcnemar_p": 0.34247099841986794,
+   "retention": 0.9722222222222222,
+   "lo": 0.9221893389014478,
+   "hi": 1.0236567475009255
+  },
+  {
+   "variant": "exp-e01-iq3m-c",
+   "experiment": "e01-code-imatrix",
+   "bpw": 4.0249,
+   "kld_ood_ratio": 0.4605706582701523,
+   "kld_ratio": 0.43653830435008556,
+   "baseline": "exp-e00-q3km",
+   "baseline_bpw": 4.2711,
+   "verdict": "inconclusive",
+   "n": 542,
+   "cand_pass": 0.5904059040590406,
+   "base_pass": 0.5977859778597786,
+   "mcnemar_p": 0.7343420330298466,
+   "retention": 0.9876543209876543,
+   "lo": 0.9347809960005162,
+   "hi": 1.0407555548983656
+  }
+ ],
+ "partial": false,
+ "pending_experiments": [],
+ "updated": "2026-11-06T14:17:35Z"
+}

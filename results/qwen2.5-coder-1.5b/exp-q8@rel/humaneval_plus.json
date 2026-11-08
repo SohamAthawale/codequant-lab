@@ -1,0 +1,36 @@
+{
+  "k": 3,
+  "n": 40,
+  "pass_hat_k": 0.625,
+  "pass_hat_k_ci": [
+    0.47032439137301096,
+    0.7577702083276673
+  ],
+  "pass_at_least_once": 0.85,
+  "mean_pass": 0.7666666666666667,
+  "flip_rate": 0.225,
+  "flaky_ids": [
+    "HumanEval/11",
+    "HumanEval/16",
+    "HumanEval/19",
+    "HumanEval/20",
+    "HumanEval/25",
+    "HumanEval/3",
+    "HumanEval/33",
+    "HumanEval/38",
+    "HumanEval/5"
+  ],
+  "suite": "humaneval_plus",
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repeat_penalty": 1.1,
+    "seed": "0..2"
+  },
+  "run_keys": [
+    "exp-q8@rel-s0",
+    "exp-q8@rel-s1",
+    "exp-q8@rel-s2"
+  ]
+}

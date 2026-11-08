@@ -1,0 +1,169 @@
+{
+ "id": "e05-greedy-allocation",
+ "title": "Greedy bit allocation from measured sensitivity",
+ "model": "qwen2.5-coder-1.5b",
+ "source": "BF16",
+ "hypothesis": "Spending each budget's bits where e04 measured the largest KLD drop per bit (assuming group contributions add) beats every hand-written recipe at the same size.",
+ "frontier": false,
+ "measure": [
+  "kld",
+  "kld_ood"
+ ],
+ "conclusion": "WINNER of campaign 1. Greedy allocation from the e04 sensitivity data, with the code imatrix: OOD ratio 0.32 at 3.62 bpw, the best of every method. Gate: g3p6 vs Q2_K 'better' (58.3% vs 40.8%, p<0.001), and it lands within 1.5 points of Q3_K_M (59.8%) while 15% smaller. g4p0 vs Q3_K_M: inconclusive (0.972 [0.922, 1.024]). At 1.5B nothing below ~5 bpw reaches 97% of BF16; gpt-oss is the real test.",
+ "status": "done",
+ "variants": {
+  "g3p6": {
+   "variant": "exp-e05-g3p6",
+   "recipe": {
+    "base": "Q4_K_M",
+    "groups": {
+     "attn_k": "q6_K",
+     "attn_output": "q4_K",
+     "attn_q": "q4_K",
+     "attn_v": "q8_0",
+     "ffn_down": "q3_K",
+     "ffn_gate": "q3_K",
+     "ffn_up": "q3_K"
+    },
+    "token_embd": "q3_K",
+    "imatrix": "imatrix-bringup.gguf"
+   },
+   "built": true,
+   "bytes": 698599008,
+   "bpw": 3.6204,
+   "kld_mean": 0.080388,
+   "kld_p99": 0.610282,
+   "same_top_p": 89.212,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.064985,
+   "kld_ood_p99": 0.695478,
+   "same_top_ood": 92.301,
+   "humaneval_plus": {
+    "pass": 0.6219512195121951,
+    "n": 164,
+    "ci": [
+     0.545748472106119,
+     0.6925716681086547
+    ]
+   },
+   "mbpp_plus": {
+    "pass": 0.5661375661375662,
+    "n": 378,
+    "ci": [
+     0.5157577693626797,
+     0.6151866287506721
+    ]
+   },
+   "frontier_kld": 0.2526073521841292,
+   "kld_ratio": 0.31823301778407465,
+   "kld_ood_ratio": 0.30688940262880604
+  },
+  "g4p0": {
+   "variant": "exp-e05-g4p0",
+   "recipe": {
+    "base": "Q4_K_M",
+    "groups": {
+     "attn_k": "q6_K",
+     "attn_output": "q4_K",
+     "attn_q": "q4_K",
+     "attn_v": "q6_K",
+     "ffn_down": "q3_K",
+     "ffn_gate": "q3_K",
+     "ffn_up": "q4_K"
+    },
+    "token_embd": "q4_K",
+    "imatrix": "imatrix-bringup.gguf"
+   },
+   "built": true,
+   "bytes": 778106976,
+   "bpw": 4.0324,
+   "kld_mean": 0.043941,
+   "kld_p99": 0.377147,
+   "same_top_p": 92.374,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.038436,
+   "kld_ood_p99": 0.445958,
+   "same_top_ood": 94.49,
+   "humaneval_plus": {
+    "pass": 0.6158536585365854,
+    "n": 164,
+    "ci": [
+     0.5395699364340087,
+     0.6868341967700262
+    ]
+   },
+   "mbpp_plus": {
+    "pass": 0.5661375661375662,
+    "n": 378,
+    "ci": [
+     0.5157577693626797,
+     0.6151866287506721
+    ]
+   },
+   "frontier_kld": 0.10661698415268615,
+   "kld_ratio": 0.41213883837749626,
+   "kld_ood_ratio": 0.45219323915734333
+  },
+  "g4p5": {
+   "variant": "exp-e05-g4p5",
+   "recipe": {
+    "base": "Q4_K_M",
+    "groups": {
+     "attn_k": "q8_0",
+     "attn_output": "q5_K",
+     "attn_q": "q4_K",
+     "attn_v": "q8_0",
+     "ffn_down": "q4_K",
+     "ffn_gate": "q3_K",
+     "ffn_up": "q4_K"
+    },
+    "token_embd": "q5_K",
+    "imatrix": "imatrix-bringup.gguf"
+   },
+   "built": true,
+   "bytes": 872048736,
+   "bpw": 4.5192,
+   "kld_mean": 0.021329,
+   "kld_p99": 0.185948,
+   "same_top_p": 94.576,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.018811,
+   "kld_ood_p99": 0.223607,
+   "same_top_ood": 96.166,
+   "frontier_kld": 0.04429174684020827,
+   "kld_ratio": 0.4815569834477024,
+   "kld_ood_ratio": 0.5489247197304374
+  },
+  "g5p0": {
+   "variant": "exp-e05-g5p0",
+   "recipe": {
+    "base": "Q4_K_M",
+    "groups": {
+     "attn_k": "q6_K",
+     "attn_output": "q5_K",
+     "attn_q": "q4_K",
+     "attn_v": "q8_0",
+     "ffn_down": "q5_K",
+     "ffn_gate": "q4_K",
+     "ffn_up": "q4_K"
+    },
+    "token_embd": "q5_K",
+    "imatrix": "imatrix-bringup.gguf"
+   },
+   "built": true,
+   "bytes": 968730720,
+   "bpw": 5.0203,
+   "kld_mean": 0.00899,
+   "kld_p99": 0.074692,
+   "same_top_p": 96.251,
+   "kld_ref": "BF16",
+   "kld_ood_mean": 0.007493,
+   "kld_ood_p99": 0.088689,
+   "same_top_ood": 97.609,
+   "frontier_kld": 0.02061358045582069,
+   "kld_ratio": 0.436120256704918,
+   "kld_ood_ratio": 0.47065084474168645
+  }
+ },
+ "updated": "2026-11-07T11:56:33Z"
+}

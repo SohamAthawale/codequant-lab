@@ -1,0 +1,18 @@
+0.27 minutes
+[1]17.8849,[2]6.9814,[3]7.3403,[4]7.8102,[5]8.9365,[6]6.7978,[7]5.4218,[8]4.7855,[9]4.9190,[10]5.9868,[11]5.2042,[12]4.6890,[13]5.0050,[14]4.5675,[15]4.8647,[16]5.5034,[17]5.2313,[18]4.8918,[19]4.7809,[20]4.7128,[21]5.0702,[22]4.8264,[23]5.0543,[24]5.3745,[25]5.5113,[26]5.8426,[27]5.6818,[28]5.5911,[29]5.9482,[30]6.1237,[31]6.0148,[32]6.0532,
+
+ Container codequant-lab-tools-run-a8b6feeb7dc6 Creating 
+ Container codequant-lab-tools-run-a8b6feeb7dc6 Created 
+0.00.591.853 W load: setting token '<|channel|>' (200005) attribute to USER_DEFINED (16), old attributes: 8
+0.00.592.594 W load: setting token '<|message|>' (200008) attribute to USER_DEFINED (16), old attributes: 8
+0.00.592.658 W load: setting token '<|constrain|>' (200003) attribute to USER_DEFINED (16), old attributes: 8
+0.00.594.757 W load: setting token '<|start|>' (200006) attribute to USER_DEFINED (16), old attributes: 8
+0.00.595.249 W load: special_eog_ids contains both '<|return|>' and '<|call|>', or '<|calls|>' and '<|flush|>' tokens, removing '<|end|>' token from EOG list
+0.12.258.333 I cmn          init: llama threadpool init, n_threads = 3
+0.12.325.728 I 
+0.12.327.136 I system_info: n_threads = 3 (n_threads_batch = 3) / 18 | CUDA : ARCHS = 1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.12.327.468 I perplexity: saving all logits to /work/kld/gpt-oss-20b__MXFP4__643a8bcbe368__c1024x32.kld
+0.12.327.572 I perplexity: tokenizing the input ..
+0.12.650.675 I perplexity: tokenization took 323.096 ms
+0.12.650.770 I perplexity: calculating perplexity over 32 chunks, n_ctx=1024, batch_size=2048, n_seq=2
+0.13.812.211 I perplexity: 1.00 seconds per pass - ETA 0.25.933.812 I Final estimate: PPL = 6.0532 +/- 0.11608

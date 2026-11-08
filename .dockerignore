@@ -1,0 +1,13 @@
+# Keep the build context tiny: models/data/results never enter an image.
+models/
+hf/
+work/
+results/
+data/
+logs/
+legacy/
+calib/
+.git/
+.venv/
+**/__pycache__/
+*.gguf

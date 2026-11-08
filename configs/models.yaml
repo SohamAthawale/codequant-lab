@@ -1,0 +1,131 @@
+# Base models and their downloadable variants. Every file is pinned by HF revision + SHA-256
+# (plan §4.3). Quantized variants built by the lab are in variants.yaml.
+# `generation` holds per-model request settings applied identically to every variant of the model
+# (reasoning budget, chat-template kwargs); it is recorded in each run's manifest.
+models:
+  qwen2.5-coder-0.5b:            # Phase 1 smoke test only
+    hf_repo: Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF
+    revision: ebb2015119c907b064c512bf053e945850b5875f
+    license: apache-2.0
+    variants:
+      Q8_0:
+        file: qwen2.5-coder-0.5b/qwen2.5-coder-0.5b-instruct-q8_0.gguf
+        hf_file: qwen2.5-coder-0.5b-instruct-q8_0.gguf
+        sha256: e1a77721fa97d412f121878223eec81fb4ae6f271e18f922d746711f67b344d1
+        bytes: 675710848
+
+  qwen2.5-coder-1.5b:            # Phase 2 harness bring-up (fast iteration)
+    reference: BF16              # our own conversion; Qwen's downloaded Q8_0 is not from the same conversion (JOURNAL)
+    # original safetensors: source for BF16 conversion (quantize experiments) and LoRA fine-tuning
+    hf_source:
+      repo: Qwen/Qwen2.5-Coder-1.5B-Instruct
+      revision: 2e1fd397ee46e1388853d2af2c993145b0f1098a
+      dir: qwen2.5-coder-1.5b-instruct
+      files:
+        LICENSE:
+          git_oid: 6634c8cc3133b3848ec74b9f275acaaa1ea618ab
+        README.md:
+          git_oid: ae7c2e1a888ccc658813a6779ba63625ceeac946
+        config.json:
+          git_oid: b4831594221a81ea1540f0c6aeae93b6a8aeae56
+        generation_config.json:
+          git_oid: b7849b3dad857bc1e227afd6ca21d1e4cb3f8f82
+        merges.txt:
+          git_oid: 20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0
+        model.safetensors:
+          sha256: c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8
+        tokenizer.json:
+          git_oid: 443909a61d429dff23010e5bddd28ff530edda00
+        tokenizer_config.json:
+          git_oid: acee076f49bf3c0298e15de0909d1da7b392f0c3
+        vocab.json:
+          git_oid: 4783fe10ac3adce15ac8f358ef5462739852c569
+    hf_repo: Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF
+    revision: f86cb2c1fa58255f8052cc32aeede1b7482d4361
+    license: apache-2.0
+    generation:
+      agent_format: text         # writes tool calls as text, not <tool_call> (JOURNAL 2026-11-06): mini-swe-agent backticks mode
+      recommended_sampling:      # generation_config.json @ Qwen/Qwen2.5-Coder-*-Instruct (repetition_penalty -> repeat_penalty)
+        temperature: 0.7
+        top_p: 0.8
+        top_k: 20
+        repeat_penalty: 1.1
+    published:                   # verified: Qwen2.5-Coder tech report arXiv:2409.12186, Table 16 (instruct)
+      humaneval_plus: 66.5
+      mbpp_plus: 59.4
+    variants:
+      Q8_0:
+        file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-instruct-q8_0.gguf
+        hf_file: qwen2.5-coder-1.5b-instruct-q8_0.gguf
+        sha256: 507de59046601282ba768a9789900e6ccf60ed93ddf346730b7c68eb0715bc47
+        bytes: 1894532160
+      Q4_K_M:                    # bring-up comparison (KLD + paired stats); Qwen's own quant
+        file: qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+        hf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+        sha256: cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046
+        bytes: 1117320768
+
+  qwen2.5-coder-7b:              # Phase 2 bring-up + scorer sanity check against published numbers
+    hf_repo: Qwen/Qwen2.5-Coder-7B-Instruct-GGUF
+    revision: 13fb94bfda8c8cf22497dc57b78f391a9acb426a
+    license: apache-2.0
+    generation:
+      agent_format: text         # writes tool calls as text, not <tool_call> (JOURNAL 2026-11-06): mini-swe-agent backticks mode
+      recommended_sampling:      # generation_config.json @ Qwen/Qwen2.5-Coder-*-Instruct (repetition_penalty -> repeat_penalty)
+        temperature: 0.7
+        top_p: 0.8
+        top_k: 20
+        repeat_penalty: 1.1
+    published:                   # verified: Qwen2.5-Coder tech report arXiv:2409.12186, Table 16 (instruct)
+      humaneval_plus: 84.1
+      mbpp_plus: 71.7
+    variants:
+      Q8_0:
+        file: qwen2.5-coder-7b/qwen2.5-coder-7b-instruct-q8_0.gguf
+        hf_file: qwen2.5-coder-7b-instruct-q8_0.gguf
+        sha256: b36a4e1c3ddf2ba6fd5501b926128e5fc6430881caaff07e9629bd18f06f685f
+        bytes: 8098525184
+
+  gpt-oss-20b:                   # model A (plan §6). Reference = the native MXFP4 release (BF16 copies are just upcasts)
+    reference: MXFP4
+    license: apache-2.0
+    upstream: openai/gpt-oss-20b@6cee5e81ee83917806bbde320786a8fb61efebee   # 13.8 GB safetensors; not downloaded (see MXFP4 below)
+    generation:
+      agent_format: tools        # native tool calling via the harmony template
+      agent_tools: [apply_patch] # OpenAI's reference apply_patch mounted in SWE instances / baked in sandbox-agent:3 (user OK 2026-11-07)
+      reasoning_budget: 7424     # added to every suite's max_tokens. Probe (40 HE+/MBPP+, medium): total tokens median 722, p95 3169, max 6347 -> 768+7424 = 8192 covers all
+      # GGUF has no tokenizer.chat_template (Ollama stores it separately), so pass OpenAI's template.
+      # Reasoning effort: not passed, so the template's default "medium" applies to every variant (plan §8: fix one level).
+      server_args: --chat-template-file /models/gpt-oss-20b/chat_template.jinja --reasoning-format auto
+      recommended_sampling:      # openai/gpt-oss README: "We recommend sampling with temperature=1.0 and top_p=1.0"
+        temperature: 1.0
+        top_p: 1.0
+    variants:
+      MXFP4:                     # the user's existing Ollama gpt-oss:20b blob, copied; sha256 == Ollama's content digest
+        file: gpt-oss-20b/gpt-oss-20b-MXFP4-ollama.gguf
+        source: ollama registry.ollama.ai/library/gpt-oss:20b (local copy, 2026-11-06)
+        sha256: 8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716
+        bytes: 13793422816
+
+  devstral-small-2:              # model B (plan §6): dense 24B, the main selective-quantization target
+    # Upstream weights are FP8 e4m3 (params.json quantization.qformat_weight), so BF16 is an upcast like gpt-oss's.
+    # References (JOURNAL Phase 0): Q8_0 = KLD reference logits; Q6_K = benchmark reference (retention is vs Q6_K).
+    # Both are built locally from the BF16 GGUF with the pinned llama.cpp and may spill onto the CPU (they don't fit 16 GB).
+    reference: Q6_K
+    kld_reference: Q8_0
+    license: apache-2.0
+    upstream: mistralai/Devstral-Small-2-24B-Instruct-2512@55c5b41e98c2dbd21b0c8afffc540dcfc9eb5128
+    arch: {dim: 5120, n_layers: 40, n_kv_heads: 8, head_dim: 128, kv_bytes_per_token_f16: 163840}
+    generation:
+      agent_format: tools        # native [TOOL_CALLS] via the official template
+      # Official template (git oid 30350c57); default system prompt = Mistral Vibe agent prompt when none is passed.
+      server_args: --chat-template-file /models/devstral-small-2/chat_template.jinja
+      recommended_sampling:      # generation_config.json @ upstream: temperature 0.15
+        temperature: 0.15
+    variants:
+      BF16:                      # quantization source only; 43.9 GiB, never served
+        file: devstral-small-2/devstral-small-2-BF16.gguf
+        source: hf bartowski/mistralai_Devstral-Small-2-24B-Instruct-2512-GGUF@027695770ae1de77c2f6fb19f8e1ba9d65fcd15d
+        hf_file: mistralai_Devstral-Small-2-24B-Instruct-2512-bf16.gguf
+        sha256: 1d871a868df57f0515106891f23dcff5daa8675b2a9bb746606f9df689964013
+        bytes: 47154047552

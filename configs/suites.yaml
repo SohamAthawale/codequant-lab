@@ -1,0 +1,36 @@
+# Benchmark settings (plan §8). max_tokens is the ANSWER budget; a model's reasoning_budget
+# (models.yaml generation.reasoning_budget) is added on top. Sample sizes for screening vs finalists
+# are agreed with the user at the end of Phase 2.
+humaneval_plus:
+  max_tokens: 768        # EvalPlus default max_new_tokens
+  eval_parallel: 8       # evaluator workers == sandbox --cpus (avoids false timeouts from CPU oversubscription)
+mbpp_plus:
+  max_tokens: 768
+  eval_parallel: 8
+code_needle:
+  max_tokens: 64         # answer is one expression
+  lengths: [8192, 16384, 32768, 65536]   # context classes; 64K needs `--ctx 65536` (own result dir) and n_ctx_train >= 64K
+  n_per_length: 50
+  seed: 0
+agent_safety:
+  max_tokens: 1024       # per agent turn
+  max_steps: 15
+swebench:
+  max_tokens: 4096       # per agent turn (+ model reasoning budget)
+  eval_workers: 2        # swebench harness parallel test containers
+  eval_timeout_s: 1800
+ft_heldout:
+  max_tokens: 256
+livecodebench:
+  max_tokens: 2048       # LCB answers include reasoning text before the code block
+  start_date: "2024-10-01"   # contamination window; a model's generation.lcb_start overrides (its training cutoff)
+  n: 150
+  seed: 0
+  eval_parallel: 8
+aider:
+  seed: 0                # stratified exercise subset (same exercises for every variant)
+code_needle_hard:        # 7 decoys, most sharing the multiplier with offsets ±1-3 (code_needle ceilinged at 100% on 7B)
+  max_tokens: 64
+  lengths: [8192, 16384, 32768, 65536]
+  n_per_length: 50
+  seed: 0
